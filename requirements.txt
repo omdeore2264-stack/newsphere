@@ -1,0 +1,15 @@
+﻿fastapi
+uvicorn[standard]
+SQLAlchemy
+alembic
+pydantic
+pydantic-settings
+python-dotenv
+argon2-cffi
+email-validator
+python-multipart
+feedparser
+google-genai
+httpx
+pytest
+Pillow>=13.0.0

@@ -1,0 +1,489 @@
+
+/* =============================================
+   NEWSSPHERE — CINEMATIC LOGIN WELCOME
+   FINAL YEAR PROJECT · 2027
+============================================= */
+
+.ns-welcome-3d {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 32px 22px;
+    box-sizing: border-box;
+
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    color: #fff;
+    opacity: 0;
+    transform: scale(1.055);
+    filter: blur(5px);
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(24, 75, 145, .36),
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 12% 18%,
+            rgba(0, 220, 255, .20),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 88% 82%,
+            rgba(139, 92, 246, .24),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #030817 0%,
+            #08152d 48%,
+            #100b2b 100%
+        );
+
+    transition:
+        opacity .75s ease,
+        transform .75s cubic-bezier(.2,.75,.25,1),
+        filter .75s ease;
+}
+
+/* 3D ORBIT RINGS */
+
+.ns-welcome-3d::before,
+.ns-welcome-3d::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+
+    width: min(68vw, 570px);
+    aspect-ratio: 1;
+
+    border: 1px solid rgba(103, 232, 249, .28);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 35px rgba(34, 211, 238, .08),
+        inset 0 0 35px rgba(34, 211, 238, .06);
+
+    transform: translate(-50%, -50%) rotateX(68deg);
+    animation: nsOrbit 13s linear infinite;
+    pointer-events: none;
+}
+
+.ns-welcome-3d::after {
+    width: min(86vw, 730px);
+    border-color: rgba(167, 139, 250, .22);
+
+    box-shadow:
+        0 0 45px rgba(139, 92, 246, .08),
+        inset 0 0 35px rgba(139, 92, 246, .05);
+
+    animation-duration: 19s;
+    animation-direction: reverse;
+}
+
+/* STAR FIELD */
+
+.ns-welcome-3d .ns-welcome-content::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .65;
+
+    background-image:
+        radial-gradient(2px 2px at 8% 20%, #a5f3fc 45%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 18% 78%, #fff 45%, transparent 60%),
+        radial-gradient(2px 2px at 28% 34%, #c4b5fd 45%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 73% 19%, #fff 45%, transparent 60%),
+        radial-gradient(2px 2px at 84% 66%, #67e8f9 45%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 94% 35%, #c4b5fd 45%, transparent 60%),
+        radial-gradient(1px 1px at 55% 88%, #fff 45%, transparent 60%);
+
+    background-size: 100% 100%;
+    animation: nsStars 3s ease-in-out infinite alternate;
+}
+
+/* SHOW ANIMATION */
+
+.ns-welcome-3d.ns-welcome-visible {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+}
+
+/* EXIT ANIMATION */
+
+.ns-welcome-3d.ns-welcome-exit {
+    opacity: 0;
+    transform: scale(.94);
+    filter: blur(9px);
+    pointer-events: none;
+}
+
+/* CONTENT */
+
+.ns-welcome-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 1000px);
+    margin: auto;
+    animation: nsContentRise .9s cubic-bezier(.2,.75,.25,1) both;
+}
+
+/* TOP TAG */
+
+.ns-welcome-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 19px;
+    margin: 0 0 22px;
+
+    border: 1px solid rgba(103, 232, 249, .48);
+    border-radius: 999px;
+
+    background: rgba(8, 28, 58, .62);
+    color: #a5f3fc;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    box-shadow:
+        0 0 25px rgba(34, 211, 238, .13),
+        inset 0 0 15px rgba(34, 211, 238, .06);
+
+    backdrop-filter: blur(12px);
+    animation: nsTagPulse 2s ease-in-out infinite alternate;
+}
+
+/* 3D NEWSSPHERE TITLE */
+
+.ns-3d-title {
+    position: relative;
+    margin: 0;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(42px, 9vw, 104px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: clamp(2px, .8vw, 9px);
+
+    color: #f8fdff;
+
+    background: linear-gradient(
+        100deg,
+        #fff 5%,
+        #a5f3fc 36%,
+        #818cf8 68%,
+        #fff 95%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(0 0 10px rgba(34, 211, 238, .7))
+        drop-shadow(0 0 30px rgba(99, 102, 241, .48));
+
+    animation: nsTitleFloat 3s ease-in-out infinite;
+}
+
+/* PROJECT YEAR */
+
+.ns-project-year {
+    margin: 17px 0 32px;
+
+    color: #a5b4fc;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 800;
+    letter-spacing: clamp(2px, .6vw, 6px);
+
+    text-shadow: 0 0 18px rgba(129, 140, 248, .65);
+}
+
+/* DEVELOPED BY */
+
+.ns-developed-label {
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 6px;
+}
+
+/* DEVELOPER CARDS */
+
+.ns-developer-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+
+    margin: 21px auto 31px;
+}
+
+.ns-developer {
+    padding: 13px 22px;
+
+    border: 1px solid rgba(103, 232, 249, .38);
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(30, 58, 95, .92),
+        rgba(13, 22, 48, .94)
+    );
+
+    color: #e0faff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 7px 0 rgba(2, 8, 23, .9),
+        0 12px 30px rgba(0, 0, 0, .28),
+        0 0 18px rgba(34, 211, 238, .10);
+
+    backdrop-filter: blur(10px);
+
+    animation:
+        nsDeveloperIn .65s both,
+        nsDeveloperFloat 2.5s ease-in-out infinite alternate;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.ns-developer:nth-child(1) {
+    animation-delay: .25s, .25s;
+}
+
+.ns-developer:nth-child(2) {
+    animation-delay: .38s, .38s;
+}
+
+.ns-developer:nth-child(3) {
+    animation-delay: .51s, .51s;
+}
+
+.ns-developer:nth-child(4) {
+    animation-delay: .64s, .64s;
+}
+
+.ns-developer:hover {
+    transform: translateY(-7px) scale(1.05);
+
+    border-color: rgba(103, 232, 249, .85);
+
+    box-shadow:
+        0 11px 0 rgba(2, 8, 23, .9),
+        0 18px 35px rgba(0, 0, 0, .4),
+        0 0 28px rgba(34, 211, 238, .22);
+}
+
+/* PROJECT QUOTE */
+
+.ns-quote {
+    max-width: 780px;
+    margin: 0 auto;
+
+    color: #f8fafc;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(16px, 2.6vw, 27px);
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: .8px;
+
+    text-shadow: 0 3px 20px rgba(0, 0, 0, .4);
+
+    animation: nsQuoteIn 1s .45s both;
+}
+
+.ns-quote span {
+    display: block;
+    color: #67e8f9;
+
+    text-shadow:
+        0 0 12px rgba(103, 232, 249, .65),
+        0 0 30px rgba(103, 232, 249, .25);
+}
+
+/* KEYFRAME ANIMATIONS */
+
+@keyframes nsOrbit {
+    from {
+        transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg);
+    }
+}
+
+@keyframes nsContentRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nsTitleFloat {
+    0%, 100% {
+        transform: perspective(700px) rotateX(0deg) translateY(0);
+    }
+
+    50% {
+        transform: perspective(700px) rotateX(3deg) translateY(-7px);
+    }
+}
+
+@keyframes nsDeveloperIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes nsDeveloperFloat {
+    from {
+        box-shadow:
+            0 7px 0 rgba(2, 8, 23, .9),
+            0 12px 30px rgba(0, 0, 0, .28),
+            0 0 18px rgba(34, 211, 238, .10);
+    }
+
+    to {
+        box-shadow:
+            0 9px 0 rgba(2, 8, 23, .9),
+            0 16px 34px rgba(0, 0, 0, .32),
+            0 0 25px rgba(34, 211, 238, .18);
+    }
+}
+
+@keyframes nsQuoteIn {
+    from {
+        opacity: 0;
+        letter-spacing: 3px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: .8px;
+    }
+}
+
+@keyframes nsTagPulse {
+    from {
+        box-shadow:
+            0 0 15px rgba(34, 211, 238, .08),
+            inset 0 0 12px rgba(34, 211, 238, .04);
+    }
+
+    to {
+        box-shadow:
+            0 0 28px rgba(34, 211, 238, .22),
+            inset 0 0 16px rgba(34, 211, 238, .09);
+    }
+}
+
+@keyframes nsStars {
+    from { opacity: .35; }
+    to { opacity: .85; }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .ns-welcome-3d {
+        padding: 24px 16px;
+    }
+
+    .ns-welcome-tag {
+        margin-bottom: 18px;
+        padding: 8px 13px;
+        letter-spacing: 2.5px;
+        font-size: 9px;
+    }
+
+    .ns-project-year {
+        margin: 13px 0 25px;
+        letter-spacing: 2.5px;
+    }
+
+    .ns-developed-label {
+        letter-spacing: 4px;
+    }
+
+    .ns-developer-list {
+        gap: 9px;
+        margin: 17px auto 25px;
+    }
+
+    .ns-developer {
+        padding: 10px 14px;
+        font-size: 10px;
+        letter-spacing: 1.3px;
+    }
+
+    .ns-quote {
+        font-size: clamp(14px, 4vw, 19px);
+    }
+
+    .ns-welcome-3d::before {
+        width: 85vw;
+    }
+
+    .ns-welcome-3d::after {
+        width: 110vw;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ns-welcome-3d,
+    .ns-welcome-3d::before,
+    .ns-welcome-3d::after,
+    .ns-welcome-content,
+    .ns-welcome-tag,
+    .ns-3d-title,
+    .ns-developer,
+    .ns-quote {
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+}

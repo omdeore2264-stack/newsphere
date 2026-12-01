@@ -1,0 +1,251 @@
+
+/* =====================================================
+   NEWSSPHERE — RESPONSIVE LAYOUT
+   Mobile | Tablet | Desktop
+===================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .topbar {
+        padding-inline: 3%;
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .content {
+        padding-inline: 25px;
+    }
+
+    .welcome {
+        padding: 35px;
+    }
+
+    .welcome-art {
+        transform: scale(.85);
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Small tablet and large mobile */
+@media (max-width: 768px) {
+
+    .topbar {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 12px 18px;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+        max-width: none;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        padding: 25px 20px;
+    }
+
+    .welcome {
+        min-height: 280px;
+        padding: 30px;
+    }
+
+    .welcome-art {
+        transform: scale(.7);
+        margin-right: -35px;
+    }
+
+    .welcome h1 {
+        font-size: 34px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .news-image {
+        height: 165px;
+    }
+
+    .news-body {
+        padding: 15px;
+    }
+
+    .news-body h3 {
+        font-size: 15px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 12px 15px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .breaking-bar {
+        min-height: 40px;
+        padding: 7px 12px;
+    }
+
+    .breaking-bar p {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .content {
+        padding: 20px 14px;
+    }
+
+    .welcome {
+        min-height: 290px;
+        padding: 27px 21px;
+    }
+
+    .welcome-content {
+        max-width: 100%;
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+    }
+
+    .welcome-text {
+        font-size: 12px;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .welcome-actions {
+        gap: 9px;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+        padding: 11px 13px;
+    }
+
+    .section-heading {
+        gap: 8px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .categories {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-width: thin;
+    }
+
+    .category {
+        flex-shrink: 0;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-image {
+        height: 210px;
+    }
+
+    .news-body h3 {
+        font-size: 17px;
+    }
+
+    .interests-section {
+        padding: 20px 15px;
+    }
+
+    .interest-options {
+        gap: 8px;
+    }
+
+    .interest-options label {
+        font-size: 11px;
+    }
+
+    .footer-links {
+        gap: 14px;
+    }
+}
+
+
+/* Small mobile */
+@media (max-width: 380px) {
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .signup-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .welcome {
+        padding: 23px 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .news-image {
+        height: 180px;
+    }
+
+    .news-body {
+        padding: 14px;
+    }
+}
+
+
+/* Landscape mobile */
+@media (max-height: 500px) and (max-width: 900px) {
+
+    .welcome {
+        min-height: 230px;
+    }
+
+    .welcome-art {
+        transform: scale(.65);
+    }
+}

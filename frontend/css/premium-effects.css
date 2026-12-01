@@ -1,0 +1,106 @@
+﻿/* NewsSphere — Original Design 3D Enhancement */
+/* Intentionally preserves all original backgrounds and colours */
+
+.news-card {
+    transform-style: preserve-3d;
+    transition: transform .32s cubic-bezier(.2,.75,.25,1),
+                box-shadow .32s ease;
+    will-change: transform;
+}
+
+.news-card:hover {
+    transform: perspective(1000px) translateY(-7px) rotateX(1deg);
+    box-shadow: 0 18px 35px rgba(0,0,0,.16);
+}
+
+.news-card .news-image {
+    transition: transform .5s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.035);
+}
+
+.news-body {
+    transform: translateZ(8px);
+}
+
+.welcome {
+    transform-style: preserve-3d;
+    transition: box-shadow .35s ease;
+}
+
+.welcome:hover {
+    box-shadow: 0 18px 38px rgba(0,0,0,.12);
+}
+
+.hero-globe {
+    animation: ns-globe-float 5s ease-in-out infinite;
+    filter: drop-shadow(0 12px 18px rgba(80,100,180,.18));
+}
+
+@keyframes ns-globe-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.side-link {
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.side-link:hover {
+    transform: translateX(4px);
+}
+
+.category {
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,.08);
+}
+
+.hero-primary,
+.hero-secondary,
+.refresh-btn,
+.icon-btn,
+.bookmark-btn,
+.ai-summary-btn {
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.hero-primary:hover,
+.hero-secondary:hover,
+.refresh-btn:hover,
+.icon-btn:hover,
+.bookmark-btn:hover,
+.ai-summary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(0,0,0,.10);
+}
+
+@media (max-width: 768px) {
+    .news-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .hero-globe {
+        animation-duration: 7s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-globe {
+        animation: none;
+    }
+
+    .news-card,
+    .news-image,
+    .side-link,
+    .category,
+    .hero-primary,
+    .hero-secondary {
+        transition: none !important;
+    }
+}

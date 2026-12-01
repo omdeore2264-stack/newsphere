@@ -1,0 +1,296 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the latest news, discover topics and find stories that matter with NewsSphere.">
+
+    <meta name="theme-color" content="#172B4D">
+
+    <title>Explore | NewsSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/explore.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            News<span>Sphere</span><span class="brand-dot">.</span>
+        </a>
+
+        <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input
+                id="exploreSearch"
+                type="search"
+                placeholder="Search news, topics and stories..."
+                aria-label="Search news"
+            >
+        </div>
+
+        <div class="header-actions">
+            <button
+                id="themeToggle"
+                class="icon-btn"
+                type="button"
+                aria-label="Toggle dark mode"
+            >☾</button>
+
+            <a href="login.html" class="signup-btn" id="loginLink">
+                Login
+            </a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <p class="side-label">DISCOVER</p>
+
+            <a class="side-link" href="index.html">
+                <span>⌂</span> Home
+            </a>
+
+            <a class="side-link active" href="explore.html">
+                <span>◉</span> Explore
+            </a>
+
+            <a class="side-link" href="community.html">
+                <span>♧</span> Community
+            </a>
+
+            <a class="side-link" href="bookmarks.html">
+                <span>◇</span> Bookmarks
+            </a>
+
+            <p class="side-label">YOUR ACCOUNT</p>
+
+            <a class="side-link" href="profile.html">
+                <span>♡</span> My Profile
+            </a>
+
+            <div class="sidebar-note">
+                <span class="note-icon">✦</span>
+
+                <h3>Stay curious.</h3>
+
+                <p>
+                    Explore ideas, understand perspectives
+                    and discover what matters.
+                </p>
+
+                <a href="#exploreTopics">Discover topics →</a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="content explore-content">
+
+            <!-- HERO -->
+            <section class="explore-hero">
+
+                <div class="explore-hero-content">
+
+                    <p class="eyebrow">DISCOVER SOMETHING NEW</p>
+
+                    <h1>
+                        Explore the world.
+                        <span>One story at a time.</span>
+                    </h1>
+
+                    <p>
+                        Discover breaking developments, explore
+                        different perspectives and stay informed
+                        about the topics that matter to you.
+                    </p>
+
+                    <a href="#exploreTopics" class="hero-primary">
+                        Start Exploring →
+                    </a>
+
+                </div>
+
+                <div class="explore-hero-art" aria-hidden="true">
+                    <div class="explore-orbit orbit-one"></div>
+                    <div class="explore-orbit orbit-two"></div>
+                    <div class="explore-globe">•Ž</div>
+                    <span class="explore-star star-one">✦</span>
+                    <span class="explore-star star-two">✧</span>
+                </div>
+
+            </section>
+
+
+            <!-- EXPLORE TOPICS -->
+            <section class="explore-section" id="exploreTopics">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">BROWSE YOUR INTERESTS</p>
+                        <h2>Explore Topics</h2>
+                        <p class="section-description">
+                            Choose a topic and discover its latest stories.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="explore-categories" id="exploreCategories">
+
+                    <button class="explore-category active" data-category="">
+                        All News
+                    </button>
+
+                    <button class="explore-category" data-category="Technology">
+                        Technology
+                    </button>
+
+                    <button class="explore-category" data-category="Business">
+                        Business
+                    </button>
+
+                    <button class="explore-category" data-category="Sports">
+                        Sports
+                    </button>
+
+                    <button class="explore-category" data-category="Science">
+                        Science
+                    </button>
+
+                    <button class="explore-category" data-category="World">
+                        World
+                    </button>
+
+                    <button class="explore-category" data-category="India">
+                        India
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PERSONALIZED DISCOVER -->
+            <section class="explore-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MADE FOR YOUR INTERESTS</p>
+                        <h2>Recommended For You</h2>
+                        <p class="section-description">
+                            News selected around your reading preferences.
+                        </p>
+                    </div>
+
+                    <button
+                        id="refreshRecommended"
+                        class="refresh-btn"
+                        type="button"
+                    >
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <p id="recommendedStatus" class="status" aria-live="polite">
+                    Login to discover your personalized recommendations.
+                </p>
+
+                <div
+                    id="recommendedGrid"
+                    class="news-grid explore-news-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- LATEST DISCOVERIES -->
+            <section class="explore-section" id="latestDiscoveries">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STAY INFORMED</p>
+                        <h2>Latest Discoveries</h2>
+                        <p class="section-description">
+                            Fresh stories from around the world.
+                        </p>
+                    </div>
+
+                    <button
+                        id="refreshExplore"
+                        class="refresh-btn"
+                        type="button"
+                    >
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <p id="exploreStatus" class="status" aria-live="polite">
+                    Loading latest stories...
+                </p>
+
+                <div
+                    id="exploreNewsGrid"
+                    class="news-grid explore-news-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+
+                <div class="footer-brand">
+                    News<span>Sphere</span>.
+                </div>
+
+                <p>
+                    Discover more. Understand better. Stay informed.
+                </p>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="explore.html">Explore</a>
+                    <a href="community.html">Community</a>
+                    <a href="bookmarks.html">Bookmarks</a>
+                </div>
+
+                <div class="footer-bottom">
+                    © 2026 NewsSphere. Made for curious minds.
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/api.js"></script>
+    <script src="js/explore.js"></script>
+
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+
+
+

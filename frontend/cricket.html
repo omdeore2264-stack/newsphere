@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172B4D">
+    <title>Cricket Dashboard | NewsSphere</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/cricket.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            News<span>Sphere</span><span class="brand-dot">.</span>
+        </a>
+
+        <div class="header-actions">
+            <button id="themeToggle" class="icon-btn" type="button"
+                aria-label="Toggle dark mode">◐</button>
+            <a href="login.html" class="login-link">Login</a>
+            <a href="signup.html" class="signup-btn">Get Started</a>
+        </div>
+    </header>
+
+    <div class="cricket-layout">
+        <aside class="sidebar">
+            <p class="side-label">DISCOVER</p>
+            <a class="side-link" href="index.html"><span>⌂</span> Home</a>
+            <a class="side-link" href="explore.html"><span>◉</span> Explore</a>
+            <a class="side-link active" href="cricket.html"><span>🏏</span> Cricket</a>
+            <a class="side-link" href="community.html"><span>♧</span> Community</a>
+            <a class="side-link" href="bookmarks.html"><span>◇</span> Bookmarks</a>
+
+            <p class="side-label">YOUR ACCOUNT</p>
+            <a class="side-link" href="profile.html"><span>♡</span> My Profile</a>
+        </aside>
+
+        <main class="cricket-main">
+            <section class="cricket-heading">
+                <div>
+                    <p class="cricket-eyebrow">NEWSSPHERE SPORTS</p>
+                    <h1>Live Cricket Scores 🏏</h1>
+                    <p>Follow ongoing cricket matches with live scores, wickets and overs.</p>
+                </div>
+
+                <button id="refreshMatches" class="refresh-btn" type="button">
+                    ↻ Refresh
+                </button>
+            </section>
+
+            <section class="cricket-stats live-only-stats" aria-label="Live match statistics">
+    <article class="cricket-stat">
+        <span><i class="live-dot"></i> LIVE MATCHES RIGHT NOW</span>
+        <strong id="liveCount">—</strong>
+    </article>
+</section>
+
+            <section class="matches-section">
+                <div class="matches-toolbar">
+                    <div>
+                        <h2>Live Match Center</h2>
+                        <p id="matchSubtitle">Loading cricket matches...</p>
+                    </div>
+
+                    <div class="live-only-label"><span class="live-dot"></span> LIVE SCORES</div>
+                </div>
+
+                <div id="matchesContainer" class="matches-grid">
+                    <p class="matches-loading">Loading matches...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/cricket.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+

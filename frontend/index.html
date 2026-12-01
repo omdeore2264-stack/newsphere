@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NewsSphere - Discover trusted news, trending stories and perspectives from around the world.">
+    <meta name="theme-color" content="#172B4D">
+
+    <title>NewsSphere | Your World. Your News.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/welcome-3d.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/premium-effects.css">
+    <link rel="stylesheet" href="css/news-card-refresh.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            News<span>Sphere</span><span class="brand-dot">.</span>
+        </a>
+
+        <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input
+                id="searchInput"
+                type="search"
+                placeholder="Search news, topics and stories..."
+                aria-label="Search news"
+            >
+        </div>
+
+        <div class="header-actions">
+            <button
+                id="themeToggle"
+                class="icon-btn"
+                type="button"
+                aria-label="Toggle dark mode"
+            >•</button>
+
+            <a href="login.html" class="login-link">Login</a>
+
+            <a href="signup.html" class="signup-btn">
+                Get Started
+            </a>
+        </div>
+    </header>
+
+    <!-- BREAKING NEWS -->
+    <div class="breaking-bar">
+        <span class="breaking-label">BREAKING NEWS</span>
+        <p>Stay informed. Discover the stories shaping our world.</p>
+        <span class="breaking-indicator" aria-hidden="true">•</span>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <p class="side-label">DISCOVER</p>
+
+            <a class="side-link active" href="index.html">
+                <span>⌂</span> Home
+            </a>
+
+            <a class="side-link" href="explore.html">
+                <span>◉</span> Explore
+            </a>
+
+            <a class="side-link" href="sources.html">
+                <span>📰</span> News Sources
+            </a>
+            <a class="side-link" href="storyscope.html">
+                <span>◎</span> StoryScope
+            </a>
+
+            <a class="side-link" href="cricket.html">
+                <span>🏏</span> Cricket
+            </a>
+
+            <a class="side-link" href="community.html">
+                <span>♧</span> Community
+            </a>
+
+            <a class="side-link" href="bookmarks.html">
+                <span>◇</span> Bookmarks
+            </a>
+
+            <p class="side-label">YOUR ACCOUNT</p>
+
+            <a class="side-link" href="profile.html">
+                <span>♡</span> My Profile
+            </a>
+
+            <div class="sidebar-note">
+                <span class="note-icon">✦</span>
+                <h3>Stay curious.</h3>
+                <p>
+                    Explore ideas, understand perspectives
+                    and discover what matters.
+                </p>
+                <a href="explore.html">Explore stories →</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- 3D DEVELOPER WELCOME SECTION -->
+            <section class="ns-welcome-3d" aria-hidden="true">
+
+                <div class="ns-welcome-content">
+
+                    <p class="ns-welcome-tag">
+                        PRESENTING OUR VISION
+                    </p>
+
+                    <h1 class="ns-3d-title">
+                        NEWSSPHERE
+                    </h1>
+
+                    <p class="ns-project-year">
+                        FINAL YEAR PROJECT · 2027
+                    </p>
+
+                    <p class="ns-developed-label">
+                        DEVELOPED BY
+                    </p>
+
+                    <div class="ns-developer-list">
+                        <div class="ns-developer">OM</div>
+                        <div class="ns-developer">UJJWAL</div>
+                        <div class="ns-developer">DHANANJAY</div>
+                        <div class="ns-developer">ADITYA</div>
+                    </div>
+
+                    <h2 class="ns-quote">
+                        THE WORLD CREATES STORIES.
+                        <span>
+                            WE CREATE THE WAY YOU SEE THEM.
+                        </span>
+                    </h2>
+
+                </div>
+            </section>
+
+            <!-- ORIGINAL HERO SECTION -->
+            <section class="welcome">
+
+                <div class="welcome-content">
+                    <p class="eyebrow">
+                        YOUR WORLD. YOUR NEWS.
+                    </p>
+
+                    <h1>
+                        The world moves fast.
+                        <span>Stay ahead.</span>
+                    </h1>
+
+                    <p class="welcome-text">
+                        Discover the latest stories, explore new ideas
+                        and stay informed about everything happening
+                        around you.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <a href="#latestNews" class="hero-primary">
+                            Explore Latest News →
+                        </a>
+
+                        <a href="#personalizedSection" class="hero-secondary">
+                            Discover For You
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <span>•</span>
+                        News, perspectives and knowledge in one place
+                    </div>
+                </div>
+
+                <div class="welcome-art" aria-hidden="true">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+
+                    <div class="hero-globe">
+                        ◉
+                    </div>
+
+                    <span class="hero-star star-one">✦</span>
+                    <span class="hero-star star-two">✧</span>
+                </div>
+
+            </section>
+
+            <!-- TRENDING TOPICS -->
+            <section class="category-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">EXPLORE THE WORLD</p>
+                        <h2>Explore Topics</h2>
+                    </div>
+
+                    <a href="explore.html" class="section-link">
+                        Explore all →
+                    </a>
+                </div>
+
+                <div class="categories" id="categories">
+                    <button class="category active" data-category="">
+                        All News
+                    </button>
+
+                    <button class="category" data-category="Technology">
+                        Technology
+                    </button>
+
+                    <button class="category" data-category="Business">
+                        Business
+                    </button>
+
+                    <button class="category" data-category="Sports">
+                        Sports
+                    </button>
+
+                    <button class="category" data-category="Science">
+                        Science
+                    </button>
+
+                    <button class="category" data-category="World">
+                        World
+                    </button>
+
+                    <button class="category" data-category="India">
+                        India
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- PERSONALIZED NEWS -->
+            <section class="news-section" id="personalizedSection">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PERSONALIZED FOR YOU</p>
+                        <h2>✦ Your Daily Feed</h2>
+
+                        <p class="section-description">
+                            Stories selected around your interests.
+                        </p>
+                    </div>
+
+                    <button
+                        id="loadPersonalized"
+                        class="refresh-btn"
+                        type="button"
+                    >
+                        Load My News
+                    </button>
+                </div>
+
+                <p id="personalizedStatus" class="status">
+                    Login to discover your personalized news.
+                </p>
+
+                <div id="personalizedGrid" class="news-grid"></div>
+
+            </section>
+
+            <!-- LATEST NEWS -->
+            <section class="news-section" id="latestNews">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">WHAT'S HAPPENING</p>
+                        <h2>Latest Stories</h2>
+
+                        <p class="section-description">
+                            Stay updated with the latest developments.
+                        </p>
+                    </div>
+
+                    <button
+                        id="refreshNews"
+                        class="refresh-btn"
+                        type="button"
+                    >
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <p id="newsStatus" class="status">
+                    Loading latest stories...
+                </p>
+
+                <div id="newsGrid" class="news-grid"></div>
+
+            </section>
+
+            <!-- INTERESTS -->
+            <section class="interests-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MAKE IT PERSONAL</p>
+                        <h2>Choose Your Interests</h2>
+
+                        <p class="section-description">
+                            Tell us what you love reading.
+                        </p>
+                    </div>
+
+                    <span class="interest-icon">✦</span>
+                </div>
+
+                <div id="interestOptions" class="interest-options">
+
+                    <label>
+                        <input type="checkbox" value="Technology">
+                        <span>Technology</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="Business">
+                        <span>Business</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="Sports">
+                        <span>Sports</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="Science">
+                        <span>Science</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="World">
+                        <span>World</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="India">
+                        <span>India</span>
+                    </label>
+
+                </div>
+
+                <button
+                    id="saveInterests"
+                    class="save-interests-btn"
+                    type="button"
+                >
+                    Save My Interests →
+                </button>
+
+                <p id="interestStatus" aria-live="polite"></p>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+
+                <div class="footer-brand">
+                    News<span>Sphere</span>.
+                </div>
+
+                <p>
+                    Discover more. Understand better. Stay informed.
+                </p>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="explore.html">Explore</a>
+                    <a href="community.html">Community</a>
+                    <a href="bookmarks.html">Bookmarks</a>
+                </div>
+
+                <div class="footer-bottom">
+                    Â© 2027 NewsSphere. Made for curious minds.
+                </div>
+
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- LOGIN-ONLY 3D WELCOME -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const welcome = document.querySelector(".ns-welcome-3d");
+
+        if (!welcome) return;
+
+        const shouldShow = sessionStorage.getItem(
+            "showNewsSphereWelcome"
+        );
+
+        // Hide during normal visits and page refreshes
+        if (shouldShow !== "true") {
+            welcome.style.display = "none";
+            return;
+        }
+
+        // Remove flag immediately so it cannot replay on refresh
+        sessionStorage.removeItem("showNewsSphereWelcome");
+
+        welcome.style.display = "flex";
+        welcome.setAttribute("aria-hidden", "false");
+
+        // Trigger entrance animation
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                welcome.classList.add("ns-welcome-visible");
+            });
+        });
+
+        // Display for 3 seconds, then fade out
+        window.setTimeout(() => {
+
+            welcome.classList.remove("ns-welcome-visible");
+            welcome.classList.add("ns-welcome-exit");
+            welcome.setAttribute("aria-hidden", "true");
+
+            window.setTimeout(() => {
+                welcome.style.display = "none";
+                welcome.classList.remove("ns-welcome-exit");
+            }, 750);
+
+        }, 3000);
+
+    });
+    </script>
+
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+
+
+
+
+
+

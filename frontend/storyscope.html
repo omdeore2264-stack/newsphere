@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryScope | NewsSphere</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/storyscope.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="index.html">NewsSphere <span>/ StoryScope</span></a>
+    <div class="top-actions">
+        <a href="index.html" class="back-link">← Back to News</a>
+        <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">AI-POWERED NEWS INTELLIGENCE</p>
+            <h1>Understand the <span>whole story.</span></h1>
+            <p class="hero-copy">Connect reports from multiple publishers. Explore facts, claims, perspectives and event timelines in one place.</p>
+        </div>
+        <div class="hero-mark">◎</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card"><span>Stories discovered</span><strong id="storyCount">—</strong></div>
+        <div class="stat-card"><span>Articles connected</span><strong id="articleCount">—</strong></div>
+        <div class="stat-card"><span>Publishers represented</span><strong id="sourceCount">—</strong></div>
+    </section>
+
+    <div id="status" class="status" role="status">Loading stories...</div>
+
+    <section class="workspace">
+        <aside class="story-panel">
+            <div class="section-heading">
+                <div><p class="eyebrow">DISCOVER</p><h2>Trending stories</h2></div>
+            </div>
+            <input id="storySearch" class="search" type="search" placeholder="Search stories...">
+            <div id="storyList" class="story-list"></div>
+        </aside>
+
+        <section class="detail-panel" id="detailPanel">
+            <div class="empty-state">
+                <div class="empty-icon">◎</div>
+                <h2>Select a story</h2>
+                <p>Choose a story to explore its connected reports and AI analysis.</p>
+            </div>
+        </section>
+    </section>
+    <footer>NewsSphere StoryScope · AI-assisted reporting analysis</footer>
+</main>
+<script src="js/storyscope.js"></script>
+</body>
+</html>

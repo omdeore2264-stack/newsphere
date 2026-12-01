@@ -1,0 +1,58 @@
+
+.env
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads and backups
+uploads/
+backups/
+*_backup*/
+*_backup_*/
+pre_rss_upgrade_backup/
+
+# Local files
+.DS_Store
+Thumbs.db
+*.log
+
+# Local database and database backups
+database/
+*.db*
+
+# Local Git backup
+.gitignore.backup
+
+
+# Editor and temporary backups
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*_backup.*
+*_backup_*
+*_before_*
+*corrupted_backup*
+
+# All temporary and historical backup files
+**/*backup*
+**/*Backup*
+**/*.bak
+**/*.bak.*
+**/*_before_*
+backend/backup/

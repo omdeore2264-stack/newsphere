@@ -1,0 +1,87 @@
+﻿/* NewsSphere: Editorial + Colorful Magazine Cards */
+
+.news-card {
+    --card-accent: 232,93,63;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--surface, #fff);
+    border: 1px solid rgba(23,43,77,.09);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(23,43,77,.055);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.news-card:nth-child(6n+1) { --card-accent: 232,93,63; }
+.news-card:nth-child(6n+2) { --card-accent: 48,123,210; }
+.news-card:nth-child(6n+3) { --card-accent: 24,145,112; }
+.news-card:nth-child(6n+4) { --card-accent: 139,91,190; }
+.news-card:nth-child(6n+5) { --card-accent: 207,139,35; }
+.news-card:nth-child(6n+6) { --card-accent: 25,145,160; }
+
+.news-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 2;
+    background: rgb(var(--card-accent));
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--card-accent),.35);
+    box-shadow: 0 12px 25px rgba(23,43,77,.10);
+}
+
+.news-card .news-image {
+    width: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.025);
+}
+
+.news-card .news-body {
+    padding: 19px;
+}
+
+.news-card .news-source {
+    display: inline-block;
+    width: fit-content;
+    color: rgb(var(--card-accent));
+    background: rgba(var(--card-accent),.09);
+    border: 1px solid rgba(var(--card-accent),.18);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .25px;
+}
+
+.news-card .news-body h3 {
+    line-height: 1.4;
+    transition: color .2s ease;
+}
+
+.news-card:hover .news-body h3 {
+    color: rgb(var(--card-accent));
+}
+
+@media (max-width: 700px) {
+    .news-card:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .news-card,
+    .news-card .news-image,
+    .news-card .news-body h3 {
+        transition: none !important;
+    }
+}

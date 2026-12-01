@@ -1,0 +1,213 @@
+﻿#ns-chatbot-button {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 9990;
+    width: 64px;
+    height: 64px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    background: linear-gradient(135deg,#06b6d4,#635bff);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 8px 35px rgba(30,120,255,.45);
+    transition: .25s ease;
+}
+
+#ns-chatbot-button:hover {
+    transform: translateY(-5px) scale(1.06);
+}
+
+#ns-chatbot {
+    position: fixed;
+    right: 28px;
+    bottom: 105px;
+    z-index: 9991;
+    width: 370px;
+    max-width: calc(100vw - 30px);
+    height: 520px;
+    max-height: calc(100dvh - 130px);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(103,232,249,.25);
+    border-radius: 20px;
+    background: #0b1427;
+    color: #f8fafc;
+    box-shadow: 0 20px 65px rgba(0,0,0,.45);
+    font-family: "DM Sans", sans-serif;
+}
+
+#ns-chatbot.ns-open {
+    display: flex;
+    animation: nsChatOpen .25s ease;
+}
+
+@keyframes nsChatOpen {
+    from { opacity: 0; transform: translateY(15px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ns-chat-header {
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(110deg,#102b50,#29245b);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.ns-chat-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#06b6d4,#635bff);
+    font-size: 22px;
+}
+
+.ns-chat-heading {
+    flex: 1;
+}
+
+.ns-chat-heading strong {
+    display: block;
+    font-size: 15px;
+}
+
+.ns-chat-heading small {
+    color: #86efac;
+    font-size: 11px;
+}
+
+.ns-chat-close {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.ns-chat-toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 13px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ns-chat-toolbar select,
+.ns-chat-toolbar button {
+    padding: 7px 10px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #14213a;
+    color: #e2e8f0;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.ns-chat-toolbar button {
+    margin-left: auto;
+}
+
+#ns-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    scroll-behavior: smooth;
+}
+
+.ns-message {
+    max-width: 88%;
+    padding: 11px 13px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ns-message.ai {
+    align-self: flex-start;
+    background: #17263e;
+    border: 1px solid #293d5b;
+    border-bottom-left-radius: 4px;
+}
+
+.ns-message.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg,#155e9a,#5145b5);
+    border-bottom-right-radius: 4px;
+}
+
+.ns-message.error {
+    border-color: #9f3939;
+    color: #fecaca;
+}
+
+.ns-chat-input-area {
+    display: flex;
+    gap: 9px;
+    padding: 13px;
+    background: #101c31;
+    border-top: 1px solid rgba(255,255,255,.09);
+}
+
+#ns-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    outline: none;
+    background: #17263e;
+    color: white;
+    font-size: 13px;
+}
+
+#ns-chat-input:focus {
+    border-color: #22d3ee;
+}
+
+#ns-chat-send {
+    width: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#06b6d4,#635bff);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#ns-chat-send:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.ns-chat-footer {
+    padding: 7px;
+    text-align: center;
+    color: #64748b;
+    font-size: 10px;
+    background: #101c31;
+}
+
+@media(max-width: 480px) {
+    #ns-chatbot-button {
+        right: 17px;
+        bottom: 18px;
+    }
+
+    #ns-chatbot {
+        right: 10px;
+        bottom: 90px;
+        width: calc(100vw - 20px);
+        height: min(560px, calc(100dvh - 110px));
+    }
+}
+

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e1d">
+    <title>Login | NewsSphere</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-layout">
+
+            <section class="auth-aside">
+
+                <a class="brand" href="index.html">
+                    News<span>Sphere</span>.
+                </a>
+
+                <div class="aside-content">
+                    <span class="aside-tag">YOUR WORLD. YOUR NEWS.</span>
+
+                    <h2>
+                        Stay informed.<br>
+                        <span>Stay ahead.</span>
+                    </h2>
+
+                    <p>
+                        Discover the stories that matter.
+                        Explore personalized news and connect
+                        with a community that shares your interests.
+                    </p>
+                </div>
+
+                <div class="aside-footer">
+                    © 2026 NewsSphere. All rights reserved.
+                </div>
+
+            </section>
+
+            <section class="auth-panel">
+
+                <div class="auth-card">
+
+                    <p class="eyebrow">WELCOME BACK</p>
+
+                    <h1>Login to your account</h1>
+
+                    <p class="subtitle">
+                        Your personalized news experience awaits.
+                    </p>
+
+                    <form id="loginForm">
+
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            required
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                        >
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                        >
+
+                        <button type="submit" id="submitBtn">
+                            Login
+                        </button>
+
+                        <p id="message" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                    <p class="switch">
+                        Don't have an account?
+                        <a href="signup.html">Sign up</a>
+                    </p>
+
+                    <a class="back" href="index.html">
+                        ← Back to home
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

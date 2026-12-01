@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | NewsSphere</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            News<span>Sphere</span>.
+        </a>
+
+        <a href="index.html" class="login-link">
+            ← Back to News
+        </a>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h1>My Profile</h1>
+
+            <div id="profileStatus">
+                Loading your profile...
+            </div>
+
+            <div id="profileDetails" hidden>
+
+                <div class="profile-picture-section">
+                    <img
+                        id="profilePicture"
+                        src="https://placehold.co/160x160?text=Profile"
+                        alt="Profile picture"
+                        width="160"
+                        height="160"
+                        style="width:160px;height:160px;object-fit:cover;border-radius:50%;"
+                    >
+
+                    <div>
+                        <label for="pictureInput">Choose Profile Picture</label>
+                        <input
+                            type="file"
+                            id="pictureInput"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <button id="uploadPicture" type="button">
+                            Upload Picture
+                        </button>
+
+                        <p id="pictureMessage" aria-live="polite"></p>
+                        <small>JPEG, PNG or WebP ? Maximum 2 MB</small>
+                    </div>
+                </div>
+
+                <h2 id="profileName"></h2>
+
+                <p id="profileUsername"></p>
+                <p id="profileEmail"></p>
+                <p id="profileDate"></p>
+
+                <hr>
+
+                <div id="editProfile">
+
+                    <h2>Edit Your Profile</h2>
+
+                    <label for="editFullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="editFullName"
+                        maxlength="100"
+                        placeholder="Enter your full name"
+                    >
+
+                    <label for="editBio">Bio</label>
+
+                    <textarea
+                        id="editBio"
+                        maxlength="500"
+                        placeholder="Tell something about yourself"
+                    ></textarea>
+
+                    <button id="saveProfile" type="button">
+                        Save Changes
+                    </button>
+
+                    <p id="saveMessage"></p>
+
+                </div>
+
+                <button id="logoutButton" type="button">
+                    Logout
+                </button>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

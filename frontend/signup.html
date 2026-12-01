@@ -1,0 +1,128 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e1d">
+    <title>Sign Up | NewsSphere</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-layout">
+
+            <section class="auth-aside">
+
+                <a class="brand" href="index.html">
+                    News<span>Sphere</span>.
+                </a>
+
+                <div class="aside-content">
+                    <span class="aside-tag">JOIN THE COMMUNITY</span>
+
+                    <h2>
+                        Your news.<br>
+                        <span>Your perspective.</span>
+                    </h2>
+
+                    <p>
+                        Create your account and discover
+                        personalized stories, explore new topics
+                        and become part of the NewsSphere community.
+                    </p>
+                </div>
+
+                <div class="aside-footer">
+                    © 2026 NewsSphere. All rights reserved.
+                </div>
+
+            </section>
+
+            <section class="auth-panel">
+
+                <div class="auth-card">
+
+                    <p class="eyebrow">GET STARTED</p>
+
+                    <h1>Create your account</h1>
+
+                    <p class="subtitle">
+                        Discover news that matters to you.
+                    </p>
+
+                    <form id="signupForm">
+
+                        <label for="fullName">Full name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            required
+                            placeholder="Your name"
+                            autocomplete="name"
+                        >
+
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            required
+                            minlength="3"
+                            placeholder="Choose username"
+                            autocomplete="username"
+                        >
+
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            required
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                        >
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            required
+                            minlength="8"
+                            placeholder="Minimum 8 characters"
+                            autocomplete="new-password"
+                        >
+
+                        <button type="submit" id="submitBtn">
+                            Create Account
+                        </button>
+
+                        <p id="message" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                    <p class="switch">
+                        Already registered?
+                        <a href="login.html">Login</a>
+                    </p>
+
+                    <a class="back" href="index.html">
+                        ← Back to Home
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

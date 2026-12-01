@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Profile | NewsSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/public-profile.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">NewsSphere</a>
+            <a href="community.html">Community</a>
+        </div>
+    </header>
+
+    <main class="public-profile-container">
+        <a href="community.html" class="back-link">← Back to Community</a>
+
+        <div id="profileStatus" class="status">Loading profile...</div>
+
+        <section id="profileCard" class="profile-card" hidden>
+            <div class="profile-cover"></div>
+            <div class="profile-info">
+                <div id="profileAvatar" class="profile-avatar">?</div>
+                <h1 id="profileName"></h1>
+                <p id="profileUsername"></p>
+                <p id="profileBio"></p>
+                <small id="profileDate"></small>
+            </div>
+        </section>
+
+        <section class="posts-section">
+            <div class="posts-heading">
+                <h2>Posts</h2>
+                <span id="postCount">0 posts</span>
+            </div>
+            <div id="postsStatus" class="status">Loading posts...</div>
+            <div id="postsList" class="posts-list" hidden></div>
+        </section>
+    </main>
+
+    <script src="js/public-profile.js"></script>
+</body>
+</html>

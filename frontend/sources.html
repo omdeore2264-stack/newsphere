@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore all trusted news publishers and RSS sources available on NewsSphere.">
+    <meta name="theme-color" content="#172B4D">
+
+    <title>News Sources | NewsSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/sources.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        News<span>Sphere</span><span class="brand-dot">.</span>
+    </a>
+
+    <div class="sources-header-label">
+        NEWS SOURCE EXPLORER
+    </div>
+
+    <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button>
+        <a href="login.html" class="signup-btn" id="loginLink">Login</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <p class="side-label">DISCOVER</p>
+
+        <a class="side-link" href="index.html"><span>⌂</span> Home</a>
+        <a class="side-link" href="explore.html"><span>◉</span> Explore</a>
+        <a class="side-link active" href="sources.html"><span>📰</span> News Sources</a>
+        <a class="side-link" href="cricket.html"><span>🏏</span> Cricket</a>
+        <a class="side-link" href="community.html"><span>♧</span> Community</a>
+        <a class="side-link" href="bookmarks.html"><span>◇</span> Bookmarks</a>
+
+        <p class="side-label">YOUR ACCOUNT</p>
+        <a class="side-link" href="profile.html"><span>♡</span> My Profile</a>
+
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <h3>Stay curious.</h3>
+            <p>Discover different publishers and perspectives from around the world.</p>
+            <a href="#publisherDirectory">Explore sources →</a>
+        </div>
+    </aside>
+
+    <main class="content sources-content">
+
+        <section class="sources-hero">
+            <div class="sources-hero-text">
+                <p class="eyebrow">THE NEWS NETWORK</p>
+                <h1>Explore your <span>news sources.</span></h1>
+                <p>
+                    Discover the publishers powering NewsSphere.
+                    Explore their feeds, categories and original websites
+                    from one place.
+                </p>
+            </div>
+
+            <div class="sources-hero-icon" aria-hidden="true">📰</div>
+        </section>
+
+        <section class="source-stats" aria-label="Source statistics">
+            <article class="source-stat-card">
+                <span class="source-stat-icon">🌐</span>
+                <div>
+                    <strong id="publisherCount">--</strong>
+                    <span>Publishers</span>
+                </div>
+            </article>
+
+            <article class="source-stat-card">
+                <span class="source-stat-icon">📡</span>
+                <div>
+                    <strong id="feedCount">--</strong>
+                    <span>RSS Feeds</span>
+                </div>
+            </article>
+
+            <article class="source-stat-card">
+                <span class="source-stat-icon">🗂️</span>
+                <div>
+                    <strong id="categoryCount">--</strong>
+                    <span>Categories</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="source-directory" id="publisherDirectory">
+
+            <div class="source-section-heading">
+                <div>
+                    <p class="eyebrow">OUR PUBLISHER NETWORK</p>
+                    <h2>All News Publishers</h2>
+                    <p>Browse every publisher and its configured RSS feeds.</p>
+                </div>
+
+                <button id="refreshSources" class="refresh-btn" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="source-controls">
+                <input
+                    type="search"
+                    id="sourceSearch"
+                    placeholder="Search publishers or feeds..."
+                    aria-label="Search news sources"
+                >
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    <option value="India">India</option>
+                    <option value="World">World</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Science">Science</option>
+                </select>
+            </div>
+
+            <p id="sourcesStatus" class="sources-status" aria-live="polite">
+                Loading news sources...
+            </p>
+
+            <div id="sourcesGrid" class="sources-grid"></div>
+
+        </section>
+
+        <footer class="main-footer">
+            <div class="footer-brand">News<span>Sphere</span>.</div>
+            <p>Discover more. Understand better. Stay informed.</p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="sources.html">News Sources</a>
+                <a href="community.html">Community</a>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 NewsSphere. Made for curious minds.
+            </div>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/chatbot.js"></script>
+
+</body>
+</html>

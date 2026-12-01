@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Interests | NewsSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: #0b1020;
+            color: #f5f7ff;
+        }
+
+        .interest-page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 55px 22px;
+        }
+
+        .interest-brand {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .interest-brand span { color: #60a5fa; }
+
+        .interest-heading {
+            text-align: center;
+            margin: 65px 0 35px;
+        }
+
+        .interest-heading .eyebrow {
+            color: #60a5fa;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .interest-heading h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin: 14px 0;
+        }
+
+        .interest-heading p {
+            color: #aab4ca;
+            line-height: 1.7;
+        }
+
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .interest-card {
+            position: relative;
+            display: block;
+            cursor: pointer;
+            border: 1px solid #303b52;
+            background: #151d30;
+            border-radius: 16px;
+            padding: 25px;
+            min-height: 145px;
+            transition: .2s ease;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-4px);
+            border-color: #60a5fa;
+        }
+
+        .interest-card.selected {
+            border: 2px solid #60a5fa;
+            background: #192c49;
+            box-shadow: 0 0 22px rgba(96,165,250,.12);
+        }
+
+        .interest-card input {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            accent-color: #60a5fa;
+            width: 19px;
+            height: 19px;
+        }
+
+        .interest-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .interest-card h3 {
+            margin: 0 0 8px;
+            font-size: 19px;
+        }
+
+        .interest-card p {
+            color: #aab4ca;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .interest-footer {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .interest-count {
+            color: #aab4ca;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .continue-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            min-width: 230px;
+        }
+
+        .continue-btn:hover { background: #2563eb; }
+
+        .continue-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .skip-btn {
+            display: block;
+            margin: 17px auto;
+            background: none;
+            border: none;
+            color: #aab4ca;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .skip-btn:hover { color: white; }
+
+        #interestMessage {
+            min-height: 22px;
+            color: #fca5a5;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .interest-grid { grid-template-columns: repeat(2, 1fr); }
+            .interest-page { padding: 30px 15px; }
+            .interest-heading { margin-top: 45px; }
+        }
+
+        @media(max-width: 420px) {
+            .interest-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="interest-page">
+        <a class="interest-brand" href="index.html">
+            News<span>Sphere</span>.
+        </a>
+
+        <section class="interest-heading">
+            <p class="eyebrow">YOUR NEWS. YOUR WORLD.</p>
+            <h1>What are you interested in?</h1>
+            <p>Choose the topics you love. We'll personalize your news experience.</p>
+        </section>
+
+        <section class="interest-grid" id="interestGrid">
+
+            <label class="interest-card">
+                <input type="checkbox" value="Technology">
+                <div class="interest-icon">💻</div>
+                <h3>Technology</h3>
+                <p>AI, gadgets, software and future innovations.</p>
+            </label>
+
+            <label class="interest-card">
+                <input type="checkbox" value="Business">
+                <div class="interest-icon">📈</div>
+                <h3>Business</h3>
+                <p>Markets, startups, finance and the economy.</p>
+            </label>
+
+            <label class="interest-card">
+                <input type="checkbox" value="Sports">
+                <div class="interest-icon">🏆</div>
+                <h3>Sports</h3>
+                <p>Cricket, football, tournaments and sports news.</p>
+            </label>
+
+            <label class="interest-card">
+                <input type="checkbox" value="Science">
+                <div class="interest-icon">🔬</div>
+                <h3>Science</h3>
+                <p>Space, research, discoveries and science.</p>
+            </label>
+
+            <label class="interest-card">
+                <input type="checkbox" value="World">
+                <div class="interest-icon">🌍</div>
+                <h3>World</h3>
+                <p>Global events, international news and updates.</p>
+            </label>
+
+            <label class="interest-card">
+                <input type="checkbox" value="India">
+                <div class="interest-icon">🇮🇳</div>
+                <h3>India</h3>
+                <p>Indian news, government, society and events.</p>
+            </label>
+
+        </section>
+
+        <section class="interest-footer">
+            <p class="interest-count" id="interestCount">
+                0 topics selected
+            </p>
+
+            <button class="continue-btn" id="continueBtn">
+                Save & Continue →
+            </button>
+
+            <button class="skip-btn" id="skipBtn">
+                Skip for now
+            </button>
+
+            <p id="interestMessage" role="status"></p>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/interests.js"></script>
+</body>
+</html>

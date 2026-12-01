@@ -1,0 +1,223 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#172B4D">
+    <meta name="description" content="Connect, share ideas and discuss what's happening with the NewsSphere community.">
+
+    <title>Community | NewsSphere</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/community.css">
+</head>
+
+<body class="community-page">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar community-topbar">
+
+        <a class="brand" href="index.html">
+            News<span>Sphere</span>.
+        </a>
+
+        <div class="community-nav">
+
+            <a href="index.html" class="community-nav-link">Home</a>
+
+            <a href="index.html#latestNews" class="community-nav-link">Explore</a>
+
+            <a href="community.html" class="community-nav-link active">Community</a>
+
+            <a href="profile.html" class="community-nav-link">My Profile</a>
+
+            <button id="logoutButton" type="button" class="community-logout">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN COMMUNITY CONTENT -->
+    <main class="community-container">
+
+        <!-- COMMUNITY HERO -->
+        <section class="community-hero">
+
+            <div class="community-hero-content">
+
+                <p class="eyebrow">NEWS & PEOPLE</p>
+
+                <h1>
+                    Your Voice.<br>
+                    <span>Your Community.</span>
+                </h1>
+
+                <p class="community-hero-description">
+                    Share your thoughts, discover new perspectives
+                    and connect with people who care about what's happening.
+                </p>
+
+                <div class="community-hero-meta">
+                    <span>✦ Share ideas</span>
+                    <span>✦ Join discussions</span>
+                    <span>✦ Stay connected</span>
+                </div>
+
+            </div>
+
+            <div class="community-hero-art" aria-hidden="true">
+                <div class="community-art-circle">
+                    <span>✦</span>
+                </div>
+                <div class="community-art-orbit"></div>
+                <div class="community-art-star star-a">✧</div>
+                <div class="community-art-star star-b">✦</div>
+            </div>
+
+        </section>
+
+
+        <!-- COMMUNITY INTRO -->
+        <section class="community-welcome">
+
+            <div>
+                <p class="eyebrow">COMMUNITY SPACE</p>
+
+                <h2>What's happening today?</h2>
+
+                <p>
+                    Share something interesting or join the conversation.
+                </p>
+            </div>
+
+            <div class="community-welcome-icon" aria-hidden="true">
+                💬
+            </div>
+
+        </section>
+
+
+        <!-- CREATE POST -->
+        <section class="create-post-card">
+
+            <div class="create-post-heading">
+
+                <div class="create-post-icon">
+                    ✎
+                </div>
+
+                <div>
+                    <h2>Create a Post</h2>
+                    <p>Share your thoughts with the community.</p>
+                </div>
+
+            </div>
+
+            <textarea
+                id="postContent"
+                maxlength="5000"
+                placeholder="What's happening? Share your thoughts..."
+                aria-label="Write your community post"
+            ></textarea>
+
+            <!-- COMMUNITY POST IMAGE UPLOAD -->
+            <div class="post-image-upload">
+
+                <input
+                    type="file"
+                    id="postImageInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <button type="button" id="selectPostImageButton">
+                    📷 Add Photo
+                </button>
+
+                <div id="postImagePreview" hidden>
+
+                    <img
+                        id="postPreviewImage"
+                        alt="Selected post image preview"
+                    >
+
+                    <button type="button" id="removePostImageButton">
+                        ✕ Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="create-post-footer">
+
+                <span id="postMessage" role="status"></span>
+
+                <button id="createPostButton" type="button">
+                    <span>Publish Post</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMMUNITY FEED -->
+        <section class="feed-section">
+
+            <div class="feed-heading">
+
+                <div>
+                    <p class="eyebrow">STAY CONNECTED</p>
+                    <h2>Latest Posts</h2>
+                    <p class="feed-subtitle">
+                        Discover what the community is sharing.
+                    </p>
+                </div>
+
+                <button id="refreshFeed" type="button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- FEED STATUS -->
+            <div id="feedStatus" role="status">
+                Loading community posts...
+            </div>
+
+
+            <!-- POSTS ARE RENDERED HERE -->
+            <div id="postFeed"></div>
+
+        </section>
+
+
+        <!-- COMMUNITY FOOTER NOTE -->
+        <section class="community-bottom-note">
+
+            <span aria-hidden="true">✦</span>
+
+            <p>
+                Great conversations start with great ideas.
+                Be respectful. Stay curious.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/community.js"></script>
+
+</body>
+</html>
