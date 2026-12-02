@@ -1,4 +1,20 @@
 
+function cleanNewsDescription(value) {
+    if (!value) return "";
+
+    const parser = new DOMParser();
+    const parsed = parser.parseFromString(String(value), "text/html");
+
+    parsed.querySelectorAll("script, style, a").forEach(element => {
+        element.remove();
+    });
+
+    return (parsed.body.textContent || "")
+        .replace(/\\s+/g, " ")
+        .trim();
+}
+
+
 /* =========================================
    NEWSSPHERE - EXPLORE PAGE
 ========================================= */
@@ -153,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const description = document.createElement("p");
         description.textContent =
-            article.description || "Read the full story.";
+            cleanNewsDescription(article.description) || "Read the full story.";
 
         const source = document.createElement("small");
         source.textContent = article.source || "NewsSphere";

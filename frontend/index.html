@@ -16,11 +16,15 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home-cricket.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/welcome-3d.css">
     <link rel="stylesheet" href="css/chatbot.css">
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/news-card-refresh.css">
+    <link rel="stylesheet" href="css/creative-redesign.css">
+    <link rel="stylesheet" href="css/premium-system.css">
+    <link rel="stylesheet" href="css/navigation-3d.css?v=1">
 </head>
 
 <body>
@@ -32,7 +36,7 @@
         </a>
 
         <div class="search-box">
-            <span aria-hidden="true">⌕</span>
+            <span aria-hidden="true">&#x1F50D;</span>
             <input
                 id="searchInput"
                 type="search"
@@ -47,7 +51,7 @@
                 class="icon-btn"
                 type="button"
                 aria-label="Toggle dark mode"
-            >•</button>
+            >&#8226;</button>
 
             <a href="login.html" class="login-link">Login</a>
 
@@ -61,7 +65,7 @@
     <div class="breaking-bar">
         <span class="breaking-label">BREAKING NEWS</span>
         <p>Stay informed. Discover the stories shaping our world.</p>
-        <span class="breaking-indicator" aria-hidden="true">•</span>
+        <span class="breaking-indicator" aria-hidden="true">&#8226;</span>
     </div>
 
     <!-- MAIN LAYOUT -->
@@ -72,46 +76,46 @@
             <p class="side-label">DISCOVER</p>
 
             <a class="side-link active" href="index.html">
-                <span>⌂</span> Home
+                <span class="side-icon" aria-hidden="true">H</span> Home
             </a>
 
             <a class="side-link" href="explore.html">
-                <span>◉</span> Explore
+                <span class="side-icon" aria-hidden="true">E</span> Explore
             </a>
 
             <a class="side-link" href="sources.html">
-                <span>📰</span> News Sources
+                <span class="side-icon" aria-hidden="true">N</span> News Sources
             </a>
             <a class="side-link" href="storyscope.html">
-                <span>◎</span> StoryScope
+                <span class="side-icon" aria-hidden="true">S</span> StoryScope
             </a>
 
-            <a class="side-link" href="cricket.html">
-                <span>🏏</span> Cricket
+            <a class="side-link" href="time-machine.html">
+                <span class="side-icon" aria-hidden="true">T</span> Time Machine
             </a>
 
             <a class="side-link" href="community.html">
-                <span>♧</span> Community
+                <span class="side-icon" aria-hidden="true">C</span> Community
             </a>
 
             <a class="side-link" href="bookmarks.html">
-                <span>◇</span> Bookmarks
+                <span class="side-icon" aria-hidden="true">B</span> Bookmarks
             </a>
 
             <p class="side-label">YOUR ACCOUNT</p>
 
             <a class="side-link" href="profile.html">
-                <span>♡</span> My Profile
+                <span class="side-icon" aria-hidden="true">P</span> My Profile
             </a>
 
             <div class="sidebar-note">
-                <span class="note-icon">✦</span>
+                <span class="note-icon">&#10022;</span>
                 <h3>Stay curious.</h3>
                 <p>
                     Explore ideas, understand perspectives
                     and discover what matters.
                 </p>
-                <a href="explore.html">Explore stories →</a>
+                <a href="explore.html">Explore stories &#8594;</a>
             </div>
         </aside>
 
@@ -132,7 +136,7 @@
                     </h1>
 
                     <p class="ns-project-year">
-                        FINAL YEAR PROJECT · 2027
+                        FINAL YEAR PROJECT &#183; 2027
                     </p>
 
                     <p class="ns-developed-label">
@@ -177,7 +181,7 @@
 
                     <div class="welcome-actions">
                         <a href="#latestNews" class="hero-primary">
-                            Explore Latest News →
+                            Explore Latest News &#8594;
                         </a>
 
                         <a href="#personalizedSection" class="hero-secondary">
@@ -186,7 +190,7 @@
                     </div>
 
                     <div class="hero-trust">
-                        <span>•</span>
+                        <span>&#8226;</span>
                         News, perspectives and knowledge in one place
                     </div>
                 </div>
@@ -196,11 +200,11 @@
                     <div class="hero-orbit orbit-two"></div>
 
                     <div class="hero-globe">
-                        ◉
+                        &#9673;
                     </div>
 
-                    <span class="hero-star star-one">✦</span>
-                    <span class="hero-star star-two">✧</span>
+                    <span class="hero-star star-one">&#10022;</span>
+                    <span class="hero-star star-two">&#10023;</span>
                 </div>
 
             </section>
@@ -215,7 +219,7 @@
                     </div>
 
                     <a href="explore.html" class="section-link">
-                        Explore all →
+                        Explore all &#8594;
                     </a>
                 </div>
 
@@ -251,13 +255,29 @@
 
             </section>
 
+            <!-- HOME LIVE CRICKET SCORE -->
+            <section class="home-cricket-section" id="homeLiveCricket">
+                <div class="home-cricket-heading">
+                    <div>
+                        <p class="home-cricket-kicker">LIVE MATCH CENTER</p>
+                        <h2>Cricket Live Scores</h2>
+                        <p class="home-cricket-subtitle">Follow the action while you explore the news.</p>
+                    </div>
+                    <button id="homeCricketRefresh" type="button">Refresh scores</button>
+                </div>
+                <div id="homeCricketMatches" class="home-cricket-grid" aria-live="polite">
+                    <p class="home-cricket-message">Loading live matches...</p>
+                </div>
+                <a class="home-cricket-more" href="cricket.html">View full cricket centre</a>
+            </section>
+
             <!-- PERSONALIZED NEWS -->
             <section class="news-section" id="personalizedSection">
 
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">PERSONALIZED FOR YOU</p>
-                        <h2>✦ Your Daily Feed</h2>
+                        <h2>&#10022; Your Daily Feed</h2>
 
                         <p class="section-description">
                             Stories selected around your interests.
@@ -299,7 +319,7 @@
                         class="refresh-btn"
                         type="button"
                     >
-                        ↻ Refresh
+                        &#8635; Refresh
                     </button>
                 </div>
 
@@ -324,7 +344,7 @@
                         </p>
                     </div>
 
-                    <span class="interest-icon">✦</span>
+                    <span class="interest-icon">&#10022;</span>
                 </div>
 
                 <div id="interestOptions" class="interest-options">
@@ -366,7 +386,7 @@
                     class="save-interests-btn"
                     type="button"
                 >
-                    Save My Interests →
+                    Save My Interests &#8594;
                 </button>
 
                 <p id="interestStatus" aria-live="polite"></p>
@@ -392,7 +412,7 @@
                 </div>
 
                 <div class="footer-bottom">
-                    Â© 2027 NewsSphere. Made for curious minds.
+                    &#169; 2027 NewsSphere. Made for curious minds.
                 </div>
 
             </footer>
@@ -403,6 +423,7 @@
     <!-- JAVASCRIPT -->
     <script src="js/api.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/home-cricket.js"></script>
 
     <!-- LOGIN-ONLY 3D WELCOME -->
     <script>
@@ -455,6 +476,8 @@
     <script src="js/chatbot.js"></script>
 </body>
 </html>
+
+
 
 
 

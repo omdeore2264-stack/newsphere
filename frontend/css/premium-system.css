@@ -1,0 +1,140 @@
+/* NewsSphere Premium Editorial System — Batch 1
+   Shared visual layer only. Existing page CSS and JavaScript are preserved. */
+:root{
+  color-scheme:light;
+  --ns-bg:#f4f6fa;--ns-paper:#fff;--ns-paper-soft:#f8f9fc;
+  --ns-ink:#17243b;--ns-muted:#68758a;--ns-line:#e4e9f1;
+  --ns-navy:#142844;--ns-blue:#315f91;--ns-accent:#c58b48;
+  --ns-accent-soft:#f6eee3;--ns-radius:18px;
+  --ns-shadow:0 10px 32px rgba(20,40,68,.07);
+  --ns-shadow-hover:0 18px 42px rgba(20,40,68,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ns-bg);color:var(--ns-ink);
+  font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body::selection{background:#e8d5b9;color:#142844}
+h1,h2,h3,h4,.brand,.hero h1,.hero-content h1{
+  font-family:"Space Grotesk","DM Sans",sans-serif;
+  letter-spacing:-.035em;
+}
+a{transition:color .18s ease,background .18s ease,border-color .18s ease}
+button,.btn,.signup-btn,.primary-btn{font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:hover,.btn:hover,.signup-btn:hover,.primary-btn:hover{transform:translateY(-1px)}
+:where(input,textarea,select){font:inherit}
+:where(input,textarea,select):focus-visible,button:focus-visible,a:focus-visible{
+  outline:3px solid rgba(197,139,72,.42);outline-offset:3px
+}
+/* Shared navigation */
+.topbar{
+  background:rgba(255,255,255,.92)!important;
+  color:var(--ns-ink)!important;border-bottom:1px solid var(--ns-line)!important;
+  box-shadow:0 4px 22px rgba(20,40,68,.035)!important;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.brand{color:var(--ns-navy)!important;font-weight:800!important;letter-spacing:-.055em}
+.brand span{color:var(--ns-blue)}
+.brand-dot{color:var(--ns-accent)!important}
+.topbar a:not(.brand){text-decoration:none}
+.side-label,.eyebrow,.section-kicker{
+  color:#9b713f!important;letter-spacing:.14em!important;font-weight:800!important
+}
+.sidebar{
+  background:var(--ns-paper)!important;border:1px solid var(--ns-line)!important;
+  border-radius:var(--ns-radius)!important;box-shadow:var(--ns-shadow)!important
+}
+.side-link{border-radius:11px;transition:background .18s ease,color .18s ease}
+.side-link:hover,.side-link.active{background:#f2f5f9!important;color:var(--ns-navy)!important}
+/* Editorial surfaces and content cards */
+:where(.news-card,.bookmark-card,.source-card,.publisher-card,.stat-card,.detail-panel,
+.story-panel,.panel,.auth-card,.profile-card,.community-card,.post-card,.match-card,
+.cricket-card,.topic-card,.interest-card,.analysis-card,.timeline-card){
+  border:1px solid var(--ns-line)!important;border-radius:var(--ns-radius)!important;
+  box-shadow:var(--ns-shadow)!important
+}
+:where(.news-card,.bookmark-card,.source-card,.publisher-card,.stat-card,.detail-panel,
+.story-panel,.panel,.auth-card,.profile-card,.community-card,.post-card,.match-card,
+.cricket-card,.topic-card,.interest-card,.analysis-card,.timeline-card){
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease
+}
+:where(.news-card,.bookmark-card,.source-card,.publisher-card,.post-card,.match-card):hover{
+  box-shadow:var(--ns-shadow-hover)!important;border-color:#d4dce8!important;
+  transform:translateY(-2px)
+}
+:where(.news-card h2,.news-card h3,.bookmark-card h3,.source-card h3,.publisher-card h3,
+.post-card h3,.match-card h3){color:var(--ns-ink)}
+:where(.news-card p,.bookmark-card p,.source-card p,.publisher-card p,.post-card p){
+  color:var(--ns-muted)
+}
+:where(.news-card img,.bookmark-card img,.source-card img,.publisher-card img){
+  display:block;max-width:100%
+}
+/* Buttons */
+:where(.signup-btn,.primary-btn,.btn-primary,.auth-button,.submit-btn,.refresh-btn,
+#refreshNews,#refreshMatches,#refreshSources,#refreshBtn){
+  border:1px solid transparent!important;border-radius:999px!important;
+  background:var(--ns-navy)!important;color:#fff!important;font-weight:700!important;
+  box-shadow:0 7px 18px rgba(20,40,68,.14)
+}
+:where(.signup-btn,.primary-btn,.btn-primary,.auth-button,.submit-btn,.refresh-btn,
+#refreshNews,#refreshMatches,#refreshSources,#refreshBtn):hover{
+  background:#24476e!important;box-shadow:0 10px 24px rgba(20,40,68,.2)
+}
+:where(.login-link,.back-link,.nav-link){color:var(--ns-blue)!important;font-weight:650}
+:where(.icon-btn,button.secondary,.secondary-btn){
+  border-radius:12px
+}
+/* Forms */
+:where(input,textarea,select){
+  border-color:#dce3ed!important;border-radius:12px!important;
+  background:#fff!important;color:var(--ns-ink)!important
+}
+:where(input,textarea,select)::placeholder{color:#9aa5b5}
+:where(input,textarea,select):focus{
+  border-color:#bd925f!important;box-shadow:0 0 0 4px rgba(197,139,72,.12)!important
+}
+/* Auth pages */
+.auth-container{background:var(--ns-bg)!important}
+.auth-card{background:#fff!important;color:var(--ns-ink)!important}
+.auth-aside{border-radius:24px!important}
+.auth-aside .brand{color:#fff!important}
+.auth-aside .brand span{color:#e5bc86!important}
+/* StoryScope and Time Machine use their own page layout; harmonize palette */
+body:has(.hero-mark) .topbar,body:has(.hero-content) .topbar{background:#fff!important}
+body:has(.hero-mark) .hero,body:has(.hero-content) .hero{
+  border-radius:24px!important
+}
+body:has(.hero-mark){background:var(--ns-bg)!important;color:var(--ns-ink)!important}
+body:has(.hero-mark) .hero{background:linear-gradient(125deg,#142844,#24476e)!important;color:#fff!important}
+body:has(.hero-mark) .hero h1,body:has(.hero-mark) .hero-copy{color:#fff!important}
+body:has(.hero-mark) .hero .eyebrow{color:#e5bc86!important}
+/* Footer and status details */
+footer{color:var(--ns-muted)}
+:where(.muted,.meta,.post-meta,.news-meta,.source-meta){color:var(--ns-muted)}
+/* Existing dark theme remains available when the app toggles .dark */
+body.dark{
+  color-scheme:dark;--ns-bg:#0d1726;--ns-paper:#142238;--ns-paper-soft:#192a40;
+  --ns-ink:#edf2f8;--ns-muted:#a5b3c5;--ns-line:#2a3b52;
+  background:var(--ns-bg)!important;color:var(--ns-ink)!important
+}
+body.dark .topbar{background:rgba(17,31,49,.94)!important;color:var(--ns-ink)!important;border-color:var(--ns-line)!important}
+body.dark .brand{color:#f4f7fb!important}
+body.dark :where(.news-card,.bookmark-card,.source-card,.publisher-card,.stat-card,.detail-panel,
+.story-panel,.panel,.auth-card,.profile-card,.community-card,.post-card,.match-card,
+.cricket-card,.topic-card,.interest-card,.analysis-card,.timeline-card,.sidebar){
+  background:var(--ns-paper)!important;color:var(--ns-ink)!important;border-color:var(--ns-line)!important
+}
+body.dark :where(.news-card h2,.news-card h3,.bookmark-card h3,.source-card h3,.publisher-card h3,
+.post-card h3,.match-card h3){color:var(--ns-ink)}
+body.dark :where(input,textarea,select){background:#101d2e!important;color:var(--ns-ink)!important;border-color:var(--ns-line)!important}
+body.dark .side-link:hover,body.dark .side-link.active{background:#20344e!important;color:#fff!important}
+@media(max-width:760px){
+  .topbar{padding-left:16px!important;padding-right:16px!important}
+  :where(.news-card,.bookmark-card,.source-card,.publisher-card,.post-card,.match-card){border-radius:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

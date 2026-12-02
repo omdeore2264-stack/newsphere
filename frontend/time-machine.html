@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+    <title>News Time Machine | NewsSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/time-machine.css">
+    <link rel="stylesheet" href="css/premium-system.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        NewsSphere <span>/ Time Machine</span>
+    </a>
+    <div class="top-actions">
+        <a href="storyscope.html" class="nav-link">StoryScope</a>
+        <a href="index.html" class="back-link">← Back to News</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">NEWS HISTORY · REIMAGINED</p>
+            <h1>Travel through <span>the story.</span></h1>
+            <p class="hero-copy">
+                Every event has a beginning. Explore how a story developed,
+                discover reports from different publishers and travel through
+                its available news history.
+            </p>
+            <div class="hero-tags">
+                <span>◷ Chronological history</span>
+                <span>◎ Multiple publishers</span>
+                <span>↗ Original sources</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="time-core">
+                <span>◷</span>
+                <small>TIME<br>TRAVEL</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Available stories</span>
+            <strong id="storyCount">—</strong>
+        </div>
+        <div class="stat-card">
+            <span>Connected reports</span>
+            <strong id="articleCount">—</strong>
+        </div>
+        <div class="stat-card">
+            <span>Publishers found</span>
+            <strong id="publisherCount">—</strong>
+        </div>
+    </section>
+
+    <div id="status" class="status" role="status">
+        Connecting to NewsSphere...
+    </div>
+
+    <section class="workspace">
+
+        <aside class="story-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE HISTORY</p>
+                    <h2>Discover stories</h2>
+                </div>
+                <span class="heading-icon">◎</span>
+            </div>
+
+            <input
+                type="search"
+                id="storySearch"
+                class="search-input"
+                placeholder="Search a topic or event..."
+                autocomplete="off"
+            >
+
+            <div id="storyList" class="story-list">
+                <div class="loading-state">Loading stories...</div>
+            </div>
+        </aside>
+
+        <section class="timeline-panel" id="timelinePanel">
+
+            <div class="empty-state">
+                <div class="empty-icon">◷</div>
+                <h2>Your journey starts here</h2>
+                <p>Select a story to explore its available history.</p>
+            </div>
+
+        </section>
+
+    </section>
+
+    <footer>
+        <span>NewsSphere · News Time Machine</span>
+        <span>History based on available archived reports</span>
+    </footer>
+
+</main>
+
+<script src="js/time-machine.js"></script>
+</body>
+</html>

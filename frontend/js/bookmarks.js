@@ -1,3 +1,19 @@
+
+function cleanNewsDescription(value) {
+    if (!value) return "";
+
+    const parser = new DOMParser();
+    const parsed = parser.parseFromString(String(value), "text/html");
+
+    parsed.querySelectorAll("script, style, a").forEach(element => {
+        element.remove();
+    });
+
+    return (parsed.body.textContent || "")
+        .replace(/\\s+/g, " ")
+        .trim();
+}
+
 ﻿const bookmarkGrid = document.getElementById("bookmarkGrid");
 const bookmarkStatus = document.getElementById("bookmarkStatus");
 
@@ -52,7 +68,7 @@ async function loadBookmarks() {
             title.textContent = article.title || "Untitled story";
 
             const description = document.createElement("p");
-            description.textContent = article.description || "No description available.";
+            description.textContent = cleanNewsDescription(article.description) || "No description available.";
 
             const actions = document.createElement("div");
             actions.className = "bookmark-actions";

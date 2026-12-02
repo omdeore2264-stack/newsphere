@@ -18,8 +18,14 @@ from backend.models.story import Story
 from backend.models.story_article import StoryArticle
 
 from backend.routes import auth, users, news, posts, ai, bookmarks, categories, chat
-from backend.routes import preferences, recommendations, profile, cricket, storyscope
-
+from backend.routes import (
+    preferences,
+    recommendations,
+    profile,
+    cricket,
+    storyscope,
+    time_machine
+)
 
 Base.metadata.create_all(bind=engine)
 
@@ -50,6 +56,7 @@ app.include_router(categories.router, prefix="/api")
 app.include_router(profile.router, prefix="/api")
 app.include_router(cricket.router, prefix="/api")
 app.include_router(storyscope.router, prefix="/api")
+app.include_router(time_machine.router, prefix="/api")
 
 
 @app.get("/")
@@ -78,4 +85,3 @@ app.mount(
     StaticFiles(directory="uploads/community_posts"),
     name="community_posts"
 )
-

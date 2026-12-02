@@ -1,9 +1,14 @@
 ﻿import json
 import re
 import html
+import time
 
 from google import genai
 from backend.config import settings
+
+
+MODEL_NAME = "gemini-3.5-flash-lite"
+MAX_RETRIES = 3
 
 
 def analyze_story(headline, articles):
@@ -80,12 +85,49 @@ Use this exact JSON structure:
 If no conflicts or claims are identifiable, return empty arrays.
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
-    )
+    response = None
 
-    if not response.text:
+    for attempt in range(MAX_RETRIES):
+        try:
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt
+            )
+            break
+
+        except Exception as error:
+            error_message = str(error).upper()
+
+            temporary_error = any(
+                marker in error_message
+                for marker in [
+                    "UNAVAILABLE",
+                    "503",
+                    "500",
+                    "502",
+                    "504",
+                    "INTERNAL SERVER ERROR",
+                    "SERVICE UNAVAILABLE"
+                ]
+            )
+
+            if not temporary_error:
+                raise
+
+            if attempt == MAX_RETRIES - 1:
+                raise RuntimeError(
+                    "Gemini AI is temporarily unavailable. Please try again later."
+                ) from error
+
+            wait_time = 2 ** (attempt + 1)
+            print(
+                f"StoryScope Gemini temporary error. "
+                f"Retry {attempt + 1}/{MAX_RETRIES - 1} "
+                f"after {wait_time} seconds."
+            )
+            time.sleep(wait_time)
+
+    if response is None or not response.text:
         raise ValueError("AI returned an empty analysis")
 
     raw = response.text.strip()
@@ -100,8 +142,13 @@ If no conflicts or claims are identifiable, return empty arrays.
         ) from error
 
     required = [
-        "summary", "key_facts", "perspectives",
-        "claims", "timeline", "conflicts", "limitations"
+        "summary",
+        "key_facts",
+        "perspectives",
+        "claims",
+        "timeline",
+        "conflicts",
+        "limitations"
     ]
 
     if not isinstance(result, dict) or any(

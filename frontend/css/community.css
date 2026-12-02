@@ -882,3 +882,61 @@
     }
 
 }
+
+/* COMMUNITY PROFILE AVATAR FIX */
+.community-page .community-avatar {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    flex: 0 0 42px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--community-navy) !important;
+    color: #ffffff !important;
+}
+
+.community-page .community-avatar-image {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    display: block !important;
+}
+
+
+/* COMMUNITY POST AUTHOR LAYOUT FIX */
+.community-page .post-author {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.community-page .post-card h3.post-author-name::before {
+    content: none !important;
+    display: none !important;
+}
+
+.community-page .post-author-details {
+    min-width: 0;
+}
+
+.community-page .post-date {
+    margin: 4px 0 0 !important;
+}
+
+.community-page .community-post-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 420px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 14px;
+}
+

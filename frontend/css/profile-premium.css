@@ -1,0 +1,307 @@
+﻿/* =========================================
+   NEWSSPHERE - PREMIUM PROFILE DESIGN
+   Separate CSS - Login/Signup unaffected
+========================================= */
+
+body:has(#profileDetails) {
+    background:
+        radial-gradient(circle at 15% 10%, rgba(95,80,190,.12), transparent 35%),
+        linear-gradient(135deg, #101827, #18243b) !important;
+    color: #f4f6ff;
+}
+
+body:has(#profileDetails) .auth-container {
+    min-height: calc(100vh - 70px);
+    align-items: flex-start;
+    padding: 30px 20px 45px;
+}
+
+body:has(#profileDetails) .auth-card {
+    width: 100%;
+    max-width: 860px;
+    padding: 26px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 24px;
+    background: #17233b;
+    box-shadow: 0 18px 45px rgba(0,0,0,.30);
+    animation: profileEnter .45s ease both;
+}
+
+@keyframes profileEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+body:has(#profileDetails) .auth-card h1 {
+    color: #ffffff;
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+body:has(#profileDetails) .eyebrow {
+    color: #bcb0ff;
+}
+
+body:has(#profileDetails) #profileDetails {
+    margin-top: 12px;
+}
+
+body:has(#profileDetails) #profileName {
+    color: #ffffff !important;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 8px 0 10px;
+}
+
+body:has(#profileDetails) #profileDetails h2 {
+    color: #e9e5ff;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+body:has(#profileDetails) .profile-picture-section {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    background: #202f4b;
+    box-shadow: 0 8px 20px rgba(0,0,0,.20);
+}
+
+body:has(#profileDetails) #profilePicture {
+    width: 120px !important;
+    height: 120px !important;
+    flex: 0 0 120px;
+    border: 4px solid #9b8cff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 5px 16px rgba(0,0,0,.30);
+}
+
+body:has(#profileDetails) .profile-picture-section label {
+    display: block;
+    color: #e5edff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+body:has(#profileDetails) #pictureInput {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    background: #101a30;
+    color: #e5edff;
+}
+
+body:has(#profileDetails) #profileDetails > p {
+    margin: 5px 0;
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    background: #243653;
+    color: #e5edff !important;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+body:has(#profileDetails) #profileDetails hr {
+    border: 0;
+    height: 1px;
+    margin: 14px 0;
+    background: rgba(169,154,255,.35);
+}
+
+body:has(#profileDetails) #editProfile {
+    margin-top: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    background: #1d2b45;
+    text-align: left;
+}
+
+body:has(#profileDetails) #editProfile h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+body:has(#profileDetails) #editProfile label {
+    display: block;
+    margin: 9px 0 7px;
+    color: #e5edff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body:has(#profileDetails) #editProfile input,
+body:has(#profileDetails) #editProfile textarea {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    outline: none;
+    background: #101a30;
+    color: #ffffff;
+    font: 13px 'DM Sans', sans-serif;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+body:has(#profileDetails) #editProfile textarea {
+    min-height: 70px !important;
+    height: 70px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+body:has(#profileDetails) #editProfile input:focus,
+body:has(#profileDetails) #editProfile textarea:focus {
+    border-color: #9b8cff;
+    box-shadow: 0 0 0 3px rgba(155,140,255,.13);
+}
+
+body:has(#profileDetails) #uploadPicture,
+body:has(#profileDetails) #saveProfile {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #795cf5, #397de9);
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s ease, filter .2s ease;
+}
+
+body:has(#profileDetails) #uploadPicture:hover,
+body:has(#profileDetails) #saveProfile:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+body:has(#profileDetails) #pictureMessage,
+body:has(#profileDetails) #saveMessage {
+    color: #83e6b1;
+    font-size: 12px;
+}
+
+body:has(#profileDetails) #profileDetails small {
+    display: block;
+    margin-top: 8px;
+    color: #aebbd3;
+}
+
+body:has(#profileDetails) #logoutButton {
+    margin-top: 16px;
+    border: 1px solid rgba(255,130,149,.25);
+    background: rgba(126,47,75,.35);
+    color: #ffb4c2;
+}
+
+body:has(#profileDetails) .topbar .login-link {
+    color: #e5edff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    body:has(#profileDetails) .auth-container {
+        padding: 24px 12px 40px;
+    }
+
+    body:has(#profileDetails) .auth-card {
+        padding: 20px 15px;
+        border-radius: 18px;
+    }
+
+    body:has(#profileDetails) .profile-picture-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    body:has(#profileDetails) #profilePicture {
+        width: 110px !important;
+        height: 110px !important;
+        flex-basis: 110px;
+    }
+
+    body:has(#profileDetails) #editProfile {
+        padding: 17px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(#profileDetails) .auth-card {
+        animation: none;
+    }
+}
+
+/* =========================================
+   PROFILE - TEXT VISIBILITY & COLOR FIX
+========================================= */
+
+body:has(#profileDetails) .auth-card,
+body:has(#profileDetails) #editProfile {
+    color: #ffffff !important;
+}
+
+body:has(#profileDetails) #profileName,
+body:has(#profileDetails) #profileDetails h2,
+body:has(#profileDetails) #editProfile h2 {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+body:has(#profileDetails) #profileUsername,
+body:has(#profileDetails) #profileEmail,
+body:has(#profileDetails) #profileDate {
+    color: #f1f5ff !important;
+    background: #17243a !important;
+    opacity: 1 !important;
+}
+
+body:has(#profileDetails) #logoutButton {
+    background: #382330 !important;
+    color: #ffd6df !important;
+    border: 1px solid #795064 !important;
+    box-shadow: none !important;
+}
+
+body:has(#profileDetails) #logoutButton:hover {
+    background: #493040 !important;
+    color: #ffffff !important;
+}
+
+body:has(#profileDetails) #uploadPicture,
+body:has(#profileDetails) #saveProfile {
+    background: #344f91 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body:has(#profileDetails) #uploadPicture:hover,
+body:has(#profileDetails) #saveProfile:hover {
+    background: #405fa9 !important;
+    filter: none !important;
+}
+
+body:has(#profileDetails) #editProfile label,
+body:has(#profileDetails) .profile-picture-section label {
+    color: #ffffff !important;
+}
+
+body:has(#profileDetails) #profileDetails > p {
+    color: #f1f5ff !important;
+    background: #1c2b43 !important;
+}
+

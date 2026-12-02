@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +11,8 @@
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/chatbot.css">
     <link rel="stylesheet" href="css/cricket.css">
+    <link rel="stylesheet" href="css/premium-system.css">
+    <link rel="stylesheet" href="css/navigation-3d.css?v=1">
 </head>
 
 <body>
@@ -43,8 +46,8 @@
             <section class="cricket-heading">
                 <div>
                     <p class="cricket-eyebrow">NEWSSPHERE SPORTS</p>
-                    <h1>Live Cricket Scores 🏏</h1>
-                    <p>Follow ongoing cricket matches with live scores, wickets and overs.</p>
+                    <h1>Cricket Dashboard 🏏</h1>
+                    <p>Live scores, upcoming fixtures and match results.</p>
                 </div>
 
                 <button id="refreshMatches" class="refresh-btn" type="button">
@@ -52,21 +55,34 @@
                 </button>
             </section>
 
-            <section class="cricket-stats live-only-stats" aria-label="Live match statistics">
-    <article class="cricket-stat">
-        <span><i class="live-dot"></i> LIVE MATCHES RIGHT NOW</span>
-        <strong id="liveCount">—</strong>
-    </article>
-</section>
+            <section class="cricket-stats" aria-label="Match statistics">
+                <article class="cricket-stat">
+                    <span>🔴 Live Matches</span>
+                    <strong id="liveCount">—</strong>
+                </article>
+                <article class="cricket-stat">
+                    <span>📅 Upcoming</span>
+                    <strong id="upcomingCount">—</strong>
+                </article>
+                <article class="cricket-stat">
+                    <span>🏆 Completed</span>
+                    <strong id="completedCount">—</strong>
+                </article>
+            </section>
 
             <section class="matches-section">
                 <div class="matches-toolbar">
                     <div>
-                        <h2>Live Match Center</h2>
+                        <h2>Match Center</h2>
                         <p id="matchSubtitle">Loading cricket matches...</p>
                     </div>
 
-                    <div class="live-only-label"><span class="live-dot"></span> LIVE SCORES</div>
+                    <div class="match-tabs" role="group" aria-label="Filter matches">
+                        <button class="match-tab active" data-status="live" type="button">Live</button>
+                        <button class="match-tab" data-status="upcoming" type="button">Upcoming</button>
+                        <button class="match-tab" data-status="completed" type="button">Completed</button>
+                        <button class="match-tab" data-status="all" type="button">All</button>
+                    </div>
                 </div>
 
                 <div id="matchesContainer" class="matches-grid">
@@ -80,4 +96,3 @@
     <script src="js/chatbot.js"></script>
 </body>
 </html>
-
