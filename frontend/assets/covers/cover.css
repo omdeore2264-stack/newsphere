@@ -1,0 +1,47 @@
+body[data-page=profile] #reader .landscape,.public-profile-container .profile-cover{
+ position:relative;width:100%;height:auto;aspect-ratio:3.2;background:#164739 url("../reader/sahyadri.png") center/cover no-repeat;
+}
+html.night body[data-page=profile] #reader .landscape{filter:none}
+html.night body[data-page=profile] #reader .landscape::before,html.night .public-profile-container .profile-cover{filter:invert(1) hue-rotate(195deg)}
+#reader .landscape::before{content:'';position:absolute;inset:0;background:inherit}
+#reader .identityRow{position:relative}
+#reader #coverButton{display:flex;align-items:center;gap:7px;position:absolute;top:16px;right:16px;background:#fffffff2;color:#063e30;border:1px solid #fffc;box-shadow:0 3px 12px #07271618;padding:9px 15px;border-radius:26px;font:600 14px system-ui}
+#reader #coverButton:hover{background:white;box-shadow:0 3px 16px #07271645}
+#reader #coverEditor{width:min(780px,95vw);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,26px);border-radius:20px;background:white;color:#10372d;border:0;box-shadow:0 12px 60px #03251c30;color-scheme:light}
+#reader #coverEditor::backdrop{background:#032b24ab;backdrop-filter:blur(6px)}
+#reader #coverEditor .ce-head,#reader #coverEditor .ce-tools,#reader #coverEditor .ce-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+#reader #coverEditor canvas{display:block;width:100%;aspect-ratio:3.2;height:auto;border-radius:13px;margin:15px 0 8px;background:#e3f2ec;touch-action:none;cursor:grab}
+#reader #coverEditor canvas:active{cursor:grabbing}
+#reader #coverEditor label{display:flex;align-items:center;gap:12px;margin:0;flex:1;min-width:140px}
+#reader #coverEditor input[type=range]{width:100%;padding:0;border:0;accent-color:#006649;min-height:32px}
+#reader #coverEditor .ce-tools{padding:6px 0 12px;border-bottom:1px solid #dfe7e2}
+#reader #coverEditor .ce-label{font:600 15px system-ui;margin:14px 0 10px}
+#reader #coverEditor .ce-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#reader #coverEditor .ce-option{background:#f7faf8;border:2px solid transparent;border-radius:12px;padding:3px;font:600 13px system-ui;color:#194235;overflow:hidden}
+#reader #coverEditor .ce-option[aria-pressed=true]{border-color:#007853;background:#e3f6eb}
+#reader #coverEditor .ce-option span{display:block;border-radius:7px;width:100%;aspect-ratio:3.45;background-position:center;background-size:cover;margin-bottom:4px}
+#reader #coverEditor .ce-actions{justify-content:flex-end;margin-top:10px}
+#reader #coverEditor .ce-plain{border:0;background:none;font:600 13px system-ui;color:#00654c;padding:9px 0;margin-right:auto}
+#reader #ceMessage{min-height:21px;font-size:13px;color:#41635a;margin:10px 0 0}
+#reader #coverNotice:not(:empty){display:block;padding:10px 20px;color:#00543c;font-size:14px}
+#reader #coverEditor .ce-head .outline{font-size:13px;min-height:36px;padding:8px 13px}
+#reader #coverEditor .ce-label small{font-weight:400}
+@media(max-width:600px){
+ #reader #coverButton{top:8px;right:8px;padding:6px 10px;font-size:12px}
+ #reader #coverEditor .ce-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reader #coverEditor .ce-actions .ce-plain{width:100%;text-align:left}
+ #reader #coverEditor .ce-actions{gap:6px}
+ #reader #coverEditor .ce-actions button{padding:9px 12px}
+ #reader #coverEditor h2{font-size:20px}
+ #reader #coverEditor .ce-option{font-size:12px}
+ #reader #coverEditor .ce-option span{aspect-ratio:3.8}
+ #reader #coverEditor .ce-tools{display:block}
+ #reader #coverEditor .ce-tools label{font-size:13px}
+ #reader .identityRow .portrait{margin-top:-38px;width:92px;height:92px}
+ .public-profile-container .profile-avatar{width:88px;height:88px;margin-top:-32px}
+}
+@media(max-width:600px){
+ #reader #coverEditor .ce-tools{display:grid;grid-template-columns:1fr auto;gap:0 12px}
+ #reader #coverEditor .ce-tools label{grid-column:1/-1}
+ #reader #ceScale{font-size:13px}
+}

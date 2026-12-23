@@ -1,10 +1,10 @@
-import traceback
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from backend.dependencies import get_current_user
 from backend.models.user import User
 from backend.services.ai_service import summarize_article
+from backend.security_logging import security_logger
 
 router = APIRouter(prefix="/ai", tags=["NewsSphere AI"])
 
@@ -33,13 +33,16 @@ def summarize_news(
         )
         return {"summary": summary, "language": data.language}
 
-    except ValueError as error:
-        raise HTTPException(status_code=503, detail=str(error))
+    except ValueError:
+        security_logger.error("ai_summarization_unavailable")
+        raise HTTPException(
+            status_code=503,
+            detail="AI summarization is currently unavailable"
+        )
 
     except Exception:
-        print("GEMINI API ERROR:")
-        traceback.print_exc()
+        security_logger.error("ai_summarization_failed")
         raise HTTPException(
             status_code=502,
-            detail="AI summarization failed. Check backend terminal."
+            detail="AI summarization failed. Please try again."
         )

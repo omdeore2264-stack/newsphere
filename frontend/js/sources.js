@@ -1,4 +1,4 @@
-﻿const SOURCES_API = "http://127.0.0.1:8000/api/news/sources";
+const SOURCES_API = "http://127.0.0.1:8000/api/news/sources";
 
 const sourcesGrid = document.getElementById("sourcesGrid");
 const sourcesStatus = document.getElementById("sourcesStatus");
@@ -15,6 +15,18 @@ function escapeSourceHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[char]);
+}
+
+function safeSourceURL(value) {
+    if (typeof value !== "string" || !value.trim()) return "#";
+    try {
+        const url = new URL(value);
+        if (!["http:", "https:"].includes(url.protocol)) return "#";
+        if (url.username || url.password) return "#";
+        return url.href;
+    } catch {
+        return "#";
+    }
 }
 
 function updateSourceStats(publishers) {
@@ -97,7 +109,7 @@ function renderPublishers() {
 
                         <a
                             class="feed-website"
-                            href="${escapeSourceHTML(feed.url)}"
+                            href="${escapeSourceHTML(safeSourceURL(feed.url))}"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -162,21 +174,5 @@ document.getElementById("refreshSources").addEventListener(
     "click",
     loadNewsSources
 );
-
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-
-    const isDark = document.body.classList.contains("dark-mode");
-
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    themeToggle.textContent = isDark ? "☀" : "☾";
-});
-
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark-mode");
-    themeToggle.textContent = "☀";
-}
 
 loadNewsSources();

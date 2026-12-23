@@ -1,4 +1,16 @@
 
+function safeURL(value) {
+    try {
+        const url = new URL(value);
+        return ["http:", "https:"].includes(url.protocol) &&
+               !url.username && !url.password
+            ? url.href
+            : "";
+    } catch {
+        return "";
+    }
+}
+
 const newsGrid = document.getElementById("newsGrid");
 const newsStatus = document.getElementById("newsStatus");
 const searchInput = document.getElementById("searchInput");
@@ -17,23 +29,31 @@ function cleanNewsDescription(value) {
         .trim();
 }
 
+let requestNumber = 0;
 async function loadNews(category = "") {
+    const request = ++requestNumber;
+    searchInput.value = "";
     activeCategory = category;
     newsStatus.textContent = "Loading latest stories...";
+    currentArticles = [];
+    document.getElementById(newsGrid.id+"More")?.remove();
     newsGrid.innerHTML = "";
 
     try {
         const result = await getNews(category);
+        if (request !== requestNumber) return;
         currentArticles = result.articles || [];
         renderNews(currentArticles);
         newsStatus.textContent = `${currentArticles.length} stories available`;
     } catch (error) {
+        if (request !== requestNumber) return;
         newsStatus.textContent = "Unable to load news. Check backend connection.";
         newsGrid.innerHTML = '<div class="empty-state">News could not be loaded.</div>';
     }
 }
 
 function renderNews(articles, targetGrid = newsGrid) {
+    document.getElementById(targetGrid.id+"More")?.remove();
     targetGrid.innerHTML = "";
 
     if (!articles.length) {
@@ -41,15 +61,16 @@ function renderNews(articles, targetGrid = newsGrid) {
         return;
     }
 
-    articles.forEach(article => {
+    const appendStory = article => {
         const card = document.createElement("article");
         card.className = "news-card";
 
         const image = document.createElement("img");
         image.className = "news-image";
-        image.alt = "News image";
-        image.src = article.image_url || "https://placehold.co/600x350?text=NewsSphere";
-        image.onerror = () => image.src = "https://placehold.co/600x350?text=NewsSphere";
+        image.alt = "";
+        image.loading = targetGrid.children.length < 3 ? "eager" : "lazy";
+        image.src = safeURL(article.image_url) || "assets/cover.svg";
+        image.onerror = () => { image.onerror = null; image.src = "assets/cover.svg"; };
 
         const body = document.createElement("div");
         body.className = "news-body";
@@ -66,15 +87,15 @@ function renderNews(articles, targetGrid = newsGrid) {
 
         const link = document.createElement("a");
         link.className = "read-more";
-        link.textContent = "Read Full Story →";
-        link.href = article.url || "#";
+        link.textContent = "Read story →";
+        link.href = safeURL(article.url) || "#";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
         // BOOKMARK BUTTON
         const bookmarkButton = document.createElement("button");
         bookmarkButton.className = "bookmark-btn";
-        bookmarkButton.textContent = "☆ Save Bookmark";
+        bookmarkButton.textContent = "☆ Save";
 
         bookmarkButton.addEventListener("click", async () => {
             const token = localStorage.getItem("newsphere_token");
@@ -97,7 +118,7 @@ function renderNews(articles, targetGrid = newsGrid) {
 
             } catch (error) {
                 alert(error.message);
-                bookmarkButton.textContent = "☆ Save Bookmark";
+                bookmarkButton.textContent = "☆ Save";
             } finally {
                 bookmarkButton.disabled = false;
             }
@@ -105,6 +126,7 @@ function renderNews(articles, targetGrid = newsGrid) {
 
         // AI LANGUAGE SELECTOR
         const language = document.createElement("select");
+        language.setAttribute("aria-label", "Summary language");
         language.className = "ai-language";
 
         ["English", "Marathi", "Hindi"].forEach(lang => {
@@ -117,7 +139,7 @@ function renderNews(articles, targetGrid = newsGrid) {
         // AI SUMMARIZER BUTTON
         const aiButton = document.createElement("button");
         aiButton.className = "ai-summary-btn";
-        aiButton.textContent = "🤖 AI Summarize";
+        aiButton.textContent = "✦ Summarize";
 
         const summary = document.createElement("div");
         summary.className = "ai-summary-result";
@@ -192,7 +214,7 @@ function renderNews(articles, targetGrid = newsGrid) {
             } finally {
                 aiButton.disabled = false;
                 regenerateButton.disabled = false;
-                aiButton.textContent = "🤖 AI Summarize";
+                aiButton.textContent = "✦ Summarize";
             }
         }
 
@@ -226,8 +248,11 @@ function renderNews(articles, targetGrid = newsGrid) {
         );
 
         card.append(image, body);
+        window.mhStamp(article,title);
         targetGrid.appendChild(card);
-    });
+    };
+    if(targetGrid===newsGrid) window.mhPage(targetGrid,articles,appendStory);
+    else articles.forEach(appendStory);
 }
 
 // CATEGORY FILTER
@@ -251,85 +276,10 @@ searchInput.addEventListener("input", () => {
         `${article.title} ${article.description} ${article.source}`.toLowerCase().includes(query)
     );
 
+    newsStatus.textContent = filtered.length + " results";
     renderNews(filtered);
 });
 
-// THEME
-function updateThemeButton() {
-    const button = document.getElementById("themeToggle");
-
-    if (button) {
-        button.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-        });
-    }
-}
-
-// AUTHENTICATION NAVIGATION + PROFILE PICTURE
-async function updateAuthNavigation() {
-    const token = localStorage.getItem("newsphere_token");
-    const actions = document.querySelector(".header-actions");
-
-    if (actions && token) {
-        actions.innerHTML = `
-            <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
-
-            <a href="profile.html" class="nav-profile-link" aria-label="My Profile">
-                <img
-                    id="navProfilePicture"
-                    class="nav-profile-picture"
-                    src="https://placehold.co/80x80?text=User"
-                    alt="My Profile"
-                >
-            </a>
-
-            <button id="logoutBtn" class="signup-btn">Logout</button>
-        `;
-
-        const profilePicture = document.getElementById("navProfilePicture");
-
-        profilePicture.onerror = () => {
-            profilePicture.src = "https://placehold.co/80x80?text=User";
-        };
-
-        try {
-            const response = await fetch(`${API_BASE_URL}/users/me`, {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
-
-            if (response.status === 401) {
-                localStorage.removeItem("newsphere_token");
-                window.location.reload();
-                return;
-            }
-
-            if (!response.ok) {
-                throw new Error("Could not load user profile");
-            }
-
-            const user = await response.json();
-
-            if (user.profile_picture) {
-                profilePicture.src =
-                    `http://127.0.0.1:8000${user.profile_picture}?v=${Date.now()}`;
-            }
-
-        } catch (error) {
-            console.error("Navbar profile picture error:", error);
-        }
-
-        document.getElementById("logoutBtn").addEventListener("click", () => {
-            localStorage.removeItem("newsphere_token");
-            window.location.reload();
-        });
-    }
-
-    updateThemeButton();
-}
-
-updateAuthNavigation();
 loadNews();
 
 // PERSONALIZED NEWS
@@ -408,3 +358,4 @@ if (interestOptions && saveInterestsButton) {
 
     loadSavedInterests();
 }
+

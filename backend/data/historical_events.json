@@ -1,0 +1,120 @@
+﻿
+[
+  {
+    "title": "Wright Brothers First Powered Flight",
+    "slug": "wright-brothers-first-powered-flight-1903",
+    "event_date": "1903-12-17",
+    "year": 1903,
+    "summary": "Orville and Wilbur Wright achieved the first successful controlled powered flights of a heavier-than-air aircraft at Kitty Hawk, North Carolina.",
+    "description": "On 17 December 1903, Orville Wright piloted the Wright Flyer during the first successful powered flight. The first flight lasted 12 seconds and covered 120 feet. The brothers completed four powered flights that day.",
+    "significance": "This achievement marked a major milestone in aviation and helped establish the foundations of powered human flight.",
+    "category": "Science & Technology",
+    "tags": ["aviation", "invention", "Wright Brothers", "flight"],
+    "location": "Kitty Hawk, North Carolina",
+    "country": "United States",
+    "sources": [
+      {
+        "title": "The Wright Flyer - National Park Service",
+        "url": "https://www.nps.gov/articles/wrightflyer.htm"
+      },
+      {
+        "title": "First Flights: December 17, 1903 - National Park Service",
+        "url": "https://www.nps.gov/places/6-first-flights-december-17-1903.htm"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  {
+    "title": "Apollo 11 First Crewed Moon Landing",
+    "slug": "apollo-11-first-crewed-moon-landing-1969",
+    "event_date": "1969-07-20",
+    "year": 1969,
+    "summary": "Apollo 11 achieved the first crewed landing on the Moon, with astronauts Neil Armstrong and Buzz Aldrin reaching the lunar surface.",
+    "description": "NASA's Apollo 11 mission landed its lunar module Eagle in the Sea of Tranquility on 20 July 1969. Neil Armstrong and Buzz Aldrin explored the lunar surface while Michael Collins remained in lunar orbit in the command module.",
+    "significance": "The mission became a landmark in human space exploration and demonstrated the achievement of a crewed lunar landing.",
+    "category": "Space Exploration",
+    "tags": ["NASA", "Apollo 11", "Moon landing", "space"],
+    "location": "Sea of Tranquility, Moon",
+    "country": null,
+    "sources": [
+      {
+        "title": "Apollo 11 - NASA National Space Science Data Center",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html"
+      },
+      {
+        "title": "Apollo 11 Mission - NASA",
+        "url": "https://www.nasa.gov/mission/apollo-11/"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  {
+    "title": "Partition of Bengal (1905)",
+    "slug": "partition-of-bengal-1905",
+    "event_date": "1905-10-16",
+    "year": 1905,
+    "summary": "The British partition of Bengal under Lord Curzon triggered widespread protests and helped launch the Swadeshi and Boycott movements.",
+    "description": "On 16 October 1905, the partition of Bengal came into effect under the British administration during Lord Curzon's viceroyalty. The new province of Eastern Bengal and Assam was created. The British government described the change as an administrative reorganisation, while Indian nationalists opposed it and viewed it as an attempt to weaken Bengal's political unity. Protests spread across Bengal. A boycott resolution had been adopted at a major meeting in Calcutta on 7 August 1905. People promoted Indian-made goods, boycotted foreign products and supported national education.",
+    "significance": "The partition became a major catalyst for Indian nationalism. It strengthened the Swadeshi and Boycott movements, encouraged indigenous industries and expanded political participation. The partition was annulled in 1911.",
+    "category": "Indian History",
+    "tags": [
+      "Partition of Bengal",
+      "Lord Curzon",
+      "Swadeshi Movement",
+      "Boycott Movement",
+      "Indian Nationalism"
+    ],
+    "location": "Bengal Presidency, British India",
+    "country": "India",
+    "sources": [
+      {
+        "title": "Partition of Bengal, 1905 - Banglapedia",
+        "url": "https://en.banglapedia.org/index.php?title=Partition_of_Bengal%2C_1905"
+      },
+      {
+        "title": "Indian National Movement 1905-1911 - INFLIBNET",
+        "url": "https://ebooks.inflibnet.ac.in/icp01/chapter/ndian-national-movement-1905-1911-vandemataram-and-swadeshi-movements/"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  {
+    "title": "All-India Muslim League Founded",
+    "slug": "all-india-muslim-league-founded-1906",
+    "event_date": "1906-12-30",
+    "year": 1906,
+    "summary": "The All-India Muslim League was founded in Dhaka on 30 December 1906 as a political organisation intended to represent and advance the political interests of Muslims in British India.",
+    "description": "On 30 December 1906, Muslim leaders gathered at Shahbag in Dacca (now Dhaka) after the annual session of the All-India Muhammadan Educational Conference. Nawab Salimullah proposed the creation of an all-India political organisation to safeguard and advance the political rights and interests of Muslims. The proposal was supported by Hakim Ajmal Khan and adopted at the meeting chaired by Nawab Viqar-ul-Mulk. The organisation became known as the All-India Muslim League. Its founding objectives included representing Muslim political interests, maintaining loyalty to the British government and promoting relations with other communities. The League later became a major political force in the history of the Indian subcontinent.",
+    "significance": "The foundation of the All-India Muslim League marked an important development in organised political representation in British India. Its political role evolved significantly over subsequent decades and it later became central to the Pakistan Movement.",
+    "category": "Indian History",
+    "tags": [
+      "All-India Muslim League",
+      "Nawab Salimullah",
+      "Hakim Ajmal Khan",
+      "Viqar-ul-Mulk",
+      "British India",
+      "Dhaka"
+    ],
+    "location": "Shahbag, Dacca (present-day Dhaka)",
+    "country": "Bangladesh",
+    "sources": [
+      {
+        "title": "Muslim League - Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Muslim_League"
+      },
+      {
+        "title": "Nawab Family of Dhaka - Banglapedia",
+        "url": "https://en.banglapedia.org/index.php/Nawab_Family_of_Dhaka"
+      },
+      {
+        "title": "The All-India Muslim League - IGNCA",
+        "url": "https://ignca.gov.in/Asi_data/75275.pdf"
+      },
+      {
+        "title": "Institutional Collections - Prime Ministers Museum and Library",
+        "url": "https://pmml.nic.in/downloadNmmlManuscripts"
+      }
+    ],
+    "verification_status": "verified"
+  }
+]

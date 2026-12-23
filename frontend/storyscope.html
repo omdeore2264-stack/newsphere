@@ -4,30 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StoryScope | NewsSphere</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/storyscope.css">
-    <link rel="stylesheet" href="css/premium-system.css">
-</head>
-<body>
-<header class="topbar">
-    <a class="brand" href="index.html">NewsSphere <span>/ StoryScope</span></a>
-    <div class="top-actions">
-        <a href="index.html" class="back-link">← Back to News</a>
-        <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
-    </div>
-</header>
 
-<main class="container">
+<link rel="stylesheet" href="css/storyscope.css">
+
+<link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/emerald.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/ns-brand/newsphere-icon.png?v=nslogo2">
+    <link rel="preload" as="image" href="assets/ns-brand/newsphere.png?v=nslogo2">
+    <link rel="stylesheet" href="assets/ns-brand/branding.css?v=nslogo2">
+    
+    
+    <meta name="theme-color" content="#005943">
+</head>
+<body data-page="storyscope">
+    <script src="js/emerald.js?v=nslogo2"></script>
+
+<div class="layout">
+    
+    <main class="content">
+        <div class="container">
     <section class="hero">
         <div>
             <p class="eyebrow">AI-POWERED NEWS INTELLIGENCE</p>
             <h1>Understand the <span>whole story.</span></h1>
             <p class="hero-copy">Connect reports from multiple publishers. Explore facts, claims, perspectives and event timelines in one place.</p>
         </div>
-        <div class="hero-mark">◎</div>
+        <div class="hero-mark">&#9678;</div>
     </section>
 
-    <section class="stats">
+    <button id="refreshBtn" class="refresh-btn">Refresh stories</button><section class="stats">
         <div class="stat-card"><span>Stories discovered</span><strong id="storyCount">—</strong></div>
         <div class="stat-card"><span>Articles connected</span><strong id="articleCount">—</strong></div>
         <div class="stat-card"><span>Publishers represented</span><strong id="sourceCount">—</strong></div>
@@ -46,14 +51,18 @@
 
         <section class="detail-panel" id="detailPanel">
             <div class="empty-state">
-                <div class="empty-icon">◎</div>
+                <div class="empty-icon">&#9678;</div>
                 <h2>Select a story</h2>
                 <p>Choose a story to explore its connected reports and AI analysis.</p>
             </div>
         </section>
     </section>
-    <footer>NewsSphere StoryScope · AI-assisted reporting analysis</footer>
+    <footer>NewsSphere StoryScope &#183; AI-assisted reporting analysis</footer>
+</div>
 </main>
+</div>
 <script src="js/storyscope.js"></script>
+<script src="js/chatbot.js?v=nsnews1"></script>
 </body>
 </html>
+

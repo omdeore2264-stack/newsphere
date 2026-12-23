@@ -1,4 +1,16 @@
 
+function safeURL(value) {
+    try {
+        const url = new URL(value);
+        return ["http:", "https:"].includes(url.protocol) &&
+               !url.username && !url.password
+            ? url.href
+            : "";
+    } catch {
+        return "";
+    }
+}
+
 function cleanNewsDescription(value) {
     if (!value) return "";
 
@@ -14,7 +26,7 @@ function cleanNewsDescription(value) {
         .trim();
 }
 
-﻿const bookmarkGrid = document.getElementById("bookmarkGrid");
+const bookmarkGrid = document.getElementById("bookmarkGrid");
 const bookmarkStatus = document.getElementById("bookmarkStatus");
 
 async function loadBookmarks() {
@@ -52,10 +64,10 @@ async function loadBookmarks() {
             card.className = "bookmark-card";
 
             const image = document.createElement("img");
-            image.src = article.image_url || "https://placehold.co/600x350?text=NewsSphere";
+            image.src = safeURL(article.image_url) || "assets/cover.svg";
             image.alt = "News image";
             image.onerror = () => {
-                image.src = "https://placehold.co/600x350?text=NewsSphere";
+                image.src = "assets/cover.svg";
             };
 
             const content = document.createElement("div");
@@ -74,7 +86,7 @@ async function loadBookmarks() {
             actions.className = "bookmark-actions";
 
             const readLink = document.createElement("a");
-            readLink.href = article.url;
+            readLink.href = safeURL(article.url) || "#";
             readLink.textContent = "Read Full Story";
             readLink.target = "_blank";
             readLink.rel = "noopener noreferrer";
@@ -123,3 +135,4 @@ async function loadBookmarks() {
 }
 
 loadBookmarks();
+

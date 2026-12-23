@@ -1,7 +1,9 @@
-﻿from fastapi import APIRouter, Depends, HTTPException, Query
+import logging
+
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from backend.dependencies import get_db, get_current_user
+from backend.dependencies import get_db, get_current_user, get_admin_user
 from backend.models.user import User
 from backend.services.story_analysis_service import analyze_story
 from backend.models.article import Article
@@ -11,6 +13,8 @@ from backend.models.category import Category
 from backend.services.story_clustering_service import (
     group_articles_with_scores
 )
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/storyscope", tags=["StoryScope"])
 
@@ -36,7 +40,8 @@ def article_data(article, match_score=None):
 def sync_stories(
     limit: int = Query(default=300, ge=20, le=500),
     threshold: float = Query(default=0.40, ge=0.1, le=0.9),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    admin_user: User = Depends(get_admin_user)
 ):
     try:
         assigned_ids = {
@@ -117,11 +122,16 @@ def sync_stories(
             "stories": created_stories
         }
 
-    except Exception as error:
+    except HTTPException:
         db.rollback()
+        raise
+
+    except Exception:
+        db.rollback()
+        logger.exception("StoryScope sync failed")
         raise HTTPException(
             status_code=500,
-            detail=f"StoryScope sync failed: {str(error)}"
+            detail="StoryScope sync failed"
         )
 
 
@@ -249,14 +259,16 @@ def analyze_story_endpoint(
             )
         }
 
-    except ValueError as error:
-        raise HTTPException(status_code=503, detail=str(error))
+    except ValueError:
+        logger.exception("StoryScope AI analysis configuration or input error")
+        raise HTTPException(
+            status_code=503,
+            detail="Story analysis is currently unavailable"
+        )
 
     except Exception:
-        import traceback
-        print("STORYSCOPE AI ANALYSIS ERROR:")
-        traceback.print_exc()
+        logger.exception("StoryScope AI analysis failed")
         raise HTTPException(
             status_code=502,
-            detail="Story analysis failed. Check backend terminal."
+            detail="Story analysis failed"
         )

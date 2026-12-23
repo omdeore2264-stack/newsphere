@@ -61,7 +61,6 @@ if (signupForm) {
             localStorage.setItem("newsphere_token", loginResult.access_token);
 
             // Signup should NOT trigger the 3D welcome animation
-            sessionStorage.removeItem("showNewsSphereWelcome");
 
             showMessage("Account created! Welcome to NewsSphere.", true);
 
@@ -104,8 +103,6 @@ if (loginForm) {
 
             localStorage.setItem("newsphere_token", result.access_token);
 
-            // Show welcome animation only after successful manual login
-            sessionStorage.setItem("showNewsSphereWelcome", "true");
 
             showMessage("Login successful! Redirecting...", true);
 

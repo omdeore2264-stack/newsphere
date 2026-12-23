@@ -15,4 +15,5 @@ class User(Base):
     bio = Column(String(500), nullable=True)
     profile_picture = Column(String(255), nullable=True)
     is_active = Column(Boolean, default=True)
+    is_admin = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

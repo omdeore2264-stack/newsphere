@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 from backend.models.article import Article
@@ -27,26 +28,24 @@ def save_articles_to_db(articles: list[dict], db: Session):
             skipped += 1
             continue
 
-        existing = db.query(Article.id).filter(
-            Article.url == url
-        ).first()
-
+        raw = item.get("published_at")
+        try:
+            published_at = parsedate_to_datetime(raw) if raw else None
+        except (TypeError, ValueError, OverflowError):
+            try:
+                published_at = datetime.fromisoformat(str(raw).replace("Z","+00:00"))
+            except ValueError:
+                published_at = None
+        if published_at and published_at.tzinfo:
+            published_at = published_at.astimezone(timezone.utc).replace(tzinfo=None)
+        existing = db.query(Article).filter(Article.url == url).first()
         if existing:
+            if existing.published_at is None and published_at:
+                existing.published_at = published_at
             skipped += 1
             continue
-
         category_name = str(item.get("category") or "").strip().casefold()
         category_id = categories.get(category_name)
-
-        raw_published_at = item.get("published_at")
-
-        try:
-            published_at = (
-                parsedate_to_datetime(raw_published_at)
-                if raw_published_at else None
-            )
-        except (TypeError, ValueError, OverflowError):
-            published_at = None
 
         article_content = item.get("content")
         if not isinstance(article_content, str):
@@ -74,6 +73,13 @@ def save_articles_to_db(articles: list[dict], db: Session):
             skipped += 1
 
     db.commit()
+    from backend.services.live_stories import sync_recent
+    try:
+        sync_recent(db)
+    except Exception:
+        db.rollback()
+        import logging
+        logging.getLogger(__name__).exception("News saved; story linking failed")
 
     return {
         "saved": saved,

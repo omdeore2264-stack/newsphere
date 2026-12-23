@@ -1,4 +1,4 @@
-﻿const CRICKET_API = "http://127.0.0.1:8000/api/cricket/matches";
+const CRICKET_API = "http://127.0.0.1:8000/api/cricket/matches";
 
 let currentFilter = "live";
 let allMatches = [];
@@ -21,30 +21,33 @@ async function fetchCricketMatches(status = "live") {
         allMatches = data.matches || [];
 
         updateStatistics(allMatches);
-        renderMatches(allMatches);
-
-        document.getElementById("matchSubtitle").textContent =
-            `${data.total} matches found`;
-
+        showFilter();
     } catch (error) {
         console.error("Cricket API error:", error);
 
         matchesContainer.innerHTML =
-            '<p class="matches-error">Unable to load matches. Please check your backend connection.</p>';
+            '<p class="matches-error">Scores unavailable. Check the cricket service configuration.</p>';
 
         document.getElementById("matchSubtitle").textContent =
-            "Could not connect to cricket server.";
+            "Live data unavailable.";
     }
 }
 
 function updateStatistics(matches) {
-    const liveCount = document.getElementById("liveCount");
-    if (liveCount) {
-        liveCount.textContent = matches.filter(
-            match => match.match_status === "live"
-        ).length;
+    for(const status of ["live","upcoming","completed"]) {
+        document.getElementById(status+"Count").textContent = matches.filter(m=>m.match_status===status).length;
     }
 }
+function showFilter(){
+    const matches=currentFilter==="all"?allMatches:allMatches.filter(m=>m.match_status===currentFilter);
+    renderMatches(matches);
+    document.getElementById("matchSubtitle").textContent=matches.length+" matches found";
+}
+document.querySelectorAll(".match-tab").forEach(tab=>tab.onclick=()=>{
+    currentFilter=tab.dataset.status;
+    document.querySelectorAll(".match-tab").forEach(b=>b.classList.toggle("active",b===tab));
+    if (!document.querySelector(".matches-error,.matches-loading")) showFilter();
+});
 
 function formatScore(score) {
     if (!score) return "—";
@@ -75,9 +78,22 @@ function getTeamDetails(match, index) {
     };
 }
 
+function safeCricketLogoURL(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+        const url = new URL(value);
+        if (!["http:", "https:"].includes(url.protocol)) return "";
+        if (url.username || url.password) return "";
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
 function renderTeam(team) {
-    const logo = team.logo
-        ? `<img class="team-logo" src="${team.logo}" alt="" onerror="this.style.display='none'">`
+    const logoURL = safeCricketLogoURL(team.logo);
+    const logo = logoURL
+        ? `<img class="team-logo" src="${escapeHTML(logoURL)}" alt="" onerror="this.style.display='none'">`
         : "";
 
     return `
@@ -154,12 +170,7 @@ function renderMatches(matches) {
 }
 
 document.getElementById("refreshMatches").addEventListener("click", () => {
-    fetchCricketMatches("live");
+    fetchCricketMatches("all");
 });
 
-document.getElementById("themeToggle").addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-});
-
-fetchCricketMatches("live");
-
+fetchCricketMatches("all");

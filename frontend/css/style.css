@@ -1,64 +1,67 @@
-
+﻿
 /* =====================================================
    NEWSSPHERE 2.0 — PREMIUM DESIGN SYSTEM
-   Colors: Deep Navy + White + Coral
+   Screenshot Theme: Warm White + Deep Blue + Coral
 ===================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 
 /* ================= ROOT VARIABLES ================= */
 
 :root {
-    --bg: #F3F5F8;
+    color-scheme: light;
+
+    --bg: #F4F3EF;
     --surface: #FFFFFF;
-    --surface-soft: #F7F8FA;
+    --surface-soft: #F0EFEB;
 
-    --text: #172B4D;
-    --muted: #718096;
+    --text: #172536;
+    --muted: #657589;
 
-    --border: #E4E8EF;
+    --border: #DCE2E8;
 
-    --accent: #E85D3F;
-    --accent-hover: #D94B30;
-    --accent-soft: #FFF0EC;
+    --accent: #E77B45;
+    --accent-hover: #D96936;
+    --accent-soft: #FBEDE5;
 
-    --navy: #172B4D;
-    --navy-light: #263F63;
+    --navy: #142B59;
+    --navy-light: #1D4F83;
 
     --success: #21865B;
-    --danger: #D04444;
+    --danger: #C94B4B;
 
-    --shadow: 0 8px 30px rgba(23, 43, 77, 0.06);
-    --shadow-hover: 0 15px 40px rgba(23, 43, 77, 0.12);
+    --shadow: 0 8px 30px rgba(16, 28, 44, 0.07);
+    --shadow-hover: 0 18px 42px rgba(16, 28, 44, 0.14);
 
     --radius: 16px;
 }
 
+/* ================= DARK MODE ================= */
+
 body.dark {
-    --bg: #101827;
-    --surface: #1B2738;
-    --surface-soft: #202F43;
+    color-scheme: dark;
 
-    --text: #F4F6FA;
-    --muted: #A7B2C2;
+    --bg: #101C2C;
+    --surface: #172536;
+    --surface-soft: #1D2D3D;
 
-    --border: #344257;
+    --text: #F5F3EE;
+    --muted: #B7C5D2;
 
-    --accent: #FF795C;
-    --accent-hover: #FF917B;
-    --accent-soft: #422E32;
+    --border: #40566B;
 
-    --navy: #172B4D;
-    --navy-light: #263F63;
+    --accent: #F08B58;
+    --accent-hover: #FFA477;
+    --accent-soft: #3B2D2A;
+
+    --navy: #142B59;
+    --navy-light: #1D4F83;
 
     --success: #55C994;
     --danger: #FF7777;
 
-    --shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.25);
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.20);
+    --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.32);
 }
-
 
 /* ================= GLOBAL ================= */
 
@@ -78,6 +81,8 @@ body {
     font-family: 'DM Sans', sans-serif;
     line-height: 1.6;
     transition: background .25s ease, color .25s ease;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 a {
@@ -110,7 +115,6 @@ img {
     color: white;
 }
 
-
 /* ================= NAVIGATION ================= */
 
 .topbar {
@@ -128,7 +132,9 @@ img {
     top: 0;
     z-index: 100;
 
-    box-shadow: 0 3px 15px rgba(23, 43, 77, .025);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 5px 24px rgba(16, 28, 44, 0.07);
 }
 
 .brand {
@@ -138,7 +144,8 @@ img {
     white-space: nowrap;
 }
 
-.brand span {
+.brand span,
+.footer-brand span {
     color: var(--accent);
 }
 
@@ -228,7 +235,6 @@ img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     padding: 11px 19px;
 
     background: var(--accent);
@@ -240,14 +246,15 @@ img {
     font-size: 13px;
     font-weight: 800;
 
-    transition: .2s;
+    box-shadow: 0 6px 16px rgba(231, 123, 69, .18);
+    transition: .25s;
 }
 
 .signup-btn:hover {
     background: var(--accent-hover);
     transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(231, 123, 69, .25);
 }
-
 
 /* ================= BREAKING NEWS ================= */
 
@@ -282,25 +289,23 @@ img {
 
 .breaking-indicator {
     margin-left: auto;
-    color: #FF795C;
+    color: #F4B59B;
     font-size: 10px;
 }
-
 
 /* ================= MAIN LAYOUT ================= */
 
 .layout {
     display: flex;
     min-height: calc(100vh - 121px);
+    width: 100%;
 }
-
 
 /* ================= SIDEBAR ================= */
 
 .sidebar {
     width: 245px;
     flex-shrink: 0;
-
     padding: 32px 20px;
 
     background: var(--surface);
@@ -330,7 +335,10 @@ img {
     font-size: 13px;
     font-weight: 700;
 
-    transition: .2s;
+    position: relative;
+    transform: translateZ(0);
+    transition: transform .25s ease, background .25s ease,
+                color .25s ease, box-shadow .25s ease;
 }
 
 .side-link span {
@@ -345,8 +353,14 @@ img {
     color: var(--accent);
 }
 
+.side-link:hover {
+    transform: translateX(4px);
+    box-shadow: 0 5px 16px rgba(16, 28, 44, .07);
+}
+
 .side-link.active {
     border-left: 3px solid var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .sidebar-note {
@@ -356,6 +370,13 @@ img {
     background: var(--surface-soft);
     border: 1px solid var(--border);
     border-radius: 15px;
+
+    box-shadow: var(--shadow);
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.sidebar-note:hover {
+    box-shadow: var(--shadow-hover);
 }
 
 .note-icon {
@@ -383,10 +404,10 @@ img {
     font-weight: 800;
 }
 
-
 /* ================= MAIN CONTENT ================= */
 
 .content {
+    flex: 1;
     width: 100%;
     max-width: 1550px;
     min-width: 0;
@@ -395,14 +416,11 @@ img {
     margin: 0 auto;
 }
 
-
 /* ================= TYPOGRAPHY ================= */
 
 .eyebrow {
     margin: 0 0 8px;
-
     color: var(--accent);
-
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -413,13 +431,11 @@ img {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     margin-bottom: 20px;
 }
 
 .section-heading h2 {
     margin: 5px 0;
-
     font: 700 25px 'Space Grotesk', sans-serif;
     letter-spacing: -.7px;
 }
@@ -446,7 +462,6 @@ img {
     min-height: 18px;
 }
 
-
 /* ================= HERO SECTION ================= */
 
 .welcome {
@@ -460,26 +475,42 @@ img {
     justify-content: space-between;
 
     overflow: hidden;
+    isolation: isolate;
+    perspective: 1000px;
 
     border-radius: 22px;
 
     background:
-        radial-gradient(circle at 85% 40%, #456184 0%, transparent 34%),
-        linear-gradient(115deg, #172B4D, #263F63);
+        radial-gradient(
+            circle at 85% 40%,
+            rgba(89, 183, 220, .30),
+            transparent 36%
+        ),
+        linear-gradient(
+            120deg,
+            #172B59 0%,
+            #174A83 58%,
+            #087BB0 100%
+        );
 
     color: white;
 
-    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, .18);
+
+    box-shadow:
+        0 20px 50px rgba(20, 43, 89, .18),
+        inset 0 1px 0 rgba(255,255,255,.10);
 }
 
 .welcome-content {
     position: relative;
     z-index: 2;
     max-width: 620px;
+    transform: translateZ(25px);
 }
 
 .welcome .eyebrow {
-    color: #FFB29F;
+    color: #F4B59B;
 }
 
 .welcome h1 {
@@ -493,12 +524,11 @@ img {
 
 .welcome h1 span {
     display: block;
-    color: #FF9B82;
+    color: #F4B59B;
 }
 
 .welcome-text {
     max-width: 480px;
-
     color: #D7E0EC;
     font-size: 14px;
     line-height: 1.8;
@@ -509,7 +539,6 @@ img {
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-
     margin-top: 27px;
 }
 
@@ -520,23 +549,23 @@ img {
     justify-content: center;
 
     padding: 12px 18px;
-
     border-radius: 9px;
 
     font-size: 12px;
     font-weight: 800;
-
     transition: .2s;
 }
 
 .hero-primary {
     background: var(--accent);
     color: white;
+    box-shadow: 0 6px 16px rgba(231, 123, 69, .18);
 }
 
 .hero-primary:hover {
-    background: #D94B30;
+    background: var(--accent-hover);
     transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(231, 123, 69, .25);
 }
 
 .hero-secondary {
@@ -550,7 +579,6 @@ img {
 
 .hero-trust {
     margin-top: 20px;
-
     color: #C2CFDF;
     font-size: 10px;
 }
@@ -560,18 +588,17 @@ img {
     margin-right: 5px;
 }
 
-
 /* ================= HERO ART ================= */
 
 .welcome-art {
     position: relative;
-
     width: 270px;
     height: 250px;
 
     flex-shrink: 0;
     display: grid;
     place-items: center;
+    transform-style: preserve-3d;
 }
 
 .hero-globe {
@@ -589,10 +616,17 @@ img {
 
     background: linear-gradient(145deg, #FFFFFF25, #FFFFFF08);
 
-    color: #FFAD98;
+    color: #F4B59B;
     font-size: 95px;
 
-    box-shadow: 0 0 60px #FF795C20;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 50px rgba(89, 183, 220, .18),
+        inset 0 0 25px rgba(255,255,255,.08);
+
+    animation: ns-globe-float 6s ease-in-out infinite;
 }
 
 .hero-orbit {
@@ -613,7 +647,7 @@ img {
 
 .hero-star {
     position: absolute;
-    color: #FFAB91;
+    color: #F4B59B;
     font-size: 30px;
 }
 
@@ -627,6 +661,14 @@ img {
     left: 30px;
 }
 
+@keyframes ns-globe-float {
+    0%, 100% {
+        transform: translateY(0) rotateY(0deg);
+    }
+    50% {
+        transform: translateY(-9px) rotateY(8deg);
+    }
+}
 
 /* ================= CATEGORIES ================= */
 
@@ -664,7 +706,6 @@ img {
     border-color: var(--navy);
 }
 
-
 /* ================= NEWS GRID ================= */
 
 .news-grid {
@@ -682,7 +723,6 @@ img {
     border-radius: var(--radius);
 
     box-shadow: var(--shadow);
-
     transition: transform .25s ease, box-shadow .25s ease;
 }
 
@@ -693,12 +733,9 @@ img {
 
 .news-image {
     display: block;
-
     width: 100%;
     height: 195px;
-
     object-fit: cover;
-
     background: var(--surface-soft);
 }
 
@@ -708,9 +745,7 @@ img {
 
 .news-source {
     display: inline-block;
-
     color: var(--accent);
-
     font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
@@ -719,12 +754,9 @@ img {
 
 .news-body h3 {
     margin: 12px 0 10px;
-
     color: var(--text);
-
     font: 700 17px 'Space Grotesk', sans-serif;
     line-height: 1.45;
-
     overflow-wrap: anywhere;
 }
 
@@ -736,11 +768,8 @@ img {
 
 .read-more {
     display: inline-block;
-
     margin-top: 12px;
-
     color: var(--accent);
-
     font-size: 12px;
     font-weight: 800;
 }
@@ -749,12 +778,10 @@ img {
     text-decoration: underline;
 }
 
-
 /* ================= BOOKMARK ================= */
 
 .bookmark-btn {
     width: 100%;
-
     margin-top: 15px;
     padding: 11px;
 
@@ -766,7 +793,6 @@ img {
 
     font-size: 12px;
     font-weight: 700;
-
     transition: .2s;
 }
 
@@ -776,12 +802,10 @@ img {
     background: var(--accent-soft);
 }
 
-
 /* ================= AI SUMMARIZER ================= */
 
 .ai-language {
     width: 100%;
-
     margin-top: 14px;
     padding: 11px;
 
@@ -801,7 +825,6 @@ img {
 
 .ai-summary-btn {
     width: 100%;
-
     margin-top: 10px;
     padding: 12px;
 
@@ -813,7 +836,6 @@ img {
 
     font-size: 12px;
     font-weight: 700;
-
     transition: .2s;
 }
 
@@ -867,12 +889,10 @@ img {
     color: var(--accent);
 }
 
-
 /* ================= EMPTY STATE ================= */
 
 .empty-state {
     grid-column: 1 / -1;
-
     padding: 40px 20px;
 
     text-align: center;
@@ -885,7 +905,6 @@ img {
     font-size: 13px;
 }
 
-
 /* ================= INTERESTS ================= */
 
 .interests-section {
@@ -896,6 +915,7 @@ img {
     border-radius: var(--radius);
 
     box-shadow: var(--shadow);
+    transition: box-shadow .25s ease, transform .25s ease;
 }
 
 .interest-icon {
@@ -950,17 +970,21 @@ img {
 
     font-size: 12px;
     font-weight: 800;
+
+    box-shadow: 0 6px 16px rgba(231, 123, 69, .18);
+    transition: .25s;
 }
 
 .save-interests-btn:hover {
     background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(231, 123, 69, .25);
 }
 
 #interestStatus {
     color: var(--success);
     font-size: 12px;
 }
-
 
 /* ================= FOOTER ================= */
 
@@ -977,10 +1001,6 @@ img {
     letter-spacing: -1px;
 }
 
-.footer-brand span {
-    color: var(--accent);
-}
-
 .main-footer > p {
     color: var(--muted);
     font-size: 12px;
@@ -991,7 +1011,6 @@ img {
     flex-wrap: wrap;
     justify-content: center;
     gap: 23px;
-
     margin: 20px 0;
 }
 
@@ -1008,11 +1027,9 @@ img {
 .footer-bottom {
     padding-top: 17px;
     border-top: 1px solid var(--border);
-
     color: var(--muted);
     font-size: 11px;
 }
-
 
 /* ================= NAVBAR PROFILE ================= */
 
@@ -1044,11 +1061,10 @@ img {
     border-radius: 50%;
 }
 
-
 /* ================= GLOBAL INTERACTION ================= */
 
 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -1057,11 +1073,9 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-
 /* ================= TABLET ================= */
 
 @media (max-width: 1100px) {
-
     .sidebar {
         width: 205px;
         padding-inline: 15px;
@@ -1078,21 +1092,16 @@ a {
     .welcome {
         padding: 40px;
     }
-
 }
-
 
 /* ================= MOBILE ================= */
 
 @media (max-width: 700px) {
-
     .topbar {
         min-height: 70px;
         height: auto;
-
         flex-wrap: wrap;
         gap: 12px;
-
         padding: 12px 16px;
     }
 
@@ -1226,14 +1235,11 @@ a {
     .main-footer {
         margin-top: 45px;
     }
-
 }
-
 
 /* ================= SMALL MOBILE ================= */
 
 @media (max-width: 380px) {
-
     .header-actions {
         gap: 7px;
     }
@@ -1257,14 +1263,11 @@ a {
     .section-description {
         font-size: 11px;
     }
-
 }
-
 
 /* ================= REDUCED MOTION ================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -1273,4 +1276,60 @@ a {
         transition-duration: .01ms !important;
     }
 
+    .hero-globe {
+        animation: none;
+    }
+
+    .side-link,
+    .signup-btn,
+    .hero-primary,
+    .save-interests-btn {
+        transition: none;
+    }
+}
+
+/* ================= RESTORED HOMEPAGE LAYOUT ================= */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 121px);
+    width: 100%;
+}
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    padding: 32px 20px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.side-label {
+    margin: 20px 0 12px 12px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.sidebar .side-link {
+    text-decoration: none;
+}
+
+.content {
+    flex: 1;
+    width: 100%;
+    max-width: 1550px;
+    min-width: 0;
+    padding: 36px 4.5%;
+    margin: 0 auto;
+}
+
+/* ================= NEWS GRID — THREE EQUAL CARDS ================= */
+
+#personalizedGrid.news-grid > .news-card,
+#newsGrid.news-grid > .news-card {
+    grid-column: span 1 !important;
+    grid-column-start: auto !important;
+    grid-column-end: auto !important;
 }

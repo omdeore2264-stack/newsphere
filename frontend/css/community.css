@@ -940,3 +940,294 @@
     margin-top: 14px;
 }
 
+
+/* ==========================================
+   NEWSSPHERE COMMUNITY V3 — LIGHT 3D DESIGN
+   Matching Homepage V3.1
+========================================== */
+
+.community-page {
+    --community-accent: #5278f5;
+    --community-navy: #172442;
+    --community-border: rgba(93,119,178,.15);
+    background: #f4f7ff !important;
+    color: #172442;
+}
+
+.community-page .community-container {
+    max-width: 1180px;
+    padding-top: 35px;
+}
+
+/* GLASS NAVIGATION */
+
+.community-page .community-topbar {
+    background: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(42,64,120,.08);
+    backdrop-filter: blur(24px);
+}
+
+.community-page .community-nav-link {
+    color: #71809b;
+    transition: .25s ease;
+}
+
+.community-page .community-nav-link:hover,
+.community-page .community-nav-link.active {
+    color: #5278f5;
+}
+
+.community-page .community-logout {
+    background: linear-gradient(120deg,#5278f5,#9274ed);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+}
+
+/* PREMIUM HERO */
+
+.community-page .community-hero {
+    min-height: 330px;
+    padding: 48px 55px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 85% 20%,rgba(146,116,237,.23),transparent 35%),
+        radial-gradient(circle at 10% 90%,rgba(82,120,245,.17),transparent 38%),
+        linear-gradient(120deg,#ffffff,#f0f3ff);
+    color: #172442;
+    box-shadow: 0 22px 55px rgba(44,65,120,.10);
+}
+
+.community-page .community-hero .eyebrow {
+    color: #5278f5;
+}
+
+.community-page .community-hero h1 {
+    color: #172442;
+}
+
+.community-page .community-hero h1 span {
+    background: linear-gradient(100deg,#5278f5,#9274ed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.community-page .community-hero-description,
+.community-page .community-hero-meta {
+    color: #71809b;
+}
+
+.community-page .community-art-circle {
+    background: linear-gradient(145deg,#ffffff,#e9edff);
+    border: 1px solid #ffffff;
+    color: #5278f5;
+    box-shadow: 0 20px 50px rgba(82,120,245,.18);
+    transform: translateZ(25px);
+}
+
+.community-page .community-art-orbit {
+    border-color: rgba(82,120,245,.25);
+    animation: communityOrbit 18s linear infinite;
+}
+
+.community-page .community-art-star {
+    color: #9274ed;
+}
+
+@keyframes communityOrbit {
+    to { transform: rotate(360deg); }
+}
+
+/* WELCOME CARD */
+
+.community-page .community-welcome,
+.community-page .create-post-card,
+.community-page .post-card {
+    background: rgba(255,255,255,.90);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 22px;
+    box-shadow: 0 14px 38px rgba(44,65,120,.07);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.community-page .community-welcome:hover,
+.community-page .create-post-card:hover,
+.community-page .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(44,65,120,.12);
+}
+
+.community-page .community-welcome-icon,
+.community-page .create-post-icon {
+    background: linear-gradient(145deg,#edf1ff,#f4edff);
+    color: #5278f5;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(82,120,245,.10);
+}
+
+/* CREATE POST */
+
+.community-page .create-post-card {
+    padding: 30px;
+}
+
+.community-page .create-post-card textarea {
+    background: #f8f9ff;
+    border: 1px solid #e5eafb;
+    border-radius: 16px;
+    color: #172442;
+}
+
+.community-page .create-post-card textarea:focus {
+    border-color: #5278f5;
+    box-shadow: 0 0 0 4px rgba(82,120,245,.10);
+}
+
+.community-page .post-image-upload button,
+.community-page #createPostButton,
+.community-page .comment-form button {
+    background: linear-gradient(110deg,#5278f5,#9274ed);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(82,120,245,.18);
+    transition: .25s ease;
+}
+
+.community-page .post-image-upload button:hover,
+.community-page #createPostButton:hover,
+.community-page .comment-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(82,120,245,.25);
+}
+
+/* FEED */
+
+.community-page .feed-section {
+    margin-top: 48px;
+}
+
+.community-page .feed-heading h2 {
+    color: #172442;
+}
+
+.community-page #refreshFeed {
+    background: #fff;
+    border: 1px solid #e5eafb;
+    border-radius: 12px;
+    color: #5278f5;
+    transition: .25s ease;
+}
+
+.community-page #refreshFeed:hover {
+    background: #eef1ff;
+    transform: translateY(-2px);
+}
+
+/* POST CARDS */
+
+.community-page .post-card {
+    padding: 25px;
+}
+
+.community-page .post-card h3 {
+    color: #172442;
+}
+
+.community-page .post-card h3::before {
+    background: linear-gradient(145deg,#5278f5,#9274ed);
+}
+
+.community-page .post-content {
+    color: #354563;
+}
+
+.community-page .post-actions {
+    border-color: #edf0fa;
+}
+
+.community-page .post-actions button {
+    background: #f5f7ff;
+    border-color: #e6eafb;
+    color: #52627e;
+    border-radius: 10px;
+}
+
+.community-page .post-actions button:hover {
+    background: #edf1ff;
+    color: #5278f5;
+    border-color: #cbd6ff;
+}
+
+.community-page .post-actions .delete-post {
+    color: #dc5366;
+}
+
+.community-page .comments-area {
+    background: #f7f8ff;
+    border-color: #e8ecfa;
+}
+
+.community-page .comment-item {
+    background: #fff;
+    border-color: #e8ecfa;
+}
+
+/* AVATARS AND IMAGES */
+
+.community-page .community-avatar {
+    background: linear-gradient(145deg,#5278f5,#9274ed) !important;
+    box-shadow: 0 5px 14px rgba(82,120,245,.18);
+}
+
+.community-page .community-post-image {
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(44,65,120,.10);
+}
+
+/* FOOTER */
+
+.community-page .community-bottom-note {
+    border-color: #e5eafb;
+    color: #71809b;
+}
+
+.community-page .community-bottom-note span {
+    color: #5278f5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .community-page .community-hero {
+        padding: 30px 23px;
+        border-radius: 20px;
+    }
+
+    .community-page .create-post-card {
+        padding: 20px;
+    }
+
+    .community-page .post-card {
+        padding: 18px;
+    }
+}
+
+
+/* COMMUNITY NAVBAR — HOMEPAGE BRAND COLORS */
+.community-page .community-topbar .brand {
+    color: #172442 !important;
+    font-weight: 800;
+}
+
+.community-page .community-topbar .brand span {
+    background: linear-gradient(120deg, #5278f5, #9274ed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+

@@ -1,5 +1,9 @@
 ﻿
 from fastapi import FastAPI
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from backend.limiter import limiter
+from backend.security_logging import configure_security_logging
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -16,6 +20,7 @@ from backend.models.post_like import PostLike
 from backend.models.user_preference import UserPreference
 from backend.models.story import Story
 from backend.models.story_article import StoryArticle
+from backend.models.historical_event import HistoricalEvent
 
 from backend.routes import auth, users, news, posts, ai, bookmarks, categories, chat
 from backend.routes import (
@@ -24,9 +29,11 @@ from backend.routes import (
     profile,
     cricket,
     storyscope,
-    time_machine
+    time_machine,
+    historical_events
 )
 
+from backend.routes import covers as ns_covers
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -35,12 +42,22 @@ app = FastAPI(
     debug=settings.DEBUG
 )
 
+configure_security_logging()
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "http://127.0.0.1:5501",
+        "http://localhost:5501"
+    ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"]
 )
 
 app.include_router(auth.router, prefix="/api")
@@ -57,6 +74,7 @@ app.include_router(profile.router, prefix="/api")
 app.include_router(cricket.router, prefix="/api")
 app.include_router(storyscope.router, prefix="/api")
 app.include_router(time_machine.router, prefix="/api")
+app.include_router(historical_events.router, prefix="/api")
 
 
 @app.get("/")
@@ -85,3 +103,7 @@ app.mount(
     StaticFiles(directory="uploads/community_posts"),
     name="community_posts"
 )
+
+
+
+app.include_router(ns_covers.router, prefix="/api")

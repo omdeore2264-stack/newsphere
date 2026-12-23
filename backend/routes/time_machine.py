@@ -135,9 +135,27 @@ def get_story_timeline(
     }
 
 
+def comparison_window(rows, first_id=None, last_id=None):
+    """Use inclusive article boundaries, including reports with equal timestamps."""
+    positions = {row.id: index for index, row in enumerate(rows)}
+    start = 0 if first_id is None else positions.get(first_id)
+    end = len(rows)-1 if last_id is None else positions.get(last_id)
+    if start is None or end is None:
+        raise HTTPException(status_code=400, detail="Report not found in this story. Refresh the timeline.")
+    if start >= end:
+        raise HTTPException(status_code=400, detail="Choose two different reports in chronological order.")
+    window = rows[start:end+1]
+    if len(window) <= 8:
+        return window, len(window)
+    # Preserve both endpoints and six reports spaced through the interval.
+    return [window[round(i*(len(window)-1)/7)] for i in range(8)], len(window)
+
+
 @router.post("/stories/{story_id}/what-changed")
 def what_changed(
     story_id: int,
+    first_id: int = None,
+    last_id: int = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
@@ -171,11 +189,7 @@ def what_changed(
             detail="At least two dated reports are required."
         )
 
-    # Compare the first four and last four reports.
-    if len(rows) <= 8:
-        selected_rows = rows
-    else:
-        selected_rows = rows[:4] + rows[-4:]
+    selected_rows, window_count = comparison_window(rows, first_id, last_id)
 
     articles = [
         {
@@ -189,13 +203,15 @@ def what_changed(
 
     try:
         comparison = analyze_story_changes(
-            story.headline,
+            selected_rows[0].title or "Selected reports",
             articles
         )
 
         return {
             "story_id": story.id,
             "headline": story.headline,
+            "window_count": window_count,
+            "report_ids": [article.id for article in selected_rows],
             "reports_compared": len(articles),
             "first_report_date": articles[0]["published_at"],
             "latest_report_date": articles[-1]["published_at"],

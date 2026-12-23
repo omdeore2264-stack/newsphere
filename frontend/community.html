@@ -5,43 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#172B4D">
     <meta name="description" content="Connect, share ideas and discuss what's happening with the NewsSphere community.">
 
     <title>Community | NewsSphere</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/community.css">
-    <link rel="stylesheet" href="css/premium-system.css">
+
+<link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/emerald.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/ns-brand/newsphere-icon.png?v=nslogo2">
+    <link rel="preload" as="image" href="assets/ns-brand/newsphere.png?v=nslogo2">
+    <link rel="stylesheet" href="assets/ns-brand/branding.css?v=nslogo2">
+    
+    
+    <meta name="theme-color" content="#005943">
 </head>
 
-<body class="community-page">
+<body class="community-page" data-page="community">
+    <script src="js/emerald.js?v=nslogo2"></script>
 
     <!-- TOP NAVIGATION -->
-    <header class="topbar community-topbar">
-
-        <a class="brand" href="index.html">
-            News<span>Sphere</span>.
-        </a>
-
-        <div class="community-nav">
-
-            <a href="index.html" class="community-nav-link">Home</a>
-
-            <a href="index.html#latestNews" class="community-nav-link">Explore</a>
-
-            <a href="community.html" class="community-nav-link active">Community</a>
-
-            <a href="profile.html" class="community-nav-link">My Profile</a>
-
-            <button id="logoutButton" type="button" class="community-logout">
-                Logout
-            </button>
-
-        </div>
-
-    </header>
-
 
     <!-- MAIN COMMUNITY CONTENT -->
     <main class="community-container">
@@ -64,24 +48,23 @@
                 </p>
 
                 <div class="community-hero-meta">
-                    <span>✦ Share ideas</span>
-                    <span>✦ Join discussions</span>
-                    <span>✦ Stay connected</span>
+                    <span>&#10022; Share ideas</span>
+                    <span>&#10022; Join discussions</span>
+                    <span>&#10022; Stay connected</span>
                 </div>
 
             </div>
 
             <div class="community-hero-art" aria-hidden="true">
                 <div class="community-art-circle">
-                    <span>✦</span>
+                    <span>&#10022;</span>
                 </div>
                 <div class="community-art-orbit"></div>
-                <div class="community-art-star star-a">✧</div>
-                <div class="community-art-star star-b">✦</div>
+                <div class="community-art-star star-a">&#10023;</div>
+                <div class="community-art-star star-b">&#10022;</div>
             </div>
 
         </section>
-
 
         <!-- COMMUNITY INTRO -->
         <section class="community-welcome">
@@ -97,11 +80,10 @@
             </div>
 
             <div class="community-welcome-icon" aria-hidden="true">
-                💬
+                &#128172;
             </div>
 
         </section>
-
 
         <!-- CREATE POST -->
         <section class="create-post-card">
@@ -109,7 +91,7 @@
             <div class="create-post-heading">
 
                 <div class="create-post-icon">
-                    ✎
+                    &#9998;
                 </div>
 
                 <div>
@@ -137,7 +119,7 @@
                 >
 
                 <button type="button" id="selectPostImageButton">
-                    📷 Add Photo
+                    &#128247; Add Photo
                 </button>
 
                 <div id="postImagePreview" hidden>
@@ -148,13 +130,12 @@
                     >
 
                     <button type="button" id="removePostImageButton">
-                        ✕ Remove
+                        &#10005; Remove
                     </button>
 
                 </div>
 
             </div>
-
 
             <div class="create-post-footer">
 
@@ -162,13 +143,12 @@
 
                 <button id="createPostButton" type="button">
                     <span>Publish Post</span>
-                    <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true">&#8594;</span>
                 </button>
 
             </div>
 
         </section>
-
 
         <!-- COMMUNITY FEED -->
         <section class="feed-section">
@@ -184,28 +164,25 @@
                 </div>
 
                 <button id="refreshFeed" type="button">
-                    ↻ Refresh
+                    &#8635; Refresh
                 </button>
 
             </div>
-
 
             <!-- FEED STATUS -->
             <div id="feedStatus" role="status">
                 Loading community posts...
             </div>
 
-
             <!-- POSTS ARE RENDERED HERE -->
             <div id="postFeed"></div>
 
         </section>
 
-
         <!-- COMMUNITY FOOTER NOTE -->
         <section class="community-bottom-note">
 
-            <span aria-hidden="true">✦</span>
+            <span aria-hidden="true">&#8594;</span>
 
             <p>
                 Great conversations start with great ideas.
@@ -216,9 +193,10 @@
 
     </main>
 
-
     <!-- JAVASCRIPT -->
     <script src="js/community.js"></script>
 
+<script src="js/chatbot.js?v=nsnews1"></script>
 </body>
 </html>
+

@@ -1,6 +1,9 @@
 ﻿import pytest
 
 from fastapi import FastAPI
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from backend.limiter import limiter
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -32,6 +35,9 @@ def client():
     Base.metadata.create_all(bind=test_engine)
 
     app = FastAPI()
+    app.state.limiter = limiter
+    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+    limiter._storage.reset()
     app.include_router(auth.router, prefix="/api")
     app.include_router(posts.router, prefix="/api")
 

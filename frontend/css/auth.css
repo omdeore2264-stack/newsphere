@@ -1,5 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 * {
     box-sizing: border-box;
@@ -714,3 +713,194 @@ body.dark:has(#signupForm) .auth-card input:focus {
     border-color: #FF795C;
     background: #202F43;
 }
+
+/* =====================================
+   NEWSPHERE V3 AUTH REDESIGN
+   White + Blue + Purple
+===================================== */
+
+body:has(#loginForm),
+body:has(#signupForm) {
+    background: #f4f7ff;
+    color: #172442;
+}
+
+.auth-container {
+    background:
+        radial-gradient(circle at 10% 10%, #6478ff12, transparent 35%),
+        radial-gradient(circle at 90% 90%, #8b5cf612, transparent 35%),
+        #f4f7ff;
+}
+
+.auth-layout {
+    background: #ffffff;
+    border: 1px solid #e4e9f5;
+    box-shadow: 0 24px 70px rgba(45, 58, 120, 0.12);
+}
+
+.auth-aside {
+    background:
+        radial-gradient(circle at 15% 15%, #ffffff30, transparent 38%),
+        radial-gradient(circle at 90% 90%, #a5aaff55, transparent 42%),
+        linear-gradient(145deg, #5965e9, #7955d9 75%);
+}
+
+.brand span,
+.aside-content h2 span {
+    color: #e3e5ff;
+}
+
+.aside-tag {
+    color: #ffffff;
+    border-color: #ffffff55;
+    background: #ffffff18;
+}
+
+.aside-content p {
+    color: #eef0ff;
+}
+
+.aside-footer {
+    color: #e0e4ff;
+}
+
+.auth-panel {
+    background: #ffffff;
+}
+
+.auth-card h1 {
+    color: #172442;
+}
+
+.eyebrow {
+    color: #5965e9;
+}
+
+.subtitle {
+    color: #71809a;
+}
+
+.auth-card label {
+    color: #263653;
+}
+
+.auth-card input {
+    background: #f7f8ff;
+    color: #172442;
+    border: 1px solid #e3e8f5;
+    border-radius: 12px;
+}
+
+.auth-card input::placeholder {
+    color: #9aa6bd;
+}
+
+.auth-card input:focus {
+    background: #ffffff;
+    border-color: #6472ed;
+    box-shadow: 0 0 0 4px #6472ed20;
+    outline: none;
+}
+
+.auth-card button {
+    background: linear-gradient(110deg, #5965e9, #7955d9);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 9px 22px #5965e933;
+    border-radius: 12px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.auth-card button:hover {
+    background: linear-gradient(110deg, #4b57d8, #6944ca);
+    box-shadow: 0 12px 26px #5965e944;
+    transform: translateY(-2px);
+}
+
+.switch,
+.back {
+    color: #71809a;
+}
+
+.switch a,
+.back:hover {
+    color: #5965e9;
+}
+
+.switch a:hover {
+    color: #7955d9;
+}
+
+/* Dark mode compatibility */
+body.dark:has(#loginForm),
+body.dark:has(#signupForm) {
+    background: #10172b;
+    color: #f4f6ff;
+}
+
+body.dark:has(#loginForm) .auth-layout,
+body.dark:has(#signupForm) .auth-layout {
+    background: #1b2540;
+    border-color: #344264;
+}
+
+body.dark:has(#loginForm) .auth-panel,
+body.dark:has(#signupForm) .auth-panel {
+    background: #1b2540;
+}
+
+body.dark:has(#loginForm) .auth-card h1,
+body.dark:has(#signupForm) .auth-card h1 {
+    color: #f4f6ff;
+}
+
+body.dark:has(#loginForm) .auth-card label,
+body.dark:has(#signupForm) .auth-card label {
+    color: #dce3ff;
+}
+
+body.dark:has(#loginForm) .auth-card input,
+body.dark:has(#signupForm) .auth-card input {
+    background: #111a30;
+    color: #ffffff;
+    border-color: #344264;
+}
+
+
+/* =====================================
+   NEWSPHERE V3 - COMPACT AUTH SPACING
+===================================== */
+
+.auth-card h1 {
+    margin: 8px 0 6px;
+}
+
+.auth-card .subtitle {
+    margin-bottom: 16px;
+}
+
+.auth-card form {
+    gap: 7px;
+}
+
+.auth-card label {
+    margin-top: 4px;
+}
+
+.auth-card input {
+    padding: 11px 14px;
+}
+
+.auth-card button {
+    margin-top: 10px;
+    padding: 12px 15px;
+}
+
+.auth-card .switch {
+    margin-top: 16px;
+}
+
+.auth-card .back {
+    margin-top: 10px;
+}
+

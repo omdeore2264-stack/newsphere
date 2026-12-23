@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from backend.dependencies import get_db
 from backend.services.rss_service import fetch_news, RSS_FEEDS
+from backend.services.regional import LOCAL, TOPICS
 from backend.services.search_service import search_articles
 from backend.services.article_service import (
     save_articles_to_db,
@@ -32,13 +33,25 @@ def get_cached_news(category=None, db: Session | None = None):
     with cache_lock:
         cached = news_cache.get(key)
 
-        if cached and now - cached["time"] < CACHE_TTL:
+        if cached and now - cached["time"] < (CACHE_TTL if cached["articles"] else 25):
             return cached["articles"]
 
     articles = fetch_news(category)
 
     if articles and db:
         try:
+            # Persist new categories only as needed by incoming reports.
+            from backend.models.category import Category
+            from sqlalchemy.exc import IntegrityError
+            names = {a.get('category') for a in articles}.intersection(LOCAL+TOPICS)
+            for name in sorted(names):
+                if not db.query(Category.id).filter(Category.slug==name.lower()).first() and not db.query(Category.id).filter(Category.name==name).first():
+                    try:
+                        with db.begin_nested():
+                            db.add(Category(name=name,slug=name.lower()))
+                            db.flush()
+                    except IntegrityError:
+                        pass
             result = save_articles_to_db(articles, db)
             print("ARTICLE DATABASE:", result)
 
@@ -46,7 +59,7 @@ def get_cached_news(category=None, db: Session | None = None):
             db.rollback()
             print("ARTICLE SAVE ERROR:", error)
 
-    if not articles and db:
+    if not articles and db and key not in {c.lower() for c in LOCAL+TOPICS}:
         try:
             articles = get_articles_from_db(db, category)
             print("NEWS DATABASE FALLBACK:", len(articles))
@@ -147,7 +160,7 @@ def get_categories():
         "Sports",
         "Science",
         "World",
-        "India"
+        "India", *LOCAL, *TOPICS
     ]
 
 

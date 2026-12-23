@@ -1,4 +1,4 @@
-﻿
+
 /* =====================================================
    NEWSSPHERE COMMUNITY — JAVASCRIPT
    Premium Feed + User Profiles + Image Upload
@@ -105,14 +105,20 @@ function getUserDisplayName(userId) {
 }
 
 
-function getProfilePictureUrl(path) {
-    if (!path) return null;
-
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-        return path;
+function safeCommunityImageURL(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+        const url = new URL(value, SERVER_URL);
+        if (!["http:", "https:"].includes(url.protocol)) return null;
+        if (url.username || url.password) return null;
+        return url.href;
+    } catch {
+        return null;
     }
+}
 
-    return `${SERVER_URL}${path.startsWith("/") ? "" : "/"}${path}`;
+function getProfilePictureUrl(path) {
+    return safeCommunityImageURL(path);
 }
 
 
@@ -146,13 +152,7 @@ function createAvatar(userId) {
 /* ================= IMAGE URL HELPER ================= */
 
 function getPostImageUrl(path) {
-    if (!path) return null;
-
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-        return path;
-    }
-
-    return getProfilePictureUrl(path);
+    return safeCommunityImageURL(path);
 }
 
 
@@ -756,7 +756,7 @@ refreshFeedButton.addEventListener("click", loadFeed);
 
 /* ================= LOGOUT ================= */
 
-logoutButton.addEventListener("click", () => {
+logoutButton?.addEventListener("click", () => {
     localStorage.removeItem("newsphere_token");
     window.location.href = "login.html";
 });

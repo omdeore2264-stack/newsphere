@@ -1,51 +1,22 @@
-﻿# NewsSphere
+# NewsSphere 4.0 • Emerald Luxe
 
-AI-Powered Personalized News and Social Platform.
+Extract the whole ZIP to a new directory. Keep your original project separate.
+On Windows with Python 3.12 on PATH, double-click Start.cmd. The first run needs internet for dependencies.
+The app opens at http://127.0.0.1:5500/ with the API at http://127.0.0.1:8000/.
+Stop with Ctrl+C. Close any older local servers using those ports first.
 
-## Features
-- RSS-based news aggregation
-- Personalized news recommendations
-- AI-powered news summaries and story analysis
-- User authentication and profiles
-- Bookmarks and community features
-- Cricket live score dashboard
-- StoryScope news clustering and analysis
+For manual setup, create and activate a virtual environment, then run
 
-## Technology Stack
-- Frontend: HTML, CSS, JavaScript
-- Backend: Python, FastAPI
-- Database: SQLite, SQLAlchemy
-- AI: Google Gemini API
+    python -m pip install -r requirements.txt
+    python run_local.py
 
-## Setup
-1. Create a virtual environment:
-   python -m venv .venv
+The launcher creates a private .env on first run and imports the included historical events into an empty archive.
+Optional provider keys go in that local .env under GEMINI_API_KEY and CRICKET_API_KEY. Restart after changing them.
+RSS needs an internet connection. Home search filters the currently loaded stories.
+This local development build starts with a fresh SQLite database. It excludes previous accounts, database backups, media uploads, logs and old design snapshots.
+Keep your .env private. The launcher serves only frontend/ as a static site.
 
-2. Activate it:
-   .\.venv\Scripts\Activate.ps1
+## Checks
 
-3. Install dependencies:
-   python -m pip install -r requirements.txt
-
-4. Copy environment settings:
-   Copy-Item .env.example .env
-
-5. Add your API keys and a secure SECRET_KEY to .env.
-
-## Run Backend
-python -m uvicorn backend.main:app --reload
-
-Backend: http://127.0.0.1:8000
-
-API Docs: http://127.0.0.1:8000/docs
-
-## Run Frontend
-python -m http.server 8001 --directory frontend
-
-Frontend: http://127.0.0.1:8001
-
-## Security
-Never upload your .env file or real API keys.
-
-## Status
-Under active development.
+Run python -m pytest -q in a separate test copy after setup.
+This release uses the existing API contracts with an added optional cricket configuration field.

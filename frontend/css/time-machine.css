@@ -998,3 +998,498 @@ body {
 .comparison-disclaimer { background:#f4f6fa !important; color:#52647b !important; border-color:#e4e9f1 !important; }
 .compare-button { background:linear-gradient(110deg,#c58b48,#315f91) !important; color:#ffffff !important; border:0 !important; }
 .comparison-loading,.comparison-error { color:#17243b !important; background:#f8f9fc !important; }
+
+/* ==========================================
+   NEWSSPHERE — 3D HISTORICAL EXPLORER
+   PREMIUM WHITE DESIGN
+========================================== */
+
+.historical-explorer {
+    margin: 45px 0 30px;
+    padding: 35px;
+    border: 1px solid #e4e9f1;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 90% 5%, rgba(197,139,72,.10), transparent 30%),
+        linear-gradient(145deg, #ffffff, #f8fafd);
+    box-shadow: 0 15px 45px rgba(20,40,68,.07);
+    color: #17243b;
+    overflow: hidden;
+}
+
+.historical-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.historical-heading h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    color: #17243b;
+}
+
+.historical-heading h2 span {
+    color: #c58b48;
+}
+
+.historical-heading p:not(.eyebrow) {
+    color: #68778d;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-top: 10px;
+}
+
+.historical-explorer .eyebrow {
+    color: #b47c38;
+}
+
+.history-year-display {
+    min-width: 145px;
+    padding: 17px 22px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #eadbc8;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(197,139,72,.10);
+}
+
+.history-year-display span {
+    display: block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #8995a7;
+}
+
+.history-year-display strong {
+    display: block;
+    margin-top: 5px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 35px;
+    color: #c58b48;
+}
+
+/* DECADE NAVIGATION */
+
+.decade-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.decade-list {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 8px 3px 13px;
+    flex: 1;
+    scrollbar-width: thin;
+}
+
+.decade-button,
+.decade-arrow {
+    flex-shrink: 0;
+    border: 1px solid #e4e9f1;
+    background: #fff;
+    color: #52647b;
+    border-radius: 11px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.decade-button:hover,
+.decade-arrow:hover {
+    border-color: #c58b48;
+    color: #b47c38;
+    transform: translateY(-2px);
+}
+
+.decade-button.active {
+    color: #fff;
+    border-color: #c58b48;
+    background: linear-gradient(120deg, #c58b48, #d9a96e);
+    box-shadow: 0 7px 18px rgba(197,139,72,.22);
+}
+
+.decade-arrow {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 18px;
+}
+
+/* 3D YEAR UNIVERSE */
+
+.historical-universe {
+    position: relative;
+    padding: 28px;
+    margin-bottom: 30px;
+    border: 1px solid #e4e9f1;
+    border-radius: 21px;
+    background:
+        radial-gradient(ellipse at center, rgba(197,139,72,.09), transparent 65%),
+        #f8fafd;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.universe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.universe-header h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    color: #17243b;
+}
+
+.universe-indicator {
+    color: #8995a7;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.year-explorer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 35px 10px;
+    min-height: 115px;
+    transform-style: preserve-3d;
+}
+
+.historical-year {
+    position: relative;
+    min-width: 72px;
+    padding: 16px 10px;
+    border: 1px solid #e1e7ef;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fff, #f1f4f8);
+    color: #52647b;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(20,40,68,.06);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.historical-year:hover {
+    transform: translateY(-9px) rotateX(8deg) scale(1.06);
+    border-color: #c58b48;
+    box-shadow: 0 14px 25px rgba(197,139,72,.15);
+    color: #b47c38;
+}
+
+.historical-year.active {
+    color: #fff;
+    background: linear-gradient(145deg, #c58b48, #315f91);
+    border-color: transparent;
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 12px 28px rgba(49,95,145,.20);
+}
+
+#historicalYearSlider {
+    width: 100%;
+    accent-color: #c58b48;
+    cursor: pointer;
+}
+
+/* HISTORICAL EVENTS */
+
+.historical-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.historical-events-panel,
+.historical-event-details {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e4e9f1;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(20,40,68,.05);
+}
+
+.historical-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.historical-section-heading h3 {
+    font-family: "Space Grotesk", sans-serif;
+    color: #17243b;
+    font-size: 21px;
+}
+
+.historical-section-heading input {
+    width: min(100%, 230px);
+    padding: 11px 13px;
+    border: 1px solid #e4e9f1;
+    border-radius: 10px;
+    outline: none;
+    color: #17243b;
+    background: #f8fafd;
+    font-size: 11px;
+}
+
+.historical-section-heading input:focus {
+    border-color: #c58b48;
+}
+
+.historical-events {
+    display: grid;
+    gap: 12px;
+}
+
+.historical-event-card {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    text-align: left;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    background: #fff;
+    color: #17243b;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.historical-event-card:hover,
+.historical-event-card.selected {
+    background: #fcf8f2;
+    border-color: #d4ad7b;
+    transform: translateX(4px);
+    box-shadow: 0 7px 20px rgba(197,139,72,.09);
+}
+
+.event-date {
+    flex-shrink: 0;
+    padding: 8px;
+    border-radius: 9px;
+    background: #f6eee3;
+    color: #a87538;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.event-card-content {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.event-card-content strong {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.event-card-content > span {
+    color: #68778d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.event-card-content small {
+    color: #b47c38;
+    font-size: 10px;
+}
+
+.event-arrow {
+    margin-left: auto;
+    color: #c58b48;
+    font-size: 19px;
+}
+
+/* EVENT DETAILS */
+
+.historical-event-details {
+    position: sticky;
+    top: 95px;
+}
+
+.historical-detail-content h2 {
+    margin: 10px 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 23px;
+    line-height: 1.35;
+    color: #17243b;
+}
+
+.historical-detail-content p {
+    color: #68778d;
+    font-size: 12px;
+    line-height: 1.85;
+    margin-top: 9px;
+}
+
+.historical-detail-content section {
+    margin-top: 22px;
+}
+
+.historical-detail-content section h3 {
+    color: #17243b;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+}
+
+.historical-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.historical-detail-meta span,
+.historical-tags span {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #f6eee3;
+    color: #a87538;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.historical-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.historical-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.historical-sources a {
+    color: #315f91;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.historical-sources li {
+    margin: 10px 0;
+}
+
+.verification-status {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #eaf6ef;
+    color: #28764a;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.historical-empty-state,
+.history-loading,
+.history-error {
+    padding: 35px 15px;
+    text-align: center;
+    color: #68778d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.historical-empty-state h3,
+.history-error h3 {
+    margin-bottom: 8px;
+    color: #17243b;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.history-error button {
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #c58b48;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .historical-content {
+        grid-template-columns: 1fr;
+    }
+
+    .historical-event-details {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .historical-explorer {
+        padding: 18px;
+        margin-top: 30px;
+        border-radius: 18px;
+    }
+
+    .historical-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-year-display {
+        width: 100%;
+    }
+
+    .historical-universe {
+        padding: 17px;
+    }
+
+    .year-explorer {
+        gap: 8px;
+        padding: 22px 0;
+    }
+
+    .historical-year {
+        min-width: 58px;
+        padding: 12px 7px;
+        font-size: 12px;
+    }
+
+    .historical-events-panel,
+    .historical-event-details {
+        padding: 16px;
+    }
+
+    .historical-section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .historical-section-heading input {
+        width: 100%;
+    }
+}

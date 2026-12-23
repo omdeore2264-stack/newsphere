@@ -7,103 +7,31 @@
 
     <meta name="description" content="Explore the latest news, discover topics and find stories that matter with NewsSphere.">
 
-    <meta name="theme-color" content="#172B4D">
-
     <title>Explore | NewsSphere</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/explore.css">
-    <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="css/premium-system.css">
-    <link rel="stylesheet" href="css/navigation-3d.css?v=1">
+
+<link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/emerald.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/ns-brand/newsphere-icon.png?v=nslogo2">
+    <link rel="preload" as="image" href="assets/ns-brand/newsphere.png?v=nslogo2">
+    <link rel="stylesheet" href="assets/ns-brand/branding.css?v=nslogo2">
+    
+    
+    <meta name="theme-color" content="#005943">
 </head>
 
-<body>
+<body data-page="explore">
+    <script src="js/emerald.js?v=nslogo2"></script>
 
     <!-- HEADER -->
-    <header class="topbar">
-
-        <a class="brand" href="index.html">
-            News<span>Sphere</span><span class="brand-dot">.</span>
-        </a>
-
-        <div class="search-box">
-            <span aria-hidden="true">S</span>
-            <input
-                id="exploreSearch"
-                type="search"
-                placeholder="Search news, topics and stories..."
-                aria-label="Search news"
-            >
-        </div>
-
-        <div class="header-actions">
-            <button
-                id="themeToggle"
-                class="icon-btn"
-                type="button"
-                aria-label="Toggle dark mode"
-            >T</button>
-
-            <a href="login.html" class="signup-btn" id="loginLink">
-                Login
-            </a>
-        </div>
-
-    </header>
-
 
     <!-- MAIN LAYOUT -->
     <div class="layout">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-
-            <p class="side-label">DISCOVER</p>
-
-            <a class="side-link" href="index.html">
-                <span>H</span> Home
-            </a>
-
-            <a class="side-link active" href="explore.html">
-                <span>E</span> Explore
-            </a>
-
-            <a class="side-link" href="community.html">
-                <span>C</span> Community
-            </a>
-
-            <a class="side-link" href="bookmarks.html">
-                <span>B</span> Bookmarks
-            </a>
-
-            <p class="side-label">YOUR ACCOUNT</p>
-
-            <a class="side-link" href="profile.html">
-                <span>P</span> My Profile
-            </a>
-
-            <div class="sidebar-note">
-                <span class="note-icon">*</span>
-
-                <h3>Stay curious.</h3>
-
-                <p>
-                    Explore ideas, understand perspectives
-                    and discover what matters.
-                </p>
-
-                <a href="#exploreTopics">Discover topics →</a>
-            </div>
-
-        </aside>
-
 
         <!-- MAIN CONTENT -->
         <main class="content explore-content">
@@ -127,7 +55,7 @@
                     </p>
 
                     <a href="#exploreTopics" class="hero-primary">
-                        Start Exploring →
+                        Start Exploring
                     </a>
 
                 </div>
@@ -141,7 +69,6 @@
                 </div>
 
             </section>
-
 
             <!-- EXPLORE TOPICS -->
             <section class="explore-section" id="exploreTopics">
@@ -190,7 +117,6 @@
 
             </section>
 
-
             <!-- PERSONALIZED DISCOVER -->
             <section class="explore-section">
 
@@ -208,7 +134,7 @@
                         class="refresh-btn"
                         type="button"
                     >
-                        Refresh Refresh
+                        Refresh
                     </button>
                 </div>
 
@@ -222,7 +148,6 @@
                 ></div>
 
             </section>
-
 
             <!-- LATEST DISCOVERIES -->
             <section class="explore-section" id="latestDiscoveries">
@@ -241,7 +166,7 @@
                         class="refresh-btn"
                         type="button"
                     >
-                        Refresh Refresh
+                        Refresh
                     </button>
                 </div>
 
@@ -256,13 +181,10 @@
 
             </section>
 
-
             <!-- FOOTER -->
             <footer class="main-footer">
 
-                <div class="footer-brand">
-                    News<span>Sphere</span>.
-                </div>
+                <div class="footer-brand ns-branded"><img class="ns-masthead" src="assets/ns-brand/newsphere.png?v=nslogo2" width="2172" height="724" alt="NewsSphere" fetchpriority="high"></div>
 
                 <p>
                     Discover more. Understand better. Stay informed.
@@ -285,15 +207,12 @@
 
     </div>
 
-
     <!-- JAVASCRIPT -->
     <script src="js/api.js"></script>
-    <script src="js/explore.js"></script>
+    <script src="js/region.js?v=mh1"></script>
+    <script src="js/explore.js?v=mh1"></script>
 
-    <script src="js/chatbot.js"></script>
+<script src="js/chatbot.js?v=nsnews1"></script>
 </body>
 </html>
-
-
-
 

@@ -4,61 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore all trusted news publishers and RSS sources available on NewsSphere.">
-    <meta name="theme-color" content="#172B4D">
 
     <title>News Sources | NewsSphere</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/chatbot.css">
+    
     <link rel="stylesheet" href="css/sources.css">
-    <link rel="stylesheet" href="css/premium-system.css">
-    <link rel="stylesheet" href="css/navigation-3d.css?v=1">
+
+<link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/emerald.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/ns-brand/newsphere-icon.png?v=nslogo2">
+    <link rel="preload" as="image" href="assets/ns-brand/newsphere.png?v=nslogo2">
+    <link rel="stylesheet" href="assets/ns-brand/branding.css?v=nslogo2">
+    
+    
+    <meta name="theme-color" content="#005943">
 </head>
 
-<body>
-
-<header class="topbar">
-    <a class="brand" href="index.html">
-        News<span>Sphere</span><span class="brand-dot">.</span>
-    </a>
-
-    <div class="sources-header-label">
-        NEWS SOURCE EXPLORER
-    </div>
-
-    <div class="header-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☼</button>
-        <a href="login.html" class="signup-btn" id="loginLink">Login</a>
-    </div>
-</header>
+<body data-page="sources">
+    <script src="js/emerald.js?v=nslogo2"></script>
 
 <div class="layout">
-
-    <aside class="sidebar">
-        <p class="side-label">DISCOVER</p>
-
-        <a class="side-link" href="index.html"><span>⌂</span> Home</a>
-        <a class="side-link" href="explore.html"><span>◉</span> Explore</a>
-        <a class="side-link active" href="sources.html"><span>N</span> News Sources</a>
-        <a class="side-link" href="cricket.html"><span>C</span> Cricket</a>
-        <a class="side-link" href="community.html"><span>C</span> Community</a>
-        <a class="side-link" href="bookmarks.html"><span>B</span> Bookmarks</a>
-
-        <p class="side-label">YOUR ACCOUNT</p>
-        <a class="side-link" href="profile.html"><span>P</span> My Profile</a>
-
-        <div class="sidebar-note">
-            <span class="note-icon">*</span>
-            <h3>Stay curious.</h3>
-            <p>Discover different publishers and perspectives from around the world.</p>
-            <a href="#publisherDirectory">Explore sources →</a>
-        </div>
-    </aside>
 
     <main class="content sources-content">
 
@@ -112,7 +79,7 @@
                 </div>
 
                 <button id="refreshSources" class="refresh-btn" type="button">
-                    Refresh Refresh
+                    Refresh
                 </button>
             </div>
 
@@ -144,7 +111,7 @@
         </section>
 
         <footer class="main-footer">
-            <div class="footer-brand">News<span>Sphere</span>.</div>
+            <div class="footer-brand ns-branded"><img class="ns-masthead" src="assets/ns-brand/newsphere.png?v=nslogo2" width="2172" height="724" alt="NewsSphere" fetchpriority="high"></div>
             <p>Discover more. Understand better. Stay informed.</p>
 
             <div class="footer-links">
@@ -164,8 +131,8 @@
 
 <script src="js/api.js"></script>
 <script src="js/sources.js"></script>
-<script src="js/chatbot.js"></script>
 
+<script src="js/chatbot.js?v=nsnews1"></script>
 </body>
 </html>
 

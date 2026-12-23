@@ -22,7 +22,7 @@
 
 .profile-cover {
     height: 145px;
-    background: linear-gradient(120deg, #172b4d, #e85d3f);
+    background: linear-gradient(120deg, #003c35, #13845f);
 }
 
 .profile-info {
@@ -40,7 +40,7 @@
     justify-content: center;
     border-radius: 50%;
     border: 5px solid var(--card-bg, white);
-    background: #172b4d;
+    background: #004638;
     color: white;
     font-size: 42px;
     font-weight: bold;
@@ -55,7 +55,7 @@
 
 .profile-info h1 {
     margin: 10px 0 4px;
-    color: var(--text-color, #172b4d);
+    color: var(--text-color, #004638);
 }
 
 #profileUsername,

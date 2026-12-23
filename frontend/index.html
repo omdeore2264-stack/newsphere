@@ -6,224 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="NewsSphere - Discover trusted news, trending stories and perspectives from around the world.">
-    <meta name="theme-color" content="#172B4D">
 
     <title>NewsSphere | Your World. Your News.</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home-cricket.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/welcome-3d.css">
-    <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="css/premium-effects.css">
-    <link rel="stylesheet" href="css/news-card-refresh.css">
-    <link rel="stylesheet" href="css/creative-redesign.css">
-    <link rel="stylesheet" href="css/premium-system.css">
-    <link rel="stylesheet" href="css/navigation-3d.css?v=1">
+
+    <!-- HOMEPAGE NEWS GRID REPAIR -->
+
+<link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/emerald.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/ns-brand/newsphere-icon.png?v=nslogo2">
+    <link rel="preload" as="image" href="assets/ns-brand/newsphere.png?v=nslogo2">
+    <link rel="stylesheet" href="assets/ns-brand/branding.css?v=nslogo2">
+    
+    
+    <meta name="theme-color" content="#005943">
+<link rel="stylesheet" href="css/daily-brief.css?v=1">
 </head>
 
-<body>
+<body data-page="index">
+    <script src="js/emerald.js?v=nslogo2"></script>
 
     <!-- NAVIGATION -->
-    <header class="topbar">
-        <a class="brand" href="index.html">
-            News<span>Sphere</span><span class="brand-dot">.</span>
-        </a>
-
-        <div class="search-box">
-            <span aria-hidden="true">&#x1F50D;</span>
-            <input
-                id="searchInput"
-                type="search"
-                placeholder="Search news, topics and stories..."
-                aria-label="Search news"
-            >
-        </div>
-
-        <div class="header-actions">
-            <button
-                id="themeToggle"
-                class="icon-btn"
-                type="button"
-                aria-label="Toggle dark mode"
-            >&#8226;</button>
-
-            <a href="login.html" class="login-link">Login</a>
-
-            <a href="signup.html" class="signup-btn">
-                Get Started
-            </a>
-        </div>
-    </header>
 
     <!-- BREAKING NEWS -->
-    <div class="breaking-bar">
-        <span class="breaking-label">BREAKING NEWS</span>
-        <p>Stay informed. Discover the stories shaping our world.</p>
-        <span class="breaking-indicator" aria-hidden="true">&#8226;</span>
-    </div>
-
-    <!-- MAIN LAYOUT -->
-    <div class="layout">
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <p class="side-label">DISCOVER</p>
-
-            <a class="side-link active" href="index.html">
-                <span class="side-icon" aria-hidden="true">H</span> Home
-            </a>
-
-            <a class="side-link" href="explore.html">
-                <span class="side-icon" aria-hidden="true">E</span> Explore
-            </a>
-
-            <a class="side-link" href="sources.html">
-                <span class="side-icon" aria-hidden="true">N</span> News Sources
-            </a>
-            <a class="side-link" href="storyscope.html">
-                <span class="side-icon" aria-hidden="true">S</span> StoryScope
-            </a>
-
-            <a class="side-link" href="time-machine.html">
-                <span class="side-icon" aria-hidden="true">T</span> Time Machine
-            </a>
-
-            <a class="side-link" href="community.html">
-                <span class="side-icon" aria-hidden="true">C</span> Community
-            </a>
-
-            <a class="side-link" href="bookmarks.html">
-                <span class="side-icon" aria-hidden="true">B</span> Bookmarks
-            </a>
-
-            <p class="side-label">YOUR ACCOUNT</p>
-
-            <a class="side-link" href="profile.html">
-                <span class="side-icon" aria-hidden="true">P</span> My Profile
-            </a>
-
-            <div class="sidebar-note">
-                <span class="note-icon">&#10022;</span>
-                <h3>Stay curious.</h3>
-                <p>
-                    Explore ideas, understand perspectives
-                    and discover what matters.
-                </p>
-                <a href="explore.html">Explore stories &#8594;</a>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="content">
-
-            <!-- 3D DEVELOPER WELCOME SECTION -->
-            <section class="ns-welcome-3d" aria-hidden="true">
-
-                <div class="ns-welcome-content">
-
-                    <p class="ns-welcome-tag">
-                        PRESENTING OUR VISION
-                    </p>
-
-                    <h1 class="ns-3d-title">
-                        NEWSSPHERE
-                    </h1>
-
-                    <p class="ns-project-year">
-                        FINAL YEAR PROJECT &#183; 2027
-                    </p>
-
-                    <p class="ns-developed-label">
-                        DEVELOPED BY
-                    </p>
-
-                    <div class="ns-developer-list">
-                        <div class="ns-developer">OM</div>
-                        <div class="ns-developer">UJJWAL</div>
-                        <div class="ns-developer">DHANANJAY</div>
-                        <div class="ns-developer">ADITYA</div>
-                    </div>
-
-                    <h2 class="ns-quote">
-                        THE WORLD CREATES STORIES.
-                        <span>
-                            WE CREATE THE WAY YOU SEE THEM.
-                        </span>
-                    </h2>
-
-                </div>
-            </section>
-
-            <!-- ORIGINAL HERO SECTION -->
-            <section class="welcome">
-
-                <div class="welcome-content">
-                    <p class="eyebrow">
-                        YOUR WORLD. YOUR NEWS.
-                    </p>
-
-                    <h1>
-                        The world moves fast.
-                        <span>Stay ahead.</span>
-                    </h1>
-
-                    <p class="welcome-text">
-                        Discover the latest stories, explore new ideas
-                        and stay informed about everything happening
-                        around you.
-                    </p>
-
-                    <div class="welcome-actions">
-                        <a href="#latestNews" class="hero-primary">
-                            Explore Latest News &#8594;
-                        </a>
-
-                        <a href="#personalizedSection" class="hero-secondary">
-                            Discover For You
-                        </a>
-                    </div>
-
-                    <div class="hero-trust">
-                        <span>&#8226;</span>
-                        News, perspectives and knowledge in one place
-                    </div>
-                </div>
-
-                <div class="welcome-art" aria-hidden="true">
-                    <div class="hero-orbit orbit-one"></div>
-                    <div class="hero-orbit orbit-two"></div>
-
-                    <div class="hero-globe">
-                        &#9673;
-                    </div>
-
-                    <span class="hero-star star-one">&#10022;</span>
-                    <span class="hero-star star-two">&#10023;</span>
-                </div>
-
-            </section>
-
-            <!-- TRENDING TOPICS -->
-            <section class="category-section">
-
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">EXPLORE THE WORLD</p>
-                        <h2>Explore Topics</h2>
-                    </div>
-
-                    <a href="explore.html" class="section-link">
-                        Explore all &#8594;
-                    </a>
-                </div>
-
-                <div class="categories" id="categories">
+    <main class="content">
+    <section id="latestNews">
+        <div class="edition"><span id="today"></span><button id="refreshNews">↻ Refresh</button></div>
+        <h1>Top stories</h1>
+        <div class="categories" id="categories">
                     <button class="category active" data-category="">
                         All News
                     </button>
@@ -252,32 +63,15 @@
                         India
                     </button>
                 </div>
-
             </section>
 
-            <!-- HOME LIVE CRICKET SCORE -->
-            <section class="home-cricket-section" id="homeLiveCricket">
-                <div class="home-cricket-heading">
-                    <div>
-                        <p class="home-cricket-kicker">LIVE MATCH CENTER</p>
-                        <h2>Cricket Live Scores</h2>
-                        <p class="home-cricket-subtitle">Follow the action while you explore the news.</p>
-                    </div>
-                    <button id="homeCricketRefresh" type="button">Refresh scores</button>
-                </div>
-                <div id="homeCricketMatches" class="home-cricket-grid" aria-live="polite">
-                    <p class="home-cricket-message">Loading live matches...</p>
-                </div>
-                <a class="home-cricket-more" href="cricket.html">View full cricket centre</a>
-            </section>
-
-            <!-- PERSONALIZED NEWS -->
-            <section class="news-section" id="personalizedSection">
-
+            <p id="newsStatus" role="status"></p>
+    <div class="news-grid" id="newsGrid"></div>
+    <section class="news-section" id="personalizedSection">
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">PERSONALIZED FOR YOU</p>
-                        <h2>&#10022; Your Daily Feed</h2>
+                        <h2>Your Daily Feed</h2>
 
                         <p class="section-description">
                             Stories selected around your interests.
@@ -298,42 +92,40 @@
                 </p>
 
                 <div id="personalizedGrid" class="news-grid"></div>
-
             </section>
 
-            <!-- LATEST NEWS -->
-            <section class="news-section" id="latestNews">
-
-                <div class="section-heading">
+            <section class="home-cricket-section" id="homeLiveCricket">
+                <div class="home-cricket-heading">
                     <div>
-                        <p class="eyebrow">WHAT'S HAPPENING</p>
-                        <h2>Latest Stories</h2>
-
-                        <p class="section-description">
-                            Stay updated with the latest developments.
+                        <p class="home-cricket-kicker">LIVE MATCH CENTER</p>
+                        <h2>Cricket Live Scores</h2>
+                        <p class="home-cricket-subtitle">
+                            Follow the action while you explore the news.
                         </p>
                     </div>
 
-                    <button
-                        id="refreshNews"
-                        class="refresh-btn"
-                        type="button"
-                    >
-                        &#8635; Refresh
+                    <button id="homeCricketRefresh" type="button">
+                        Refresh scores
                     </button>
                 </div>
 
-                <p id="newsStatus" class="status">
-                    Loading latest stories...
-                </p>
+                <div
+                    id="homeCricketMatches"
+                    class="home-cricket-grid"
+                    aria-live="polite"
+                >
+                    <p class="home-cricket-message">
+                        Loading live matches...
+                    </p>
+                </div>
 
-                <div id="newsGrid" class="news-grid"></div>
-
+                <a class="home-cricket-more" href="cricket.html">
+                    View full cricket centre
+                </a>
             </section>
 
-            <!-- INTERESTS -->
+            <!-- PERSONALIZED NEWS -->
             <section class="interests-section">
-
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">MAKE IT PERSONAL</p>
@@ -344,11 +136,10 @@
                         </p>
                     </div>
 
-                    <span class="interest-icon">&#10022;</span>
+                    <span class="interest-icon">✦</span>
                 </div>
 
                 <div id="interestOptions" class="interest-options">
-
                     <label>
                         <input type="checkbox" value="Technology">
                         <span>Technology</span>
@@ -378,7 +169,6 @@
                         <input type="checkbox" value="India">
                         <span>India</span>
                     </label>
-
                 </div>
 
                 <button
@@ -386,101 +176,152 @@
                     class="save-interests-btn"
                     type="button"
                 >
-                    Save My Interests &#8594;
+                    Save My Interests
                 </button>
 
                 <p id="interestStatus" aria-live="polite"></p>
-
             </section>
 
             <!-- FOOTER -->
-            <footer class="main-footer">
-
-                <div class="footer-brand">
-                    News<span>Sphere</span>.
-                </div>
-
-                <p>
-                    Discover more. Understand better. Stay informed.
-                </p>
-
-                <div class="footer-links">
-                    <a href="index.html">Home</a>
-                    <a href="explore.html">Explore</a>
-                    <a href="community.html">Community</a>
-                    <a href="bookmarks.html">Bookmarks</a>
-                </div>
-
-                <div class="footer-bottom">
-                    &#169; 2027 NewsSphere. Made for curious minds.
-                </div>
-
-            </footer>
+            <footer class="main-footer" id="ns-edition-end">
+<style>
+#ns-edition-end{position:relative;isolation:isolate;overflow:hidden;color:#e6f6ee;background:radial-gradient(ellipse at 96% 20%,#09614f,transparent 48%),linear-gradient(115deg,#032521,#00372f);padding:0 clamp(22px,3vw,48px);border:0;border-radius:24px;box-shadow:0 14px 34px #002d2412;font:14px/1.5 system-ui,sans-serif;container-type:inline-size}
+#ns-edition-end .ef-grid{display:grid;grid-template-columns:1.6fr .83fr .87fr 1.12fr;align-items:start;gap:18px;padding:42px 0 34px;position:relative}
+#ns-edition-end .ef-logo{display:inline-flex;align-items:center;font:700 clamp(29px,3.6cqw,42px)/1.1 Georgia,serif;letter-spacing:-1.6px;color:#fff}
+#ns-edition-end .ef-logo svg{width:1em;height:1em;margin-right:10px}
+#ns-edition-end .ef-logo span{color:#86f3c4}
+#ns-edition-end .ef-intro p{font:15px/1.55 system-ui;margin:14px 0 21px;color:#c1dcd2;max-width:245px}
+#ns-edition-end .ef-random,#ns-edition-end button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:24px;min-height:40px;font:600 13px system-ui;cursor:pointer}
+#ns-edition-end .ef-random{background:#b5f8ce;color:#07362a;padding:0 17px}
+#ns-edition-end .ef-random:hover{background:white}
+#ns-edition-end .ef-random svg{width:16px;height:16px}
+#ns-edition-end .ef-kicker{font:700 11px/1.4 system-ui;letter-spacing:.16em;color:#99e8c7;text-transform:uppercase}
+#ns-edition-end nav{display:flex;flex-direction:column;align-items:start;gap:0;padding:0;margin:0;background:none;border:none;position:static}
+#ns-edition-end nav .ef-kicker{padding:6px 0 12px}
+#ns-edition-end nav a{display:inline-flex;align-items:center;min-height:36px;font:500 15px system-ui;color:#f1faf6;text-decoration:none}
+#ns-edition-end nav a:hover{color:#9ff5c8;text-decoration:underline;text-underline-offset:5px}
+#ns-edition-end .ef-globe{position:relative;align-self:stretch;min-height:182px;pointer-events:none}
+#ns-edition-end canvas{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(31cqw,366px);height:auto;max-width:none}
+#ns-edition-end button{background:transparent;border:1px solid #b2dfd759;color:white;padding:0 14px}
+#ns-edition-end button:hover{background:#ffffff1c}
+#ns-edition-end .ef-pause{position:absolute;bottom:0;right:0;pointer-events:auto;width:34px;min-height:34px;background:#002f28aa;font:600 12px system-ui;padding:0}
+#ns-edition-end .ef-team,#ns-edition-end .ef-base{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #beffe42e;padding:20px 0;position:relative}
+#ns-edition-end .ef-people{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ns-edition-end .ef-people .ef-kicker{margin-right:10px}
+#ns-edition-end .ef-name{border:1px solid #93ddbf40;border-radius:22px;padding:6px 14px;font:500 13px system-ui;background:#ffffff08;transition:background .2s,box-shadow .2s}
+#ns-edition-end .ef-name:hover{background:#11624f;box-shadow:0 0 16px #70f6bd33}
+#ns-edition-end .ef-base{font-size:13px;color:#c0d9d1;padding-right:55px}
+#ns-edition-end .ef-base em{font:italic 16px Georgia,serif}
+#ns-edition-end :focus-visible{outline:2px solid #ffd88d;outline-offset:3px}
+@container (max-width:790px){
+ #ns-edition-end .ef-grid{grid-template-columns:1fr 1fr;gap:18px 12px;padding:28px 0 22px}
+ #ns-edition-end .ef-globe{grid-area:1/2}
+ #ns-edition-end canvas{width:min(51cqw,278px)}
+ #ns-edition-end .ef-team{align-items:flex-start;flex-wrap:wrap}
+ #ns-edition-end nav a{min-height:40px}
+}
+@container (max-width:470px){
+ #ns-edition-end .ef-intro{grid-column:1/-1;z-index:1;pointer-events:none}
+ #ns-edition-end .ef-intro a{pointer-events:auto}
+ #ns-edition-end .ef-intro p{font-size:13px;max-width:53%;margin:12px 0 16px}
+ #ns-edition-end .ef-globe{position:absolute;grid-area:auto;top:46px;right:-10px;width:46%;height:155px;min-height:0}
+ #ns-edition-end canvas{width:55cqw}
+ #ns-edition-end .ef-people{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #ns-edition-end .ef-people .ef-kicker{grid-column:1/-1;padding-bottom:3px}
+ #ns-edition-end .ef-name{text-align:center}
+ #ns-edition-end .ef-base{display:grid;gap:4px;padding-right:30px}
+ #ns-edition-end .ef-grid{gap:24px 8px}
+}
+</style>
+<div class="ef-grid">
+ <div class="ef-intro">
+  <a class="ef-logo ns-branded" href="index.html" aria-label="NewsSphere home"><img class="ns-masthead" src="assets/ns-brand/newsphere.png?v=nslogo2" width="2172" height="724" alt="NewsSphere" fetchpriority="high"></a>
+  <p>Discover more. Understand better.<br>Stay informed.</p>
+  <a class="ef-random" href="time-machine.html#historicalExplorer" title="Explore a random year in Time Machine"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M20 0Q20 4 24 5Q20 6 20 10Q19 6 15 5Q19 4 20 0"/></svg>Surprise me</a>
+ </div>
+ <nav aria-label="NewsSphere navigation"><span class="ef-kicker">Newsroom</span><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="community.html">Community</a><a href="bookmarks.html">Bookmarks</a></nav>
+ <nav aria-label="NewsSphere features"><span class="ef-kicker">Discover</span><a href="storyscope.html">StoryScope</a><a href="time-machine.html">Time Machine</a><a href="cricket.html">Cricket</a><a href="sources.html">Sources</a></nav>
+ <div class="ef-globe"><canvas width="660" height="520" aria-hidden="true"></canvas><button type="button" class="ef-pause" aria-label="Pause globe">Ⅱ</button></div>
+</div>
+<div class="ef-team">
+ <div class="ef-people"><span class="ef-kicker">Built by</span><span class="ef-name">Om</span><span class="ef-name">Ujjwal</span><span class="ef-name">Dhananjay</span><span class="ef-name">Aditya</span></div>
+ <button class="ef-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
+</div>
+<div class="ef-base"><span>© 2027 NewsSphere</span><em>Made for curious minds.</em></div>
+<script>
+(()=>{
+ const box=document.getElementById('ns-edition-end'), pick=s=>box.querySelector(s);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ pick('.ef-top').onclick=()=>window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
+ const randomYear=()=>pick('.ef-random').href='time-machine.html?year='+(1900+Math.floor(Math.random()*127))+'#historicalExplorer';
+ randomYear();window.addEventListener('pageshow',randomYear);
+ const canvas=pick('canvas'),ctx=canvas.getContext('2d'),pause=pick('.ef-pause');
+ if(!ctx){pause.hidden=true;return}
+ const rad=Math.PI/180, r=190;
+ // Stylised continental outlines for the rotating dot field.
+ const outlines=[
+ [-17,15,-9,31,10,37,32,31,43,12,51,11,41,-6,35,-24,19,-35,11,-19,10,2,-5,5],
+ [-10,36,-8,44,5,49,8,55,23,71,42,67,64,71,99,77,135,70,175,66,159,56,145,60,136,46,119,36,122,23,107,16,105,3,96,12,91,23,80,7,72,20,60,25,56,17,46,12,35,32,21,39,14,45,10,36],
+ [113,-22,130,-12,139,-17,145,-10,153,-27,147,-39,131,-31,115,-35],
+ [-167,65,-144,71,-114,68,-85,73,-60,51,-81,29,-91,19,-77,8,-101,17,-125,40,-130,55,-145,60],
+ [-81,9,-65,11,-51,1,-35,-6,-53,-30,-69,-55,-76,-24,-82,-5],
+ [-57,60,-73,76,-26,84,-19,71,-43,60],[95,5,105,0,115,-8,106,-7],[109,5,119,7,117,-4,110,-4],[130,31,143,45,140,35],[43,-13,50,-14,46,-25,43,-24],[-7,50,-4,59,2,52]
+ ];
+ const land=new Path2D();
+ outlines.forEach(poly=>{land.moveTo(poly[0],poly[1]);for(let i=2;i<poly.length;i+=2)land.lineTo(poly[i],poly[i+1]);land.closePath()});
+ const dots=[];
+ for(let lat=-70;lat<85;lat+=2.8)for(let lon=-180;lon<180;lon+=2.8/Math.cos(lat*rad)){
+   if(ctx.isPointInPath(land,lon,lat))dots.push([Math.cos(lat*rad)*Math.sin(lon*rad),-Math.sin(lat*rad),Math.cos(lat*rad)*Math.cos(lon*rad)]);
+ }
+ ctx.translate(330,260);ctx.rotate(-.18);
+ const glass=ctx.createRadialGradient(-75,-90,5,0,0,r);
+ glass.addColorStop(0,'#208b6e');glass.addColorStop(.83,'#005745');glass.addColorStop(1,'#0d856c');
+ function orbit(){ctx.beginPath();ctx.ellipse(0,0,283,67,-.16,0,2*Math.PI);ctx.strokeStyle='#9ffbd48c';ctx.lineWidth=1.6;ctx.stroke()}
+ let angle=63*rad,playing=!motion.matches,visible=false,frame=0,last=0;
+ function draw(){
+  ctx.clearRect(-420,-400,840,800);orbit();
+  ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);ctx.fillStyle=glass;ctx.fill();ctx.strokeStyle='#a2ffdb';ctx.stroke();
+  ctx.strokeStyle='#9fffd733';ctx.lineWidth=1;
+  for(let i=-75;i<=75;i+=15){
+   ctx.beginPath();ctx.ellipse(0,0,r*Math.abs(Math.sin(i*rad)),r,0,0,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(-r*Math.cos(i*rad),r*Math.sin(i*rad));ctx.lineTo(r*Math.cos(i*rad),r*Math.sin(i*rad));ctx.stroke()
+  }
+  const c=Math.cos(angle),s=Math.sin(angle);
+  ctx.fillStyle='#a1ffcd';ctx.beginPath();
+  for(const [x,y,z] of dots){const depth=x*s+z*c;if(depth<0)continue;
+   const a=r*(x*c-z*s),b=r*y,size=1.2+depth*1.45;
+   ctx.moveTo(a+size,b);ctx.arc(a,b,size,0,Math.PI*2)
+  }
+  ctx.fill();ctx.rotate(-.16);ctx.beginPath();ctx.ellipse(0,0,283,67,0,0,Math.PI);ctx.strokeStyle='#c2f5d6';ctx.lineWidth=2;ctx.stroke();
+  for(const t of [.7,2.05,3.64]){ctx.beginPath();ctx.arc(283*Math.cos(t),67*Math.sin(t),6,0,Math.PI*2);ctx.fillStyle='#ffdc91';ctx.fill()}
+  ctx.rotate(.16)
+ }
+ function tick(now){if(now-last>=48){angle+=Math.min(now-last,70)*.00015;draw();last=now}frame=requestAnimationFrame(tick)}
+ function sync(){
+  cancelAnimationFrame(frame);pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'Pause globe':'Play globe');
+  if(visible&&playing&&!document.hidden)frame=requestAnimationFrame(tick)
+ }
+ pause.onclick=()=>{playing=!playing;sync()};
+ motion.addEventListener('change',()=>{playing=!motion.matches;sync()});
+ document.addEventListener('visibilitychange',sync);
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);
+ draw();sync();
+})();
+</script>
+</footer>
 
         </main>
-    </div>
 
     <!-- JAVASCRIPT -->
     <script src="js/api.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/region.js?v=mh1"></script>
+    <script src="js/app.js?v=mh1"></script>
     <script src="js/home-cricket.js"></script>
 
     <!-- LOGIN-ONLY 3D WELCOME -->
-    <script>
-    document.addEventListener("DOMContentLoaded", () => {
 
-        const welcome = document.querySelector(".ns-welcome-3d");
-
-        if (!welcome) return;
-
-        const shouldShow = sessionStorage.getItem(
-            "showNewsSphereWelcome"
-        );
-
-        // Hide during normal visits and page refreshes
-        if (shouldShow !== "true") {
-            welcome.style.display = "none";
-            return;
-        }
-
-        // Remove flag immediately so it cannot replay on refresh
-        sessionStorage.removeItem("showNewsSphereWelcome");
-
-        welcome.style.display = "flex";
-        welcome.setAttribute("aria-hidden", "false");
-
-        // Trigger entrance animation
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                welcome.classList.add("ns-welcome-visible");
-            });
-        });
-
-        // Display for 3 seconds, then fade out
-        window.setTimeout(() => {
-
-            welcome.classList.remove("ns-welcome-visible");
-            welcome.classList.add("ns-welcome-exit");
-            welcome.setAttribute("aria-hidden", "true");
-
-            window.setTimeout(() => {
-                welcome.style.display = "none";
-                welcome.classList.remove("ns-welcome-exit");
-            }, 750);
-
-        }, 3000);
-
-    });
-    </script>
-
-    <script src="js/chatbot.js"></script>
+<script src="js/chatbot.js?v=nsnews1"></script>
+<script src="js/daily-brief.js?v=1"></script>
 </body>
 </html>
-
-
-
-
-
-
-
 

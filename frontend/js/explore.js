@@ -22,6 +22,19 @@ function cleanNewsDescription(value) {
 document.addEventListener("DOMContentLoaded", () => {
     const API_URL = API_BASE_URL.replace(/\/api$/, "");
 
+    function safeExploreURL(value) {
+        if (typeof value !== "string" || !value.trim() || value.length > 2048) return "";
+        try {
+            const base = new URL(API_URL, window.location.origin);
+            const url = new URL(value, base);
+            if (!["http:", "https:"].includes(url.protocol)) return "";
+            if (url.username || url.password) return "";
+            return url.href;
+        } catch {
+            return "";
+        }
+    }
+
     const categoriesContainer = document.getElementById("exploreCategories");
     const recommendedGrid = document.getElementById("recommendedGrid");
     const newsGrid = document.getElementById("exploreNewsGrid");
@@ -30,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const newsStatus = document.getElementById("exploreStatus");
 
     const searchInput = document.getElementById("exploreSearch");
-    const themeButton = document.getElementById("themeToggle");
+
 
     const refreshRecommended = document.getElementById("refreshRecommended");
     const refreshNews = document.getElementById("refreshExplore");
@@ -38,91 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let allArticles = [];
     let selectedCategory = "";
     let recommendedArticles = [];
-
-    // -------------------------------------
-    // Theme
-    // -------------------------------------
-
-    if (themeButton) {
-        themeButton.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-
-            themeButton.textContent =
-                document.body.classList.contains("dark") ? "☀" : "☾";
-        });
-    }
-
-    // -------------------------------------
-    // Authentication Navigation
-    // -------------------------------------
-
-    async function setupNavigation() {
-        const headerActions = document.querySelector(".header-actions");
-
-        if (!headerActions) return;
-
-        const token = localStorage.getItem("newsphere_token");
-
-        if (!token) return;
-
-        headerActions.innerHTML = `
-            <button class="theme-toggle" id="themeToggle" type="button">
-                ☾
-            </button>
-            <a href="profile.html" class="explore-profile-link"
-               title="My Profile">
-                <img id="exploreProfileImage"
-                     src=""
-                     alt="Profile"
-                     class="explore-profile-image">
-            </a>
-            <button id="exploreLogout" class="explore-logout-btn">
-                Logout
-            </button>
-        `;
-
-        const newThemeButton = document.getElementById("themeToggle");
-
-        newThemeButton.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-
-            newThemeButton.textContent =
-                document.body.classList.contains("dark") ? "☀" : "☾";
-        });
-
-        document.getElementById("exploreLogout")
-            .addEventListener("click", () => {
-                localStorage.removeItem("newsphere_token");
-                window.location.href = "login.html";
-            });
-
-        try {
-            const response = await fetch(`${API_BASE_URL}/users/me`, {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
-
-            if (!response.ok) return;
-
-            const user = await response.json();
-
-            const profileImage =
-                document.getElementById("exploreProfileImage");
-
-            if (profileImage && user.profile_picture) {
-                profileImage.src = user.profile_picture.startsWith("http")
-                    ? user.profile_picture
-                    : `${API_URL}${user.profile_picture}`;
-            } else if (profileImage) {
-                profileImage.src =
-                    "https://ui-avatars.com/api/?name=User&background=263F63&color=fff";
-            }
-
-        } catch (error) {
-            console.error("Profile loading error:", error);
-        }
-    }
 
     // -------------------------------------
     // Normalize API response
@@ -148,13 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const image = document.createElement("img");
         image.className = "explore-news-image";
-        image.src = article.image_url || 
-            "https://placehold.co/600x350?text=NewsSphere";
+        image.src = safeExploreURL(article.image_url) ||
+            "assets/cover.svg";
         image.alt = article.title || "News image";
         image.loading = "lazy";
 
         image.onerror = () => {
-            image.src = "https://placehold.co/600x350?text=NewsSphere";
+            image.src = "assets/cover.svg";
         };
 
         const body = document.createElement("div");
@@ -180,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const readButton = document.createElement("a");
         readButton.className = "explore-read-btn";
         readButton.textContent = "Read More";
-        readButton.href = article.url || "#";
+        readButton.href = safeExploreURL(article.url) || "#";
         readButton.target = "_blank";
         readButton.rel = "noopener noreferrer";
 
@@ -207,6 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
         actions.append(readButton, bookmarkButton);
 
         body.append(category, title, description, source, actions);
+        window.mhStamp(article,title);
         card.append(image, body);
 
         return card;
@@ -217,6 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // -------------------------------------
 
     function renderArticles(articles, container) {
+        document.getElementById(container.id+"More")?.remove();
         container.innerHTML = "";
 
         if (!articles.length) {
@@ -225,16 +155,21 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        articles.forEach(article => {
-            container.appendChild(createNewsCard(article));
-        });
+        const appendStory = article => container.appendChild(createNewsCard(article));
+        if(container===newsGrid) window.mhPage(container,articles,appendStory);
+        else articles.forEach(appendStory);
     }
 
     // -------------------------------------
     // Load Latest News
     // -------------------------------------
 
+    let latestRequest=0;
     async function loadExploreNews(category = "") {
+        const ticket=++latestRequest;
+        allArticles=[];
+        newsGrid.replaceChildren();
+        document.getElementById(newsGrid.id+"More")?.remove();
         selectedCategory = category;
 
         newsStatus.textContent = "Loading latest news...";
@@ -242,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const data = await getNews(category);
 
+            if(ticket!==latestRequest)return;
             allArticles = extractArticles(data);
 
             displayFilteredNews();
@@ -250,6 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${allArticles.length} articles available`;
 
         } catch (error) {
+            if(ticket!==latestRequest)return;
             console.error("Explore news error:", error);
             newsStatus.textContent =
                 "Unable to load news. Please try again.";
@@ -368,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // -------------------------------------
 
     async function initializeExplore() {
-        await setupNavigation();
+        
 
         await Promise.all([
             loadExploreNews(),

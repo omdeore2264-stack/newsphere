@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #F3F5F8;
   --panel: #FFFFFF;
   --panel2: #F7F8FA;
@@ -321,5 +321,106 @@ footer { text-align: center; color: #8793A5; font-size: 12px; padding: 35px; }
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* STORYSCOPE HOMEPAGE THEME OVERRIDES */
+:root {
+  --bg: #f4f7ff;
+  --panel: #ffffff;
+  --panel2: #f7f9ff;
+  --line: #e4eaf7;
+  --text: #172442;
+  --muted: #71809b;
+  --accent: #5278f5;
+  --green: #15966a;
+  --shadow: 0 12px 30px rgba(39, 66, 130, .07);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 5%, rgba(164,143,255,.15), transparent 35%),
+    radial-gradient(ellipse at 10% 25%, rgba(102,158,255,.13), transparent 35%),
+    #f4f7ff;
+  color: #172442;
+}
+
+.content .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 10px 35px;
+  box-sizing: border-box;
+}
+
+.story-panel,
+.detail-panel,
+.stat-card {
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(220,229,247,.9);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(39,66,130,.07);
+}
+
+.hero-mark,
+.empty-icon {
+  color: #5278f5;
+}
+
+.hero-mark {
+  filter: drop-shadow(0 12px 12px rgba(82,120,245,.15));
+}
+
+.refresh-btn,
+.analyze-btn {
+  background: linear-gradient(135deg,#5278f5,#8068e8);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 7px 18px rgba(82,120,245,.2);
+}
+
+.refresh-btn:hover,
+.analyze-btn:hover {
+  background: linear-gradient(135deg,#4168e8,#7358dc);
+  box-shadow: 0 9px 22px rgba(82,120,245,.25);
+}
+
+.search,
+input {
+  border-color: #e1e8f7;
+}
+
+.search:focus,
+input:focus {
+  border-color: #5278f5;
+  outline-color: rgba(82,120,245,.16);
+}
+
+.source-tag {
+  background: #edf2ff;
+  color: #3159d8;
+  border: 1px solid rgba(82,120,245,.12);
+}
+
+.analysis-card {
+  background: #f8faff;
+  border-color: #e4eaf7;
+  border-radius: 14px;
+}
+
+footer {
+  color: #71809b;
+}
+
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns: 1fr !important;
+  }
+  .sidebar {
+    position: relative !important;
+    top: auto !important;
+  }
+  .content .container {
+    padding: 18px 4px 28px;
   }
 }

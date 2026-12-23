@@ -13,3 +13,4 @@ google-genai
 httpx
 pytest
 Pillow>=13.0.0
+slowapi

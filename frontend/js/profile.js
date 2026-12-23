@@ -1,5 +1,19 @@
-﻿const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = "http://127.0.0.1:8000/api";
 const SERVER_URL = "http://127.0.0.1:8000";
+
+function safeProfileImageURL(path) {
+    if (typeof path !== "string" || !path.trim()) return null;
+    try {
+        const base = new URL(SERVER_URL);
+        const url = new URL(path, base);
+        if (!["http:", "https:"].includes(url.protocol)) return null;
+        if (url.origin !== base.origin) return null;
+        if (url.username || url.password) return null;
+        return url.href;
+    } catch {
+        return null;
+    }
+}
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -58,7 +72,7 @@ async function loadProfile() {
         const picture = document.getElementById("profilePicture");
 
         if (picture && user.profile_picture) {
-            picture.src = SERVER_URL + user.profile_picture;
+            picture.src = safeProfileImageURL(user.profile_picture) || "";
         }
 
         statusBox.hidden = true;
@@ -181,8 +195,12 @@ uploadButton.addEventListener("click", async () => {
             throw new Error(result.detail || "Upload failed");
         }
 
-        picture.src = SERVER_URL + result.profile_picture +
-            `?v=${Date.now()}`;
+        const uploadedPictureURL = safeProfileImageURL(result.profile_picture);
+        if (uploadedPictureURL) {
+            const cacheBustedURL = new URL(uploadedPictureURL);
+            cacheBustedURL.searchParams.set("v", String(Date.now()));
+            picture.src = cacheBustedURL.href;
+        }
 
         fileInput.value = "";
         pictureMessage.textContent = "Picture uploaded successfully!";

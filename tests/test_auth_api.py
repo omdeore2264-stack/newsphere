@@ -1,6 +1,9 @@
 import pytest
 
 from fastapi import FastAPI
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from backend.limiter import limiter
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -29,6 +32,9 @@ def client():
     Base.metadata.create_all(bind=test_engine)
 
     app = FastAPI()
+    app.state.limiter = limiter
+    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+    limiter._storage.reset()
     app.include_router(auth.router, prefix="/api")
     app.include_router(users.router, prefix="/api")
 
@@ -128,3 +134,17 @@ def test_profile_with_valid_token(client):
 
     assert response.status_code == 200
     assert response.json()["username"] == "integration_user"
+
+def test_login_rate_limit_returns_429(client):
+    payload = {
+        "email": "missing@example.com",
+        "password": "WrongPassword123"
+    }
+
+    responses = [
+        client.post("/api/auth/login", json=payload)
+        for _ in range(6)
+    ]
+
+    assert all(response.status_code == 401 for response in responses[:5])
+    assert responses[5].status_code == 429

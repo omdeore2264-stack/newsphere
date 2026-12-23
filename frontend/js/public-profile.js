@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "http://127.0.0.1:8000/api";
 const SERVER_URL = "http://127.0.0.1:8000";
 const token = localStorage.getItem("newsphere_token");
 
@@ -15,9 +15,17 @@ function logout() {
 }
 
 function imageUrl(path) {
-    if (!path) return null;
-    if (/^https?:\/\//i.test(path)) return path;
-    return SERVER_URL + (path.startsWith("/") ? path : "/" + path);
+    if (typeof path !== "string" || !path.trim()) return null;
+    try {
+        const base = new URL(SERVER_URL);
+        const url = new URL(path, base);
+        if (!["http:", "https:"].includes(url.protocol)) return null;
+        if (url.origin !== base.origin) return null;
+        if (url.username || url.password) return null;
+        return url.href;
+    } catch {
+        return null;
+    }
 }
 
 async function apiRequest(endpoint) {

@@ -22,7 +22,7 @@
             <div class="ns-chat-avatar">✦</div>
             <div class="ns-chat-heading">
                 <strong>NewsSphere AI</strong>
-                <small>● AI Assistant Online</small>
+                <small>NewsSphere feeds · Gemini AI</small>
             </div>
             <button class="ns-chat-close" type="button" aria-label="Close">×</button>
         </div>
@@ -40,7 +40,7 @@
         <div id="ns-chat-messages" aria-live="polite">
             <div class="ns-message ai">Hello! 👋 I'm NewsSphere AI.
 
-Ask me anything about technology, news, education or general topics. How can I help you today?</div>
+Ask for today’s headlines, search a topic, or ask me to explain a story.</div>
         </div>
 
         <form class="ns-chat-input-area" id="ns-chat-form">
@@ -66,6 +66,47 @@ Ask me anything about technology, news, education or general topics. How can I h
     const send = panel.querySelector("#ns-chat-send");
     const language = panel.querySelector("#ns-chat-language");
 
+    let lastSources = [];
+    const style=document.createElement('style');
+    style.textContent=`
+    #ns-chatbot .ns-news-actions{display:flex;gap:6px;padding:8px 12px 0;flex-wrap:wrap}
+    #ns-chatbot .ns-news-actions button{background:#153c37;color:#c1f5e3;border:1px solid #337065;border-radius:16px;font:500 12px system-ui;padding:6px 9px;cursor:pointer}
+    #ns-chatbot .ns-news-actions button:hover{background:#16604c}
+    #ns-chatbot .ns-citations{margin-top:10px;white-space:normal;border-top:1px solid #ffffff38}
+    #ns-chatbot .ns-citations a{display:block;color:#9af3cc;text-decoration:underline;text-underline-offset:2px;padding:5px 0}
+    #ns-chatbot .ns-citations small{display:block;color:#c7ddd8;font-size:11px}
+    #ns-chatbot #ns-chat-messages{scroll-behavior:auto}
+    #ns-chatbot .ns-message.ai{color:#f5fffa;background:#12322f;border-color:#30544e}
+    `;
+    document.head.append(style);
+    const actions=document.createElement('div');
+    actions.className='ns-news-actions';
+    for (const [label,query] of [["Today's news","Today's top 5 headlines"],["India","Latest India news"],["Tech","Latest technology news"],["World","Latest world news"]]){
+        const b=document.createElement('button');
+        b.type='button';b.textContent=label;
+        b.onclick=()=>{if(!busy){input.value=query;form.requestSubmit()}};
+        actions.append(b);
+    }
+    form.before(actions);
+    function citations(target,sources){
+        lastSources=[];
+        if(!Array.isArray(sources)||!sources.length)return;
+        const links=document.createElement('div');
+        links.className='ns-citations';
+        for(const [i,item] of sources.slice(0,8).entries()){
+            let url;
+            try{url=new URL(item.url)}catch{continue}
+            if(!['https:','http:'].includes(url.protocol)||url.username||url.password)continue;
+            const a=document.createElement('a');
+            a.href=url.href;a.rel='noopener noreferrer';a.target='_blank';
+            a.textContent='['+(i+1)+'] '+item.source+' ↗';a.title=item.title;
+            const dt=document.createElement('small');dt.textContent=item.time;
+            links.append(a,dt);
+            lastSources.push(item.url);
+        }
+        if(lastSources.length)target.append(links);
+    }
+
     function addMessage(text, role) {
         const item = document.createElement("div");
         item.className = `ns-message ${role}`;
@@ -88,6 +129,7 @@ Ask me anything about technology, news, education or general topics. How can I h
         if (busy) return;
 
         history = [];
+        lastSources = [];
         messages.innerHTML = "";
 
         addMessage(
@@ -128,6 +170,7 @@ Ask me anything about technology, news, education or general topics. How can I h
                 body: JSON.stringify({
                     message: message,
                     history: history,
+                    news_refs: lastSources,
                     language: language.value
                 })
             });
@@ -145,10 +188,11 @@ Ask me anything about technology, news, education or general topics. How can I h
             }
 
             typing.textContent = result.reply;
+            citations(typing,result.sources);
 
             history.push(
                 { role: "user", content: message },
-                { role: "assistant", content: result.reply }
+                { role: "assistant", content: result.reply.slice(0,4000) }
             );
 
             history = history.slice(-20);
@@ -163,7 +207,8 @@ Ask me anything about technology, news, education or general topics. How can I h
             busy = false;
             send.disabled = false;
             input.focus();
-            messages.scrollTop = messages.scrollHeight;
+            if(lastSources.length)typing.scrollIntoView({block:'start',behavior:'instant'});
+            else messages.scrollTop=messages.scrollHeight;
         }
     });
 })();

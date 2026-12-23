@@ -1,3 +1,11 @@
+const toolsStyle = document.createElement('link');
+toolsStyle.rel = 'stylesheet';
+toolsStyle.href = 'css/story-tools.css';
+document.head.appendChild(toolsStyle);
+const linkedStory = Number(new URLSearchParams(location.search).get('story'));
+const initialStory = Number.isSafeInteger(linkedStory) && linkedStory > 0 ? linkedStory : null;
+let stopReplay=()=>{};
+window.addEventListener('pagehide',()=>stopReplay());
 
 const API_BASE = "http://127.0.0.1:8000/api/time-machine";
 
@@ -136,9 +144,14 @@ async function loadStories() {
     storyList.innerHTML = '<div class="loading-state">Loading stories...</div>';
 
     try {
-        const data = await apiRequest("/stories?limit=100");
+        let data = await apiRequest("/stories?limit=100");
+        if (!data.stories?.length) {
+            setStatus("Checking news feeds for dated reports…");
+            await fetch("http://127.0.0.1:8000/api/news/").catch(()=>null);
+            data = await apiRequest("/stories?limit=100");
+        }
 
-        stories = data.stories || [];
+        stories = (data.stories || []).slice().sort((a,b)=>Number(b.article_count>1)-Number(a.article_count>1));
 
         document.getElementById("storyCount").textContent =
             data.total ?? stories.length;
@@ -155,14 +168,14 @@ async function loadStories() {
 
         setStatus(`${stories.length} stories discovered successfully.`);
 
-        if (stories.length) {
-            await selectStory(stories[0].id);
+        if (initialStory || stories.length) {
+            await selectStory(initialStory || stories[0].id);
         } else {
             timelinePanel.innerHTML = `
                 <div class="empty-state">
                     <div class="empty-icon">◷</div>
                     <h2>No stories available</h2>
-                    <p>Try syncing stories in StoryScope first.</p>
+                    <p>No dated feed reports yet. <a href="#historicalExplorer">Explore Year Highlights</a></p>
                 </div>`;
         }
 
@@ -208,7 +221,7 @@ function renderStories(items) {
             <strong>${escapeHTML(story.headline)}</strong>
 
             <span class="story-meta">
-                ${story.article_count || 0} connected reports
+                ${story.article_count===1?'Single report':story.article_count+' connected reports'}
             </span>
         `;
 
@@ -220,6 +233,7 @@ function renderStories(items) {
 
 // Select story and load its timeline
 async function selectStory(id) {
+    stopReplay();
     selectedStoryId = id;
     selectedIndex = 0;
 
@@ -287,7 +301,7 @@ function renderTimeline() {
             <div class="empty-state">
                 <div class="empty-icon">◷</div>
                 <h2>No dated reports</h2>
-                <p>This story currently has no articles with publication dates.</p>
+                <p>No publication dates available.</p><a href="storyscope.html?story=${selectedStoryId}">Open StoryScope</a>
             </div>`;
         return;
     }
@@ -296,8 +310,6 @@ function renderTimeline() {
         0,
         Math.min(selectedIndex, articles.length - 1)
     );
-
-    const selectedArticle = articles[selectedIndex];
 
     const visibleArticles = articles.slice(0, selectedIndex + 1);
 
@@ -320,7 +332,7 @@ function renderTimeline() {
             </div>
         </div>
 
-        <!-- GEMINI AI WHAT CHANGED FEATURE -->
+        <section id="storyReplay" class="ns-tools"></section>
 
         <section class="comparison-tool" aria-label="AI report comparison">
 
@@ -330,11 +342,11 @@ function renderTimeline() {
                 <h3>What Changed?</h3>
 
                 <p>
-                    Compare the earliest and latest available reports
-                    for this story.
+                    Choose the first and last reports. Gemini compares up to eight reports across this interval.
                 </p>
             </div>
 
+            <div id="rangeChoose" class="ns-tools" hidden></div>
             <button
                 class="compare-button"
                 id="compareBtn"
@@ -345,49 +357,6 @@ function renderTimeline() {
             </button>
 
             <div id="comparisonResult" aria-live="polite"></div>
-
-        </section>
-
-        <!-- TIME MACHINE SLIDER -->
-
-        <section class="time-controls">
-
-            <div class="time-control-top">
-                <strong>◷ Travel through this story</strong>
-
-                <span class="date-display" id="selectedDate">
-                    ${escapeHTML(formatShortDate(selectedArticle.published_at))}
-                </span>
-            </div>
-
-            <input
-                type="range"
-                id="dateSlider"
-                class="date-slider"
-                min="0"
-                max="${articles.length - 1}"
-                value="${selectedIndex}"
-                step="1"
-                aria-label="Select timeline date"
-            >
-
-            <div class="slider-labels">
-                <span>
-                    ${escapeHTML(formatShortDate(articles[0].published_at))}
-                </span>
-
-                <span>
-                    ${escapeHTML(formatShortDate(articles[articles.length - 1].published_at))}
-                </span>
-            </div>
-
-            <div class="time-control-bottom">
-                <span>Viewing reports available up to the selected date.</span>
-
-                <button class="reset-button" id="showAllBtn">
-                    Show all reports
-                </button>
-            </div>
 
         </section>
 
@@ -404,23 +373,8 @@ function renderTimeline() {
         </div>
     `;
 
-    // Date slider
-    document.getElementById("dateSlider").addEventListener(
-        "input",
-        event => {
-            selectedIndex = Number(event.target.value);
-            renderTimeline();
-        }
-    );
-
-    // Show all reports
-    document.getElementById("showAllBtn").addEventListener(
-        "click",
-        () => {
-            selectedIndex = articles.length - 1;
-            renderTimeline();
-        }
-    );
+    mountReplay(articles);
+    mountWindow(articles);
 
     // Gemini AI comparison button
     const compareButton = document.getElementById("compareBtn");
@@ -439,6 +393,11 @@ async function compareStory() {
 
     if (!storyId || !button || !resultBox) return;
 
+    const range = document.getElementById("rangeChoose");
+    const controls = [...range.querySelectorAll('button,select')];
+    const first = currentArticles[Number(range.querySelector('#fromReport').value)].article_id;
+    const last = currentArticles[Number(range.querySelector('#toReport').value)].article_id;
+    controls.forEach(c=>c.disabled=true);
     button.disabled = true;
     button.textContent = "✦ Comparing reports...";
 
@@ -453,18 +412,21 @@ async function compareStory() {
 
     try {
         const data = await apiPost(
-            `/stories/${encodeURIComponent(storyId)}/what-changed`
+            `/stories/${encodeURIComponent(storyId)}/what-changed?first_id=${encodeURIComponent(first)}&last_id=${encodeURIComponent(last)}`
         );
 
         // Ignore response if user selected another story.
-        if (selectedStoryId !== storyId) return;
+        if (!button.isConnected || selectedStoryId !== storyId) return;
 
+        if (!button.isConnected) return;
+        if (data.report_ids?.[0] !== first || data.report_ids.at(-1) !== last)
+            throw new Error("Comparison range unavailable. Restart the upgraded backend and reload this page.");
         renderComparison(data);
 
         setStatus("AI report comparison completed successfully.");
 
     } catch (error) {
-        if (selectedStoryId !== storyId) return;
+        if (!button.isConnected || selectedStoryId !== storyId) return;
 
         resultBox.innerHTML = `
             <div class="comparison-error" role="alert">
@@ -477,7 +439,8 @@ async function compareStory() {
         setStatus(error.message, true);
 
     } finally {
-        if (selectedStoryId === storyId) {
+        controls.forEach(c=>c.disabled=false);
+        if (button.isConnected && selectedStoryId === storyId) {
             const currentButton = document.getElementById("compareBtn");
 
             if (currentButton) {
@@ -519,13 +482,21 @@ function renderComparison(data) {
                 <h3>What Changed?</h3>
 
                 <p>
-                    Compared ${Number(data.reports_compared) || 0} dated reports
+                    Compared ${Number(data.reports_compared)} of ${Number(data.window_count)} reports in the selected interval
                     · ${escapeHTML(formatShortDate(data.first_report_date))}
                     to ${escapeHTML(formatShortDate(data.latest_report_date))}
                 </p>
             </div>
 
             <section class="comparison-section">
+                <details><summary>Reports sent to Gemini</summary>
+                  <ol>${data.report_ids.map(id=>{
+                    const a=currentArticles.find(item=>item.article_id===id);
+                    if(!a)return '<li>Timeline updated. Refresh to view this source.</li>';
+                    const url=safeURL(a.url);
+                    const label=escapeHTML((a.source||'Publisher')+' · '+a.title);
+                    return `<li>${url?`<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:label}</li>`;
+                  }).join('')}</ol></details>
                 <h4>Executive Summary</h4>
 
                 <p>
@@ -720,3 +691,90 @@ searchInput.addEventListener("input", () => {
 
 // Start application
 loadStories();
+
+function mountReplay(articles){
+    const box=document.getElementById('storyReplay');
+    const last=articles.length-1;
+    box.innerHTML=`
+      <div class="ns-bar"><b>HISTORY REPLAY</b>
+      <a href="storyscope.html?story=${encodeURIComponent(currentStory.story_id)}">Story map →</a></div>
+      <div class="ns-info" aria-live="polite"></div>
+      <input type="range" min="0" max="${last}" value="0" id="dateSlider" aria-label="Select report">
+      <div class="ns-bar" style="justify-content:space-between;margin-bottom:12px"><small>${escapeHTML(formatShortDate(articles[0].published_at))}</small><small>${escapeHTML(formatShortDate(articles[last].published_at))}</small></div>
+      <div class="ns-bar"><button>Previous</button><button class="ns-primary">Play</button><button>Next</button>
+      <select aria-label="Playback speed"><option value="5000">1×</option><option value="2500">2×</option><option value="10000">0.5×</option></select>
+      <button>Show all reports</button></div>`;
+    const [prev,play,next,all]=box.querySelectorAll('button');
+    const slider=box.querySelector('input'), speed=box.querySelector('select');
+    const info=box.querySelector('.ns-info');
+    let timer;
+    function pause(){
+        clearInterval(timer);timer=null;
+        play.textContent=selectedIndex===last?'Replay':'Play';
+    }
+    function show(index){
+        selectedIndex=index;
+        const a=articles[index], url=safeURL(a.url);
+        slider.value=index;
+        info.innerHTML=`<small>${index+1} / ${last+1} · ${escapeHTML(formatDate(a.published_at))} · ${escapeHTML(a.source||'Publisher')}</small>
+          <strong>${escapeHTML(a.title)}</strong>${escapeHTML(a.description||'')}
+          ${url?`<div><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Read original ↗</a></div>`:''}`;
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+            info.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],230);
+        prev.disabled=index===0;next.disabled=all.disabled=index===last;
+        play.disabled=slider.disabled=!last;
+        if(index===last || !timer)pause();
+        document.getElementById('visibleCount').textContent=(index+1)+' of '+articles.length+' reports';
+        document.getElementById('timelineEvents').innerHTML=articles.slice(0,index+1).map(renderArticle).join('');
+    }
+    function start(){
+        if(selectedIndex===last)show(0);
+        play.textContent='Pause';
+        timer=setInterval(()=>show(selectedIndex+1),Number(speed.value));
+    }
+    stopReplay=pause;
+    play.onclick=()=>timer?pause():start();
+    speed.onchange=()=>{if(timer){pause();start();}};
+    function seek(i){pause();show(i);}
+    slider.oninput=()=>seek(Number(slider.value));
+    prev.onclick=()=>seek(selectedIndex-1); next.onclick=()=>seek(selectedIndex+1);
+    all.onclick=()=>seek(last);
+    show(selectedIndex);
+}
+
+function mountWindow(articles){
+    if(articles.length<2)return;
+    const box=document.getElementById('rangeChoose');
+    box.hidden=false;
+    const options=articles.map((a,i)=>`<option value="${i}">${i+1} · ${escapeHTML(formatDate(a.published_at))} · ${escapeHTML(a.source||'Publisher')} — ${escapeHTML(a.title)}</option>`).join('');
+    box.innerHTML=`<div class="ns-bar"><b>COMPARISON INTERVAL</b></div>
+        <label>From<select id="fromReport">${options}</select></label>
+        <label>Through<select id="toReport">${options}</select></label>
+        <div class="ns-bar"><button>Through replay position</button><button>Full story</button></div>
+        <small aria-live="polite"></small>`;
+    const from=box.querySelector('#fromReport'),to=box.querySelector('#toReport');
+    const [here,all]=box.querySelectorAll('button');
+    const summary=box.querySelector('small');
+    function refresh(){
+        const start=Number(from.value),end=Number(to.value);
+        for(const o of from.options)o.disabled=Number(o.value)>=end;
+        for(const o of to.options)o.disabled=Number(o.value)<=start;
+        const size=end-start+1;
+        summary.textContent='Reports '+(start+1)+'–'+(end+1)+' · '+Math.min(size,8)+' of '+size+' will be sent to Gemini when you compare.';
+        document.getElementById('comparisonResult').replaceChildren();
+        document.getElementById('compareBtn').textContent='✦ Compare selected reports';
+    }
+    from.onchange=to.onchange=refresh;
+    here.onclick=()=>{
+        stopReplay();
+        if(selectedIndex===0){
+            refresh();
+            summary.textContent+=' Move replay to report 2 or later to use this shortcut.';
+            return;
+        }
+        if(Number(from.value)>=selectedIndex)from.value='0';
+        to.value=String(selectedIndex);refresh();
+    };
+    all.onclick=()=>{from.value='0';to.value=String(articles.length-1);refresh();};
+    all.onclick();
+}

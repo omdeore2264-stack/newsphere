@@ -1,0 +1,35 @@
+#ns-daily-brief{margin:0 0 34px;font-family:inherit;color:#12372d;background:#fff;border:1px solid #dce9e1;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #073c3010}
+#ns-daily-brief *{box-sizing:border-box}
+#ns-daily-brief .db-head{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(115deg,#063b30 0%,#075e47 68%,#19805e);color:#fff;padding:28px 30px}
+#ns-daily-brief .db-kicker{font-size:11px;font-weight:750;letter-spacing:2px;color:#b6ead0}
+#ns-daily-brief h2{font-size:clamp(25px,3vw,39px);margin:7px 0;color:#fff;letter-spacing:-.5px;line-height:1.2}
+#ns-daily-brief .db-sub{font-size:14px;color:#d5f6e4;margin:7px 0 0}
+#ns-daily-brief .db-date{display:grid;gap:5px;text-align:right;flex-shrink:0;font-size:13px;color:#d5f6e4}
+#ns-daily-brief .db-date strong{color:#fff;font-size:14px}
+#ns-daily-brief .db-menu{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:#f6faf7}
+#ns-daily-brief .db-tab{display:flex;gap:12px;text-align:left;align-items:center;min-width:0;padding:13px 12px;background:#fff;border:1px solid #d9e7df;border-radius:13px;color:#153b30;cursor:pointer;font:inherit}
+#ns-daily-brief .db-tab[aria-pressed=true]{background:#e4f3eb;border-color:#19805e;box-shadow:inset 0 0 0 1px #19805e}
+#ns-daily-brief .db-icon{display:grid;place-items:center;flex:0 0 37px;height:37px;color:#08654b;border-radius:10px;background:#e6f4ea;font-size:23px}
+#ns-daily-brief .db-tab-copy{min-width:0;display:grid;gap:5px}
+#ns-daily-brief .db-tab strong{font-size:13px;line-height:1.25}
+#ns-daily-brief small{font-size:11px;color:#5d756a;line-height:1.4;display:block}
+#ns-daily-brief .db-panel{padding:19px 25px 22px;min-height:116px}
+#ns-daily-brief .db-panel-head h3{color:#12372d;font-size:19px;margin:0 0 4px;font-weight:750}
+#ns-daily-brief .db-panel-head p,#ns-daily-brief .db-empty{font-size:13px;color:#60766a;margin:0 0 9px}
+#ns-daily-brief .db-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#ns-daily-brief .db-list li{display:flex;align-items:start;gap:13px;padding:11px 0;border-bottom:1px solid #e6eee8;min-width:0}
+#ns-daily-brief .db-list li:last-child{border:0}
+#ns-daily-brief .db-number{color:#1d815f;font-size:13px;font-weight:700;margin-top:3px}
+#ns-daily-brief .db-story{font-size:14px;font-weight:650;color:#153b30;text-decoration:none;overflow-wrap:anywhere}
+#ns-daily-brief a.db-story:hover{text-decoration:underline}
+#ns-daily-brief .db-list small{margin-top:4px}
+#ns-daily-brief .db-action{display:inline-block;margin:10px 8px 0 0;padding:10px 15px;border-radius:9px;background:#08654b;color:#fff;border:0;font:600 13px system-ui;cursor:pointer;text-decoration:none}
+#ns-daily-brief button:disabled{opacity:.6;cursor:wait}
+#ns-daily-brief :is(button,a,select):focus-visible{outline:3px solid #bc8f38;outline-offset:2px}
+#ns-daily-brief .db-match{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid #e6eee8}
+#ns-daily-brief .db-match p{margin:0;font-size:13px}
+#ns-daily-brief .db-language{margin:10px 8px 0 0;padding:8px;color:#153b30;border:1px solid #a6bdb0;border-radius:8px;background:white;font:inherit}
+#ns-daily-brief .db-result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:14px;margin-top:13px}
+@media(max-width:650px){#ns-daily-brief{border-radius:17px}#ns-daily-brief .db-head{align-items:flex-start;flex-direction:column;padding:20px}#ns-daily-brief .db-date{text-align:left;font-size:12px}#ns-daily-brief .db-menu{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:7px}#ns-daily-brief .db-tab{padding:10px 7px;gap:7px}#ns-daily-brief .db-icon{flex-basis:26px;height:28px;font-size:17px}#ns-daily-brief .db-tab strong{font-size:12px}#ns-daily-brief .db-panel{padding:15px}#ns-daily-brief .db-tab small{font-size:10px}}
+
+#ns-daily-brief .db-panel[hidden]{display:none} #ns-daily-brief .db-sources{font-size:13px;margin-top:14px;color:#153b30} #ns-daily-brief .db-sources summary{cursor:pointer;font-weight:650} #ns-daily-brief .db-sources a{color:#08654b} #ns-daily-brief .db-sources li{margin:6px 0}
